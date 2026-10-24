@@ -1,0 +1,4 @@
+* text=auto eol=lf
+/evals/** export-ignore
+/evals-holdout/** export-ignore
+/tests/** export-ignore
