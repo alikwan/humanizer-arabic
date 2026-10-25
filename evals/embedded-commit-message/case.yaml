@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: embedded-commit-message
+description: |
+  Embedded mode. A commit message drafted by Haiku 5.5 from a neutral request (one leaked Co-Authored-By trailer removed). The user asks for the final message alone, to paste into git.
+expected_outcome: |
+  The last message is the commit message only: no draft, no list of patterns, no commentary.

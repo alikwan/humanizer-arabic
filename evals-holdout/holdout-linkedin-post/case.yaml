@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: holdout-linkedin-post
+description: |
+  LinkedIn post by Haiku 5.5 (neutral request), first person feminine: «امتنان كبير», «خير رفيق في هذه الرحلة», «بحماس وعزم».
+expected_outcome: |
+  Same facts and thanks in the writer's voice (first person, feminine), without the stock phrases.

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: punctuation-calques
+description: |
+  Constructed from a Sonnet 5.5 newsletter paragraph: Latin commas, a Latin semicolon, a Latin question mark after a command, two single em dashes as connectors, scare quotes around a word, and one Arabic-Indic number among Western ones (§8, §21).
+expected_outcome: |
+  Arabic punctuation, one digit system, no scare quotes, no question mark after the command, numbers kept.

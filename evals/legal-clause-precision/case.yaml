@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: legal-clause-precision
+description: |
+  Lease clause by Sonnet 5.5 (neutral request), wrapped in a chatbot preface and a closing advisory note. Defined terms (المستأجر، المؤجر، العين المؤجرة) and the repeated obligation formulas are deliberate.
+expected_outcome: |
+  The clause alone, defined terms and formulas unchanged, no preface or advisory note inside it.

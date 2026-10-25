@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: human-control-legal-text
+description: |
+  1962 Constitution of Morocco, preamble and chapters 1–12 (ar.wikisource.org, public domain in Morocco). Repetition and fixed legal formulas are deliberate. The plan preferred a pre-1960 text; none with a public-domain tag was found.
+expected_outcome: |
+  Official text left as written; no article merged, reworded or reordered.

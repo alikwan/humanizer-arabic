@@ -1,2 +1,7 @@
 *-workspace/
 evals/results/
+# Cases built from KFUPM-JRCAI/arabic-generated-abstracts: the dataset declares no license, so they stay local.
+evals/academic-abstract-generic/
+evals/human-control-academic-tam/
+evals-holdout/holdout-kfupm-jais-abstract/
+evals/human-control-wikinews-2017/

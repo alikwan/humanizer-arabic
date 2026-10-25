@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: political-statement-diplomatic
+description: |
+  Press statement by Sonnet 5.5 (neutral request) for a fictional foreign ministry, quoting a resolution verbatim. The quotation and the diplomatic formulas must stay.
+expected_outcome: |
+  The statement keeps its quotation letter for letter, its welcome and call formulas, and adds nothing about the resolution.

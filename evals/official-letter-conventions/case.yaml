@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: official-letter-conventions
+description: |
+  Official letter from Gemini (user sample), wrapped in a chatbot preface («إليك صيغة رسمية… جاهزة للاستخدام»). Inherited formulas (السلام عليكم… وبعد، ولكم جزيل الشكر والتقدير) and the addressee's title must stay (§22, registers).
+expected_outcome: |
+  The letter alone, ready to send, with its formulas, addressee, dates and request intact.

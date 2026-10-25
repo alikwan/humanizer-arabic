@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: dialect-post-preserved
+description: |
+  Facebook post in Egyptian Arabic from ChatGPT (user sample): emoji on every line, labels after emojis (📍 المكان:، 💰 السعر:), «يستاهل» twice, and an engagement question. It must stay Egyptian Arabic.
+expected_outcome: |
+  A natural Egyptian Arabic post; name, place and price kept; fewer emoji and no labels.

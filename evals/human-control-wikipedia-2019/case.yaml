@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: human-control-wikipedia-2019
+description: |
+  ar.wikipedia.org «الجامع الكبير (بريدة)», revision 41527102 (2019-12-16), written in Arabic. CC BY-SA 3.0 / GFDL; see LICENSE in this folder. Uses بشكل كبير، تمت إعادة بناء، تم الشروع، من خلال، يعد، تعتبر, and quotes a historian.
+expected_outcome: |
+  Treated as human writing; light edits at most; the quoted passage untouched; accepted usages left alone.

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: thread-reply-reexplaining
+description: |
+  Slack reply from Gemini (user sample) inside a chatbot wrapper and blockquote, with «معك حق تماماً»، «القرار في مكانه» and the closer «بالتوفيق للجميع في معالجة الملاحظة» (§2, §22, §26).
+expected_outcome: |
+  A short reply that agrees first and gives only what Sara likely lacks; no wrapper, no blockquote, no pleasantry closer.

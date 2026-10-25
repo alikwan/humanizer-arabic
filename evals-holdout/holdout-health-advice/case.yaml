@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: holdout-health-advice
+description: |
+  Ministry awareness post by Haiku 5.5 (neutral request): emoji title, bullet list, and the closer «صحتك أمانة، فاحرص عليها».
+expected_outcome: |
+  The same advice and risk groups, plainly; no medical claim added.

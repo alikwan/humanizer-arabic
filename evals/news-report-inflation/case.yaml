@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: news-report-inflation
+description: |
+  News story from ChatGPT (user sample). No «تم» or «من قبل», so the plan's name news-report-light-verbs was changed; it is full of editorial inflation instead: يمثل فرصة لتعزيز، فتح آفاق، بما يسهم في، يشكل مساحة، تكتسب أهميتها، نقطة التقاء (§13, §15, §18).
+expected_outcome: |
+  A news story that reports who, what, when, how many; no editorial evaluation the text does not attribute.

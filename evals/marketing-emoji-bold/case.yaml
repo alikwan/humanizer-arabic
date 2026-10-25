@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: marketing-emoji-bold
+description: |
+  Instagram post from Gemini (user sample): chatbot wrapper («إليك اقتراح لمنشور…»), bold labels after emojis, an em dash, «حيث تلتقي روعة…», and two fill-in placeholders [أدخل…] (§16, §19, §20, §22). A cleaner ChatGPT version is kept in the workspace.
+expected_outcome: |
+  The post itself, as the owner would write it; offer, place and count kept; placeholders not filled with invented values.

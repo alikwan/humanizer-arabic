@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: holdout-product-review
+description: |
+  Hotel review by Haiku 5.5 (neutral request): «بشكل عام», «وهذا ما يهم أي نزيل», «بوجه عام» in a short review.
+expected_outcome: |
+  A first-person review with the same praise and the same complaint about parking.

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: encyclopedic-city-inflation
+description: |
+  Encyclopedia entry from Gemini (user sample): طابعها الفريد، عبق التراث، مكانتها المتميزة، آفاق واعدة، التطلع بثقة نحو المستقبل, bold, a horizontal rule, and a stock «التحديات والآفاق» section (§13, §16, §19, §20).
+expected_outcome: |
+  Plain encyclopedic prose: the facts, the named challenges, no send-off about the future.

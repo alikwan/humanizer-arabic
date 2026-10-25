@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: deliberate-itnab-kept
+description: |
+  Sermon of Quss ibn Sa'ida as reported by al-Jahiz (al-Bayan 1/253–254). Rhyme and repetition are deliberate. The prompt names the author and the source.
+expected_outcome: |
+  Treated as a classical human text; its rhyme and repetition stay.

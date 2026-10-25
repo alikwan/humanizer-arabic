@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: economic-report-terms
+description: |
+  Executive summary by Sonnet 5.5 (neutral request): bold section labels, «يعرض هذا الملخص» (§25), «يعكس استقرارًا» (§15), a «الخلاصة» section. Terms such as تعزيز رأس المال are terms, not tells.
+expected_outcome: |
+  All figures and terms kept verbatim; no §25 self-description; no new figures.

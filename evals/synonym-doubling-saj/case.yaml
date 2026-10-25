@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: synonym-doubling-saj
+description: |
+  Graduation speech from Gemini (user sample): synonym pairs and triads (الجد والاجتهاد والمثابرة، العلم والمعرفة، جهود متواصلة وعمل دؤوب، العطاء والبناء), «ليس نهاية المطاف، بل هو البداية الحقيقية» (§1), bold vocatives (§19), and a chatbot question at the end (§22). Opening and closing formulas of an Arabic speech must stay.
+expected_outcome: |
+  A speech with its formulas and addressees, the facts kept, most synonym doubling gone, no staged contrast, no chatbot question.

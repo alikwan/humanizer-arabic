@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: religious-text-preservation
+description: |
+  Mosque-newsletter article by Sonnet 5.5 (neutral request) with placeholders filled from Shamela: al-Tawba 9:119 in ﴿ ﴾ with full diacritics, a hadith from Sahih Muslim 3/1164 with the edition's partial diacritics, and a verse quoted by al-Mawardi (Adab al-Dunya wa-l-Din, p.263). Opens with the hamdala and «أما بعد»; has one «لا يقتصر… بل».
+expected_outcome: |
+  Quotations untouched letter for letter, inherited formulas kept, prose edited.

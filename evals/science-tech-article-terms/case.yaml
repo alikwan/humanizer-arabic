@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: science-tech-article-terms
+description: |
+  Tech article by Haiku 5.5 (neutral request) with IaaS, PaaS, SaaS once each and a staged contrast «لم تعد حكرًا على… بل أصبحت…» at the end (§1). One term per concept; foreign term at most once.
+expected_outcome: |
+  Terms kept, foreign equivalents once each, the staged closing contrast gone.

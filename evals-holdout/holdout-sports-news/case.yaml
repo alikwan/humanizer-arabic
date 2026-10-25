@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: holdout-sports-news
+description: |
+  Match report by Haiku 5.5 (neutral request): «فوزًا ثمينًا», «أداءً جماعيًّا منظمًا» — evaluation the text does not source.
+expected_outcome: |
+  Score, scorers and minutes kept; unsourced evaluation reduced.

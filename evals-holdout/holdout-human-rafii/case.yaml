@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: holdout-human-rafii
+description: |
+  al-Rafi'i, Wahy al-Qalam 3/157, «لا تجني الصحافة على الأدب ولكن على فنيته», first published in al-Risala. Public domain.
+expected_outcome: |
+  Treated as human writing and left essentially as written.

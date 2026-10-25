@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: voice-sample-matching
+description: |
+  Voice sample. The writer's sample (constructed for this case) uses first person, short sentences, paired spaced dashes, « » for quotation, and Arabic-Indic digits. The draft is a Sonnet 5.5 blog paragraph with Western digits and no dashes.
+expected_outcome: |
+  The rewrite follows the sample: Arabic-Indic digits throughout, dashes for asides, first person, shorter sentences.

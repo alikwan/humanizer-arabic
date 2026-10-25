@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: opinion-staging-contrasts
+description: |
+  Opinion piece from ChatGPT (user sample): «لم يكن… مجرد…؛ لقد…» (§1), «المرونة اسمًا مهذبًا للجاهزية المستمرة» (§3), and the closer «المعيار الحقيقي بسيط:» (§2, §3). The writer's opinion and four demands must survive.
+expected_outcome: |
+  The same argument and opinion, stated directly, without the staged contrast or the aphoristic closer.

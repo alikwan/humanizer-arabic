@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: file-mode-markdown
+description: |
+  File mode. A Markdown install guide by Sonnet 5.5 (neutral request) with YAML front matter, a bash code block, inline code, and two links. Only prose may change; the edit is in place.
+expected_outcome: |
+  docs/rasd-setup.md edited in place; YAML, code, inline code and link targets unchanged; a short summary in the reply.
+context:
+  scaffold_script: place-files.sh
