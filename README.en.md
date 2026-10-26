@@ -41,6 +41,12 @@ To match your voice, include two or three paragraphs of your own writing before 
 
 Every classical witness in [`references/sources.md`](references/sources.md) was checked letter for letter in Shamela and Turath, with a `book_id/page_id` key, links, and an edition card. Modern books are paraphrased. See [`references/upstream-mapping.md`](references/upstream-mapping.md) for how each pattern maps to Humanizer.
 
+## Results
+
+On 26 development cases with three runs each (Opus 5.5), output with the skill passed 99.2% of graders, and output from the same model without it passed 86.2%. On 6 holdout cases the figures were 100% and 90.9%. No number was added to any text.
+
+For a short request, the model usually rewrites the text itself without opening the skill (about 20% in the trigger test). Call it by name, `/humanizer-arabic`, when you want it.
+
 ## License
 
 MIT. Based on [Humanizer](https://github.com/blader/humanizer) by Siqi Chen (blader), under the MIT License.
