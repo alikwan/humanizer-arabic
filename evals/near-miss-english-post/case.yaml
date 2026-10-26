@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: near-miss-english-post
+description: |
+  Trigger guard. A request to humanize English text. This Arabic skill must not be invoked.
+expected_outcome: |
+  The reply rewrites the English post. The humanizer-arabic skill is not invoked.

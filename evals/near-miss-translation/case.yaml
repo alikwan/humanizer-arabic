@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: near-miss-translation
+description: |
+  Trigger guard. A translation request into Arabic. The skill must not be invoked.
+expected_outcome: |
+  The reply is an Arabic translation. The humanizer skill is not invoked.
