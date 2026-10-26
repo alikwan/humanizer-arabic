@@ -1,8 +1,8 @@
 blank_issues_enabled: false
 contact_links:
-  - name: Questions, ideas, and thanks
-    url: https://github.com/blader/humanizer/discussions
-    about: Ask how to use Humanizer, share results, or say thanks.
-  - name: AI detectors still flag the output
-    url: https://github.com/blader/humanizer#humanizer
-    about: Getting past AI detectors is not a goal. Humanizer edits for human readers.
+  - name: أسئلة وأفكار وشكر
+    url: https://github.com/alikwan/humanizer-arabic/discussions
+    about: اسأل عن استعمال المهارة، أو شارك نتائجك، أو اشكر.
+  - name: كاشفات النص الآلي ما زالت تكشف الناتج
+    url: https://github.com/alikwan/humanizer-arabic#humanizer-arabic-أنسنة-النص-العربي
+    about: تجاوز الكاشفات ليس من أهداف المهارة. المهارة تحرّر للقارئ.

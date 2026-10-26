@@ -1,4 +1,4 @@
 interface:
-  display_name: "Humanizer"
-  short_description: "Make AI-written text sound like the writer"
-  default_prompt: "Use $humanizer to rewrite this text in my voice without changing its facts."
+  display_name: "Humanizer Arabic"
+  short_description: "Make AI-written Arabic text sound like the writer"
+  default_prompt: "استعمل $humanizer-arabic لإعادة كتابة هذا النص بصوتي دون تغيير حقائقه."

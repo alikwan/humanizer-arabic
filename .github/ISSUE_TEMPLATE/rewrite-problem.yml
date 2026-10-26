@@ -1,44 +1,46 @@
-name: Rewrite problem
-description: A rewrite kept a tell, changed the meaning, added a fact, or over-edited.
+name: مشكلة في إعادة الصياغة
+description: أبقت إعادة الصياغة علامة، أو غيّرت المعنى، أو أضافت خبرًا، أو بالغت في التحرير.
 labels: ["bug"]
 body:
   - type: dropdown
     id: problem
     attributes:
-      label: What went wrong
+      label: ما الخطأ
       options:
-        - A tell survived the rewrite
-        - The rewrite added or dropped a fact
-        - The rewrite changed text that was fine
-        - Something else
+        - بقيت علامة بعد إعادة الصياغة
+        - أُضيف خبر أو حُذف
+        - تغيّر نص مقتبس أو صيغة متوارثة أو مصطلح
+        - تغيّر المستوى (من الفصحى إلى العامية أو العكس)
+        - تغيّر نص كان سليمًا
+        - شيء آخر
     validations:
       required: true
   - type: textarea
     id: input
     attributes:
-      label: Input text
-      description: The text you gave Humanizer. Remove anything private.
+      label: النص المُدخَل
+      description: النص الذي أعطيته للمهارة. احذف منه كل ما هو خاص.
     validations:
       required: true
   - type: textarea
     id: call
     attributes:
-      label: How you called it
-      description: The agent and model you used, and your exact prompt.
-      placeholder: "Claude Code, Opus 5.5: /humanizer then pasted the text"
+      label: كيف استدعيتها
+      description: الوكيل والنموذج اللذان استعملتهما، وطلبك بنصه.
+      placeholder: "Claude Code، Opus 5.5: /humanizer-arabic ثم ألصقت النص"
     validations:
       required: true
   - type: textarea
     id: output
     attributes:
-      label: Output
-      description: What Humanizer returned.
+      label: الناتج
+      description: ما أعادته المهارة.
     validations:
       required: true
   - type: textarea
     id: expected
     attributes:
-      label: What it should have done
-      description: Quote the sentence that is wrong and say what a careful writer would write. Name the pattern number if you know it.
+      label: ما كان يجب أن تفعله
+      description: انقل الجملة الخاطئة، وقل ماذا يكتب الكاتب المتأني. واذكر رقم النمط إن عرفته.
     validations:
       required: true

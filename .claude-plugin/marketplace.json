@@ -1,18 +1,18 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
-  "name": "humanizer",
+  "name": "humanizer-arabic",
   "owner": {
-    "name": "blader",
-    "url": "https://github.com/blader"
+    "name": "alikwan",
+    "url": "https://github.com/alikwan"
   },
-  "description": "Install Humanizer as a Claude plugin.",
+  "description": "Install Humanizer Arabic as a Claude plugin.",
   "plugins": [
     {
-      "name": "humanizer",
+      "name": "humanizer-arabic",
       "source": "./",
-      "description": "Rewrite AI-sounding text so it reads like the writer without changing what it says.",
+      "description": "Rewrite AI-sounding Arabic text so it reads like the writer, without changing what it says.",
       "license": "MIT",
-      "keywords": ["writing", "editing", "humanize", "prose", "style"]
+      "keywords": ["arabic", "عربي", "writing", "editing", "humanize"]
     }
   ]
 }

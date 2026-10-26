@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Check Humanizer's package files without external dependencies."""
+"""Check Humanizer Arabic's package files without external dependencies."""
 
 from __future__ import annotations
 
 import json
 import re
+import unicodedata
 from pathlib import Path
 
 
@@ -21,6 +22,7 @@ def read_package_file(path: Path) -> str:
 SKILL_PATH = ROOT / "SKILL.md"
 SKILL = read_package_file(SKILL_PATH)
 README = read_package_file(ROOT / "README.md")
+SOURCES = read_package_file(ROOT / "references" / "sources.md")
 CHANGELOG = read_package_file(ROOT / "CHANGELOG.md")
 try:
     PLUGIN = json.loads(read_package_file(ROOT / ".claude-plugin" / "plugin.json"))
@@ -74,22 +76,29 @@ if SKILL_PATH.is_symlink() or skill_files != {Path("SKILL.md")}:
     raise SystemExit("Keep one regular SKILL.md at the repo root")
 if PLUGIN.get("skills") != ["./"]:
     raise SystemExit("Point the Claude plugin skill loader at the repo root")
-if CURSOR_PLUGIN.get("name") != "humanizer":
-    raise SystemExit("Set the Cursor plugin name to humanizer")
+if CURSOR_PLUGIN.get("name") != "humanizer-arabic":
+    raise SystemExit("Set the Cursor plugin name to humanizer-arabic")
 if "skills" in CURSOR_PLUGIN:
     raise SystemExit("Omit skills from the Cursor plugin so it loads the root SKILL.md")
 
-skill_description = " ".join(
+# Arabic text can arrive in different Unicode forms, so compare it after NFC.
+def nfc(text: str) -> str:
+    return unicodedata.normalize("NFC", text)
+
+
+skill_description = nfc(" ".join(
     require_match(
         re.search(r"(?m)^description: \|\n((?:  .*\n)+)", yaml_metadata + "\n"),
         "Write the SKILL.md description as an indented block",
     ).group(1).split()
-)
+))
+if len(skill_description) > 1024 or re.search(r"[<>]", skill_description):
+    raise SystemExit("Keep the SKILL.md description under 1,024 characters, without < or >")
 MARKETPLACE = json.loads(read_package_file(ROOT / ".claude-plugin" / "marketplace.json"))
 package_descriptions = {
-    str(PLUGIN.get("description", "")),
-    str(CURSOR_PLUGIN.get("description", "")),
-    *(str(plugin.get("description", "")) for plugin in MARKETPLACE.get("plugins", [])),
+    nfc(str(PLUGIN.get("description", ""))),
+    nfc(str(CURSOR_PLUGIN.get("description", ""))),
+    *(nfc(str(plugin.get("description", ""))) for plugin in MARKETPLACE.get("plugins", [])),
 }
 if len(package_descriptions) != 1 or not skill_description.startswith(
     next(iter(package_descriptions))
@@ -98,6 +107,25 @@ if len(package_descriptions) != 1 or not skill_description.startswith(
         "Use the first sentence of the SKILL.md description in every plugin manifest: "
         f"{sorted(package_descriptions)}"
     )
+
+# Headings and section references use Latin digits, so the checks below can count them.
+indic_numbers = re.findall(r"(?m)^### [٠-٩۰-۹]+\.|§[٠-٩۰-۹]+", SKILL)
+if indic_numbers:
+    raise SystemExit(f"Use Latin digits in pattern headings and § references: {indic_numbers}")
+
+# Hidden direction marks, presentation forms, and Persian letters look right on
+# screen but break search and matching. The Quran brackets ﴾ ﴿ are punctuation, not forms.
+BAD_CHARACTERS = {
+    "direction control": r"[\u061C\u200E\u200F\u202A-\u202E\u2066-\u2069]",
+    "Arabic presentation form": r"[\uFB50-\uFD3D\uFD40-\uFDFF\uFE70-\uFEFF]",
+    "Persian ya or kaf": r"[\u06CC\u06A9]",
+}
+for name, text in (("SKILL.md", SKILL), ("README.md", README)):
+    for kind, pattern in BAD_CHARACTERS.items():
+        found = re.search(pattern, text)
+        if found:
+            line = text.count("\n", 0, found.start()) + 1
+            raise SystemExit(f"Remove the {kind} character U+{ord(found.group()):04X} from {name}, line {line}")
 
 skill_patterns = dict(
     (int(number), name)
@@ -123,8 +151,8 @@ renamed = [
 ]
 if renamed:
     raise SystemExit("Match the README pattern names to SKILL.md: " + "; ".join(renamed))
-if f"## The {pattern_count} patterns" not in README:
-    raise SystemExit(f"Title the README pattern section 'The {pattern_count} patterns'")
+if f"## الأنماط ({pattern_count})" not in README:
+    raise SystemExit(f"Title the README pattern section '## الأنماط ({pattern_count})'")
 
 # A renumber can leave a section reference pointing at the wrong pattern or at
 # nothing. CHANGELOG.md keeps the numbers each release used, so read SKILL.md only.
@@ -138,9 +166,52 @@ if missing_patterns:
         f"{pattern_count}: {missing_patterns}"
     )
 
-# Every word of SKILL.md is read on each use, so the budget is in words.
+# Every word of SKILL.md is read on each use, so the budget is in words. Arabic
+# joins prefixes to words, so a character budget catches growth that words miss.
 skill_words = len(SKILL.split())
 if skill_words > 5500:
     raise SystemExit(f"Keep SKILL.md at 5,500 words or fewer; it has {skill_words}")
+skill_characters = len(SKILL)
+if skill_characters > 36000:
+    raise SystemExit(f"Keep SKILL.md at 36,000 characters or fewer; it has {skill_characters}")
 
-print(f"Humanizer package v{skill_version} is valid")
+
+# Each heritage witness needs a book_id/page_id key, links to Turath and Shamela
+# for that key, and an edition card. Each modern source needs a key and a card.
+# These checks read the file only; they do not open the links.
+def sources_section(title: str) -> str:
+    return require_match(
+        re.search(rf"(?ms)^## {re.escape(title)}[^\n]*\n(.*?)(?=^## |\Z)", SOURCES),
+        f"Add the section '## {title}' to references/sources.md",
+    ).group(1)
+
+
+edition_ids = set(re.findall(r"(?m)^\| ([0-9]+) \|", sources_section("ثالثًا")))
+witness_rows = [
+    line for line in sources_section("أولًا").splitlines() if line.startswith("| ")
+][2:]
+if not witness_rows:
+    raise SystemExit("List the heritage witnesses in references/sources.md")
+for row in witness_rows:
+    key = require_match(
+        re.match(r"\| `([0-9]+)/([0-9]+)(?:–[0-9]+)?` \|", row),
+        f"Start each heritage witness with a `book_id/page_id` key: {row[:60]}",
+    ).groups()
+    turath = re.search(r"\(https://app\.turath\.io/book/([0-9]+)\?page=([0-9]+)\)", row)
+    shamela = re.search(r"\(https://shamela\.ws/book/([0-9]+)/([0-9]+)\)", row)
+    if not turath or not shamela or turath.groups() != key or shamela.groups() != key:
+        raise SystemExit(f"Link heritage witness {'/'.join(key)} to Turath and Shamela at the same key")
+    if key[0] not in edition_ids:
+        raise SystemExit(f"Add an edition card for book {key[0]} in references/sources.md")
+modern_rows = [
+    line for line in sources_section("ثانيًا").splitlines() if line.startswith("| ")
+][2:]
+for row in modern_rows:
+    book = require_match(
+        re.match(r"\| `([0-9]+)/[^`]+` \|", row),
+        f"Start each modern source with a `book_id/page_id` key: {row[:60]}",
+    ).group(1)
+    if book not in edition_ids:
+        raise SystemExit(f"Add an edition card for book {book} in references/sources.md")
+
+print(f"Humanizer Arabic package v{skill_version} is valid")

@@ -1,54 +1,90 @@
-# Guide for agents
+# دليل الوكلاء
 
-This file explains how to change Humanizer without breaking its package or prompt.
+يشرح هذا الملف كيف تغيّر Humanizer Arabic دون أن تكسر حزمته أو تعليماته.
 
-## What this repo contains
+## ما في المستودع
 
-Humanizer is an agent skill written in Markdown. `SKILL.md` is the prompt that agents read. The repo has no build step.
+Humanizer Arabic مهارة مكتوبة بـ Markdown، وهي النسخة العربية من [humanizer](https://github.com/blader/humanizer). والملف `SKILL.md` هو التعليمات التي يقرؤها الوكيل. ولا خطوة بناء في المستودع.
 
-Keep the skill portable. Do not write instructions that limit it to one or two agent tools.
+أبقِ المهارة صالحة لكل وكيل. لا تكتب تعليمات تقصرها على أداة أو اثنتين.
 
-## Key files
+## الملفات الأساسية
 
-- `SKILL.md` is the source of truth and the repo's only skill file. It contains portable YAML metadata, an account of why AI text sounds the way it does, and numbered patterns grouped in six sections and ordered by strength and frequency.
-- `README.md` explains installation, use, and patterns.
-- `CHANGELOG.md` holds the release notes, newest first. Old notes keep the pattern numbers their release used.
-- `.claude-plugin/plugin.json` describes the Claude plugin and points its skill loader at the root `SKILL.md`.
-- `.claude-plugin/marketplace.json` lets users add this repo as a Claude marketplace.
-- `.cursor-plugin/plugin.json` describes the Cursor plugin. Omit a `skills` path so Cursor loads the root `SKILL.md`.
-- `agents/openai.yaml` holds the display name, short description, and default prompt for OpenAI-compatible agents.
-- `scripts/validate-package.py` checks package files and shared values.
+- `SKILL.md` هو المرجع، والملف الوحيد للمهارة في المستودع. فيه ترويسة YAML صالحة لكل وكيل، وتفسير لأسباب بدوّ النص الآلي آليًّا، وأنماط مرقّمة في ثمانية أقسام (أ–ح).
+- `references/` فيه ما يحيل إليه `SKILL.md`: `sources.md` (الشواهد وبطاقات الطبعات)، و`calques.md` (أحكام التراكيب)، و`registers.md` (أعراف المقامات)، و`upstream-mapping.md` (مقابلة الأنماط بالأصل).
+- `README.md` بالعربية، و`README.en.md` موجز بالإنجليزية.
+- `CHANGELOG.md` فيه ملاحظات الإصدارات، الأحدث أولًا. والملاحظات القديمة تحفظ أرقام الأنماط التي استعملها إصدارها.
+- `.claude-plugin/plugin.json` يصف إضافة Claude ويوجّه محمّل المهارات إلى `SKILL.md` في الجذر.
+- `.claude-plugin/marketplace.json` يتيح إضافة المستودع سوقًا في Claude.
+- `.cursor-plugin/plugin.json` يصف إضافة Cursor. لا تضع فيه مسار `skills`، حتى يحمّل Cursor ملف `SKILL.md` في الجذر.
+- `agents/openai.yaml` فيه الاسم المعروض والوصف القصير والطلب الافتراضي للوكلاء المتوافقين مع OpenAI.
+- `scripts/validate-package.py` يفحص ملفات الحزمة والقيم المشتركة.
+- `scripts/scan_ar.py` يقيس العلامات والحقائق والجمل الباقية، واختباراته في `tests/`. والمهارة لا تستدعيه.
+- `evals/` و`evals-holdout/` فيهما حالات `claude plugin eval`. وحالات الحجز لا تُستعمل في تحسين المهارة.
 
-## Rules for changes
+## قواعد التغيير
 
-Keep `SKILL.md` and `README.md` in sync.
+أبقِ `SKILL.md` و`README.md` متطابقين.
 
-- **Patterns:** Patterns are numbered from 1 without gaps, strongest and most frequent first. A new tell earns a pattern only when no existing pattern already implies it; prefer folding it into an existing pattern. If you add, remove, or renumber a pattern, update the README tables, the README section title, and every §reference. The validator derives the count from the headings and checks that README pattern names match them.
-- **Version:** Keep the same version in `SKILL.md` under `metadata.version`, the first `CHANGELOG.md` heading, `.claude-plugin/plugin.json`, and `.cursor-plugin/plugin.json`. Do not add a top-level `version` field to the skill.
-- **Compatibility:** Keep install and use instructions neutral across agents. Names such as Claude Code, Cursor, OpenCode, and Codex are examples, not limits.
-- **Description:** The plugin manifests use the first sentence of the `SKILL.md` description.
-- **Length:** Every word of `SKILL.md` is read on each use. The validator caps it at 5,500 words; a change that adds words should earn them.
-- **History:** Add a short `CHANGELOG.md` note for any behavior change or non-obvious fix.
-- **Checks:** Before publishing, run `python3 scripts/validate-package.py`, `npx skills add . --list`, and `claude plugin validate .`.
+- **الأنماط:** تُرقَّم من 1 بلا فجوات. والأنماط §1–§26 تحفظ أرقام الأصل، فلا تُعاد ترتيبها بحسب القوة كما في الأصل. وإذا أضاف الأصل نمطًا، فألحقه بعد آخر نمط عندنا وسجّله في `references/upstream-mapping.md`. ولا تعيد ترقيم الأنماط إلا مع جدول تحويل في `CHANGELOG.md`. وإذا أضفت نمطًا أو حذفته أو أعدت ترقيمه، فحدّث جداول README، وعنوان قسمها `## الأنماط (N)`، وكل إحالة §. والمدقِّق يستخرج العدد من العناوين، ويتحقق من أن أسماء الأنماط في README تطابقها.
+- **الأرقام:** الأرقام في `### N.` و`§N` لاتينية دائمًا.
+- **الإصدار:** أبقِ رقم الإصدار واحدًا في `SKILL.md` تحت `metadata.version`، وفي أول عنوان في `CHANGELOG.md`، وفي `.claude-plugin/plugin.json`، وفي `.cursor-plugin/plugin.json`. ولا تضف حقل `version` في أعلى الترويسة.
+- **التوافق:** أبقِ تعليمات التثبيت والاستعمال محايدة بين الوكلاء. وأسماء مثل Claude Code وCursor وOpenCode وCodex أمثلة، لا حدود.
+- **الوصف:** الجملة الأولى من وصف `SKILL.md` إنجليزية، وتستعملها ملفات الإضافات كما هي. ولا يتجاوز الوصف 1,024 حرفًا، ولا فيه `<` ولا `>`.
+- **الطول:** كل كلمة في `SKILL.md` تُقرأ في كل استعمال. والمدقِّق يحدّه بـ 5,500 كلمة و36,000 حرف. والتغيير الذي يزيد الكلام يجب أن يستحقه.
+- **المحارف:** لا محارف تحكّم في الاتجاه، ولا أشكال عرض عربية، ولا ياء أو كاف فارسية في `SKILL.md` وREADME. والقوسان ﴿ ﴾ مسموحان.
+- **السجل:** أضف ملاحظة قصيرة في `CHANGELOG.md` لكل تغيير في السلوك، ولكل إصلاح غير بيّن.
+- **الفحوص:** قبل النشر شغّل `python3 scripts/validate-package.py`، و`python3 -m unittest discover tests`، و`npx skills add . --list`، و`claude plugin validate .`.
 
-## Writing style
+## قبول نمط جديد
 
-Use Plain Language in code comments, prompts, documentation, descriptions, validation messages, and progress reports.
+لا يستحق علامة جديدة نمطًا إلا إذا لم يتضمنها نمط قائم. والأولى أن تُضمّ إلى نمط قائم. ويجب أن يأتي النمط الجديد بخمسة أشياء:
 
-- Lead with the main point.
-- Use common words and active voice.
-- Keep sentences and paragraphs short.
-- Use one term for the same item.
-- Use `must` for requirements.
-- Use headings, lists, and tables when they help the reader.
-- Remove repeated or unnecessary words.
-- Limit acronyms and explain technical terms.
-- Avoid double negatives.
-- Keep exact identifiers, commands, paths, schema fields, quotations, watched phrases, and behavior-bearing examples.
-- Keep the full technical meaning.
+1. مثال حقيقي من نص آلي، بلا معلومات خاصة.
+2. صياغة بشرية للمثال نفسه.
+3. اسم أقرب نمط قائم، وسبب عدم تغطيته للعلامة.
+4. مصدر متحقَّق منه بالطريقة أدناه.
+5. حالة إنذار كاذب: نص بشري فيه العبارة نفسها مستعملة عن قصد.
 
-## Editing the skill
+## التحقق من الشواهد
 
-- Keep the YAML metadata valid.
-- Treat the prompt below the metadata as the product.
-- Prefer a short, clear instruction over another exception or repeated explanation.
+- قابل كل شاهد تراثي بحروفه: بأداة `shamela_verify_quote` إن كانت عندك الشاملة، أو بأداة `get_page` في تراث، أو بفتح رابط تراث.
+- لا يُقبل شاهد بلا مفتاح `book_id/page_id`، ورقم الجزء والصفحة في المطبوع، وبطاقة طبعة، ورابطي تراث والشاملة. والمدقِّق يفحص المفتاح والروابط والبطاقة دون اتصال بالشبكة.
+- لا تنسب حاشية المحقق إلى المؤلف، ولا تكمل نصًّا من الذاكرة. وإذا كان في النسخة خطأ مطبعي فأشر إليه بـ[كذا]، أو انقل المعنى دون علامتي التنصيص.
+- الكتب الحديثة يُنقل معناها، ولا يزيد المقتبس منها على اثنتي عشرة كلمة، مع الإحالة إلى طبعتها.
+- المصادر ذات الرخصة المقيّدة يُحال إليها، ولا يُنقل منها شيء.
+
+## التقييم
+
+- شغّل الحالات بـ `claude plugin eval`، ومعه دائمًا `--no-publish` و`--judge-model opus` و`--threshold 0` و`--output-dir` خارج المستودع، و`--max-cost-usd` بسقف تحدده.
+- لا تُشغّل `evals-holdout/` إلا مرة واحدة في نهاية دورة التحسين.
+- لا تأخذ مثالًا لـ `SKILL.md` من نصوص الاختبار.
+- الحالات المبنية من بيانات بلا رخصة معلنة تبقى محلية، وهي مذكورة في `.gitignore`.
+
+## نقل تحديثات الأصل
+
+اتبع الخطوات في `references/upstream-mapping.md`: اجلب الأصل، واقرأ الفرق في `SKILL.md`، وانقل كل تغيير إلى نظيره العربي، ثم حدّث جدول المقابلة و`metadata.upstream` و`CHANGELOG.md`.
+
+## أسلوب الكتابة
+
+اكتب بالعربية الواضحة في التعليقات والتعليمات والتوثيق والأوصاف ورسائل المدقِّق وتقارير التقدم.
+
+- ابدأ بالفكرة الرئيسية.
+- استعمل الألفاظ الشائعة والمبني للمعلوم.
+- اجعل الجمل والفقرات قصيرة.
+- استعمل لفظًا واحدًا للشيء الواحد.
+- استعمل «يجب» للإلزام.
+- استعمل العناوين والقوائم والجداول حين تعين القارئ.
+- احذف المكرر وما لا حاجة إليه.
+- قلّل الاختصارات، واشرح المصطلحات التقنية.
+- تجنّب النفي المزدوج.
+- احفظ المعرّفات والأوامر والمسارات وحقول المخططات والاقتباسات والعبارات المراقَبة والأمثلة التي تحمل سلوكًا كما هي.
+- احفظ المعنى التقني كاملًا.
+
+## تحرير المهارة
+
+- أبقِ ترويسة YAML صالحة.
+- التعليمات تحت الترويسة هي المنتج.
+- التعليمات بالعربية، والأمثلة عربية مكتوبة من الصفر.
+- نص المهارة نفسه يجب أن يخلو من العلامات التي يصفها، إلا في قوائم المراقبة والأمثلة.
+- فضّل تعليمة قصيرة واضحة على استثناء جديد أو شرح مكرر.

@@ -21,9 +21,11 @@ jobs:
           python-version: "3.12"
       - name: Check package files
         run: python3 scripts/validate-package.py
+      - name: Test the Arabic scanner
+        run: python3 -m unittest discover tests
       - name: Check skill discovery
         run: npx --yes skills@1.5.20 add . --list
       - name: Check Claude marketplace
         run: |
-          npm install --global @anthropic-ai/claude-code@2.1.237
+          npm install --global @anthropic-ai/claude-code@2.1.308
           claude plugin validate .

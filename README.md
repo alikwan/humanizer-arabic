@@ -1,206 +1,258 @@
-# Humanizer
+<div dir="rtl">
 
-[![GitHub stars](https://img.shields.io/github/stars/blader/humanizer?style=flat)](https://github.com/blader/humanizer/stargazers) [![skills.sh installs](https://skills.sh/b/blader/humanizer)](https://skills.sh/blader/humanizer)
+# Humanizer Arabic: أنسنة النص العربي
 
-Humanizer makes AI-written text sound like a person wrote it, without changing what it says. It is built on Wikipedia's [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing), the guide Wikipedia editors use to catch AI-generated text, and it works in Claude Code, Codex, and any other agent that supports skills.
+تعيد هذه المهارة كتابة النص العربي الذي يبدو آليًّا حتى يقرأ كأن كاتبه كتبه، دون أن تغيّر ما يقوله. وهي النسخة العربية من [humanizer](https://github.com/blader/humanizer)، وتعمل في Claude Code وCodex وCursor وأي وكيل يدعم المهارات.
 
-**Before:**
-> I'm thrilled to announce that shared drafts are finally here! 🚀 For months, our own team was drowning in files named final_v7.docx — and we knew there had to be a better way. Now two people can edit the same doc at once, with every change appearing live for both of them. It's not just a feature; it's a whole new way to collaborate. Comments stay anchored to the exact sentence they reference, even as the text around them evolves. And the best part? It's available today on every plan, completely free. Let that sink in.
+**قبل:**
+> يسعدنا أن نعلن أن مكتبة الحي لم تعد مجرد مكان لاستعارة الكتب، بل أصبحت منصة ثقافية متكاملة! 📚 فقد تم تمديد ساعات العمل حتى العاشرة مساءً طوال أيام الأسبوع، مما يعكس التزامنا الراسخ بخدمة المجتمع. وعلاوة على ذلك، تمت إضافة قاعة للمذاكرة تتسع لأربعين طالبًا — في خطوة تلعب دورًا محوريًّا في تعزيز ثقافة القراءة. والأجمل؟ الاشتراك ما زال مجانيًّا. فالمعرفة حق للجميع.
 
-**After:**
-> Shared drafts are out today. For months our own team passed around files named final_v7.docx, so we built a way for two people to edit the same doc at once, with each person's changes showing up live for the other. Comments stay pinned to the sentence they're about, even when the text around them changes. It's free on every plan.
+**بعد:**
+> صارت مكتبة الحي تفتح حتى العاشرة مساءً كل أيام الأسبوع، وفيها الآن قاعة مذاكرة تتسع لأربعين طالبًا. والاشتراك ما زال مجانيًّا.
 
-In a blind test, judges preferred Humanizer's rewrite over the original AI text 16 times out of 16 ([#229](https://github.com/blader/humanizer/issues/229)).
+المهارة تحرّر للقارئ. وتجاوز كاشفات النص الآلي ليس من أهدافها.
 
-Humanizer edits for human readers. Getting past AI detectors is not a goal, and detectors still flag most of its output.
+## أقوى خمس علامات
 
-## The five strongest tells
+هذه أكثر علامات الكتابة الآلية شيوعًا، وتكفي رؤية أي منها مرة واحدة:
 
-These are the most common signs of AI writing, and Humanizer rewrites any of them on sight:
+1. **ليس كذا بل كذا:** «ليس مجرد تطبيق، بل أسلوب حياة.»
+2. **الخاتمة ذات السطر الواحد:** «وهنا بيت القصيد.»
+3. **أقوال تتظاهر بالعمق:** «في جوهر الأمر، ما يهم حقًّا هو…»
+4. **التمهيد المسرحي:** «في عالمنا المتسارع…»، «بصراحة؟»
+5. **الرد على معترض غائب:** «لا أقول إن التدريب غير مهم، لكن…»
 
-1. **Not X but Y:** "It's not just a feature, it's a shift."
-2. **One-line closers:** "Let that sink in."
-3. **Sayings that sound deep:** "At its core, what really matters is..."
-4. **A staged run-up:** "Here's the thing." "Honestly?"
-5. **Arguing with no one:** "I'm not saying X, but..."
+وفي العربية علامات لا توجد في الإنجليزية: «تم + مصدر»، و«يلعب دورًا»، و«علاوة على ذلك» في صدر كل فقرة، والترادف («الجهود والمساعي»)، والسجع الذي لا يطلبه المقام. وتفحص المهارة [33 نمطًا](#الأنماط-33) في المجموع.
 
-Humanizer checks for [26 patterns](#the-26-patterns) in all.
+## التثبيت
 
-## Installation
-
-Once installed, the skill answers to `/humanizer`.
+بعد التثبيت تُستدعى المهارة بـ`/humanizer-arabic`، أو بطلب عادي.
 
 ### Claude Code
 
+</div>
+
 ```text
-/plugin marketplace add blader/humanizer
-/plugin install humanizer@humanizer
+/plugin marketplace add alikwan/humanizer-arabic
+/plugin install humanizer-arabic@humanizer-arabic
 ```
 
-The plugin answers to `/humanizer:humanizer`. It needs Claude Code 2.1.142 or newer; on older versions, use `npx skills add blader/humanizer --global --agent claude-code`.
+<div dir="rtl">
+
+تُستدعى الإضافة بـ`/humanizer-arabic:humanizer-arabic`، وتحتاج Claude Code 2.1.142 أو أحدث. وفي الإصدارات الأقدم استعمل:
+
+</div>
+
+```bash
+npx skills add alikwan/humanizer-arabic --global --agent claude-code
+```
+
+<div dir="rtl">
 
 ### Codex
 
-```bash
-npx skills add blader/humanizer --global --agent codex
-```
-
-### Claude.ai and Claude Desktop
-
-Download this repository as a ZIP (**Code → Download ZIP**) and upload it as a skill in Settings.
-
-### Other agents
+</div>
 
 ```bash
-npx skills add blader/humanizer --global --agent '*'
+npx skills add alikwan/humanizer-arabic --global --agent codex
 ```
 
-This installs Humanizer for every agent the Skills CLI supports, including Gemini CLI, GitHub Copilot, and Windsurf. Leave off `--global` in any command above to install it only in the current project. For an agent the Skills CLI does not know, copy `SKILL.md` into its skill folder.
+<div dir="rtl">
 
-## Usage
+### Claude.ai وClaude Desktop
 
-Call the skill directly:
+نزّل المستودع ملفًّا مضغوطًا (**Code ← Download ZIP**)، وارفعه مهارةً من الإعدادات. والملف المضغوط لا يحوي حالات التقييم ولا الاختبارات.
 
-```
-/humanizer
+### وكلاء آخرون
 
-[paste your text here]
-```
+</div>
 
-Or ask in plain language:
-
-```
-Please humanize this text: [your text]
+```bash
+npx skills add alikwan/humanizer-arabic --global --agent '*'
 ```
 
-To rewrite a file, give Humanizer its path:
+<div dir="rtl">
 
-```
-Humanize the prose in docs/launch-post.md
-```
+يثبّت هذا الأمر المهارة في كل وكيل يعرفه Skills CLI، ومنها Gemini CLI وGitHub Copilot وWindsurf. احذف `--global` لتثبيتها في المشروع الحالي وحده. وفي وكيل لا يعرفه Skills CLI، انسخ `SKILL.md` ومجلد `references/` إلى مجلد مهاراته.
 
-### Match your voice
+## الاستعمال
 
-If you want the rewrite to sound more like you, include a sample:
+استدعِ المهارة مباشرة:
 
-```
-/humanizer
+</div>
 
-Here's a sample of my writing for voice matching:
-[paste 2-3 paragraphs of your own writing]
+```text
+/humanizer-arabic
 
-Now humanize this text:
-[paste AI text to humanize]
+[الصق النص هنا]
 ```
 
-Humanizer follows the sample's rhythm, word choice, punctuation, and deliberate quirks, including dashes if you use them.
+<div dir="rtl">
 
-## How it works
+أو اطلب بلغة عادية:
 
-A language model writes whatever is most likely to come next, so by default it makes the choice that fits the widest range of readers and subjects. A person chooses for one reader and one subject. Every tell Humanizer looks for is a form of that default choice: a sentence that signals importance instead of adding a fact, rhythm or formatting applied by rule, an ordinary fact dressed as a pivotal one, text left over from the chat, or a reply that re-explains what the reader already knows.
+</div>
 
-> "LLMs use statistical algorithms to guess what should come next. The result tends toward the most statistically likely result that applies to the widest variety of cases."
-> Wikipedia, ["Signs of AI writing"](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing)
+```text
+أعد صياغة هذا النص ليبدو بشريًّا: [النص]
+```
 
-Humanizer marks every tell it finds, strongest first. It drafts a rewrite without treating the original structure as fixed, checks the draft against the patterns and the original claims, and then writes the final version. It does not make things up. A name, number, date, quote, citation, or other factual detail must come from the source or the writer, and if a sentence needs a detail that is missing, Humanizer asks instead of inventing one.
+<div dir="rtl">
 
-When you paste text, Humanizer shows its work: the first rewrite, a short critique of anything that still sounds artificial, and the final version. Point it at a file and it changes only the prose, leaving code, data, frontmatter, and link targets alone. Personal writing keeps the writer's opinions and quirks. Technical and reference prose stays neutral and plain.
+ولتحرير ملف، أعطها مساره:
 
-## The 26 patterns
+</div>
 
-The patterns are numbered by strength and frequency. The first five justify an edit on a single sighting. Patterns marked *weak alone* count only when several tells share a passage, because a careful writer may use any one of them on purpose.
+```text
+نقّح النثر في docs/launch-post.md
+```
 
-### A. Staging instead of stating
+<div dir="rtl">
 
-| # | Pattern | Before | After |
-|---|---------|--------|-------|
-| 1 | **Not X but Y** | "It's not just X, it's Y", "This doesn't mean X. It means Y." | State the point directly |
-| 2 | **One-line closers and dramatic fragments** | "That is the real win." after every section; "This shows the importance of..." after an example; "No prior. No nostalgia." | Cut the closer that repeats or explains the example; merge fragments into a specific claim |
-| 3 | **Sayings that sound deep** | "At its core, what matters is...", "Symmetry is the language of trust" | Replace the saying with the specific claim |
-| 4 | **Staged run-up before the point** | "Let's dive in", "Honestly? It depends..." | Remove the run-up and state the point |
-| 5 | **Arguing with no one** | "This isn't mainly about...", "A tempting approach would be..." | Remove the unraised objection or fake option; keep any real claim |
+### مطابقة صوتك
 
-### B. Rhythm by rule
+إذا أردت أن تشبه الكتابة الجديدة كتابتك، فأرفق عيّنة منها:
 
-| # | Pattern | Before | After |
-|---|---------|--------|-------|
-| 6 | **Forced triads** | "innovation, inspiration, and insights"; three examples plus a lesson | Use the number of items the meaning needs |
-| 7 | **Repeated sentence openings** | "She noted... She noted... She filed..." | Merge the sentences or change the subject |
-| 8 | **Dashes as the universal connector** (*weak alone*) | "institutions—not the people—yet this continues—" | Use periods, commas, colons, or parentheses; match a sample that uses dashes |
-| 9 | **Stacked qualifiers** (*weak alone*) | "could potentially possibly be argued" | Keep only qualifiers the source supports |
-| 10 | **Hyphenated pairs everywhere** (*weak alone*) | "the report is high-quality" | Keep the hyphen before the noun or where the dictionary has one |
-| 11 | **Passive voice and missing subjects** (*weak alone*) | "No configuration file needed" | Name the actor when that helps |
+</div>
 
-### C. Inflation and borrowed authority
+```text
+/humanizer-arabic
 
-| # | Pattern | Before | After |
-|---|---------|--------|-------|
-| 12 | **Overused AI words** | "delve... testament... landscape... showcasing" | Use plain words |
-| 13 | **Inflated significance** | "marking a pivotal moment", "Despite challenges... continues to thrive", "The future looks bright" | Keep the fact and drop the significance; end on the last concrete fact |
-| 14 | **Vague connection or association** | "associated with the leadership of", "in connection with" | State the relationship the source gives |
-| 15 | **Shallow -ing riders** | "symbolizing... reflecting... showcasing..." | Keep only what the source supports |
-| 16 | **Sales language** | "nestled within the breathtaking region" | State what the thing is |
-| 17 | **Borrowed authority** | "Experts believe...", "cited in NYT, BBC, FT, and The Hindu" | Name a real source and what it said, or remove the claim or list |
-| 18 | **Avoiding is, are, and has** | "serves as... features... boasts" | "is... has" |
+هذه عيّنة من كتابتي لمطابقة الصوت:
+[الصق فقرتين أو ثلاثًا من كتابتك]
 
-### D. Formatting by rule
+والآن أعد كتابة هذا النص:
+[الصق النص الآلي]
+```
 
-| # | Pattern | Before | After |
-|---|---------|--------|-------|
-| 19 | **Bold as decoration** | "**OKRs**, **KPIs**"; "**Performance:** Performance improved" | Remove the bold; turn a labeled list into prose |
-| 20 | **Decorative headings** | "Strategic Negotiations And Partnerships", "🚀 Launch Phase:", "The decision, on one screen" | Sentence case; remove emojis and arrows; name what the section holds |
-| 21 | **Curly quotation marks** (*weak alone*) | `said “the project”` | `said "the project"` |
+<div dir="rtl">
 
-### E. Leftovers from the chat and the draft
+تتبع المهارة العيّنة في طول الجمل، واختيار الألفاظ، والترقيم، ونظام الأرقام، ومقدار التشكيل، وعاداتك المقصودة، ومنها الشرطات إن كنت تستعملها.
 
-| # | Pattern | Before | After |
-|---|---------|--------|-------|
-| 22 | **Chatbot residue** | "Great question! ... I hope this helps!" | Remove the wrapper and keep the content |
-| 23 | **Knowledge-limit disclaimers and guesses** | "While details are limited in available sources, it appears..." | State what the source shows, or remove the sentence |
-| 24 | **A heading repeated in the first sentence** | "## Performance" + "Speed matters." | Let the heading do the work |
-| 25 | **Writing about the document instead of its subject** | "This function was added to replace...", "compiled from...", "The table below compares..." | Describe the subject; state a convention only when the reader cannot see it |
+## كيف تعمل
 
-### F. Writing for the wrong reader
+النموذج اللغوي يكتب ما يرجح أن يأتي بعد، فيختار ما يصلح لأوسع جمهور. والكاتب يكتب لقارئ بعينه في موقف بعينه. وهذا ما سمّاه البلاغيون مطابقة الكلام لمقتضى الحال. وكل علامة تبحث عنها المهارة صورة من ذلك الخيار الافتراضي: جملة تعلن الأهمية بدل أن تضيف خبرًا، أو إيقاع وتنسيق بالقاعدة، أو خبر عادي يُلبس ثوب الحدث الكبير، أو بقايا محادثة، أو تركيب إنجليزي بألفاظ عربية، أو زخرف لا يطلبه المقام.
 
-| # | Pattern | Before | After |
-|---|---------|--------|-------|
-| 26 | **Re-explaining what the reader knows** | A reply that walks the diagnosis and proves the plan works before the decision | Lead with the decision; leave the diagnosis and the proof for the ticket that follows |
+تعلّم المهارة كل علامة تجدها، الأقوى أولًا. ثم تكتب مسودة لا تتقيد ببنية الأصل، وتفحصها مقابل الأنماط ومقابل أخبار الأصل، ثم تكتب النسخة النهائية. ولا تختلق شيئًا: الاسم والرقم والتاريخ والاقتباس والمصدر تأتي من النص أو من الكاتب. ولا تضيف إلى نص قانوني أو رسمي حكمًا أو التزامًا. وفي النص الشخصي وحده، كالخطبة والتدوينة، قد تضيف مثالًا بصوت الكاتب، وتخبره به.
 
-## Full example
+وتحفظ المهارة ما لا يُمسّ: الآيات والأحاديث والشعر والاقتباسات بحروفها وتشكيلها وتخريجها، والصيغ المتوارثة مثل «تحية طيبة وبعد»، ومصطلحات المجال بلفظها. والفصحى تبقى فصحى، والعامية تبقى عامية. وهي محرِّر أسلوب، لا مدقّق «قل ولا تقل»: ما أجازه المجمع أو صحّحته كتب التصويب لا تسمّيه خطأ.
 
-**Before (AI-sounding):**
-> I recently spent five unforgettable days in Lisbon last October, and let me tell you — this city completely stole my heart. From the moment I checked into my charming hotel perched high in the historic Alfama district, I knew I was somewhere truly special.
+حين تلصق نصًّا، تعرض المهارة المسودة، ثم نقدًا قصيرًا لما بقي آليًّا، ثم النسخة النهائية. وحين تعطيها ملفًّا، تغيّر النثر وحده، وتترك الشفرة والبيانات والترويسة وأهداف الروابط كما هي.
+
+## الأنماط (33)
+
+الأنماط §1–§26 تحفظ أرقام الأصل، والأنماط §27–§33 عربية. والأنماط §1–§5 تكفي رؤيتها مرة واحدة. والنمط الموسوم *لا يكفي وحده* لا يُحسب إلا إذا اجتمعت معه علامات أخرى في الفقرة نفسها، لأن الكاتب المتأني قد يختار أيًّا منها عن قصد.
+
+### أ. التمهيد بدل الإخبار
+
+| # | النمط | قبل | بعد |
+|---|-------|-----|-----|
+| 1 | **ليس كذا بل كذا** | «ليس مجرد أداة، بل منصة متكاملة»، «القضية ليست في… القضية في…» | قل الفكرة مباشرة، وأبقِ التقابل إذا ذكر النص من يعتقد العكس |
+| 2 | **الخواتيم ذات السطر الواحد والجمل المبتورة** | «وهنا بيت القصيد.» بعد كل قسم؛ «وهذا يؤكد أهمية…» بعد مثال؛ «لا تردّد. لا تراجع.» | احذف الخاتمة التي تكرر أو تشرح المثال، وادمج المبتور في خبر محدد |
+| 3 | **أقوال تتظاهر بالعمق** | «في جوهر الأمر، ما يهم حقًّا…»، «الوضوح لغة الثقة» | ضع مكان القول الخبر المحدد |
+| 4 | **التمهيد المسرحي قبل الفكرة** | «في عالمنا المتسارع»، «دعونا نستكشف»، «بصراحة؟» | احذف التمهيد وقل الفكرة |
+| 5 | **الردّ على معترض غائب** | «قد يظن البعض أن…»، «لا أقول إن…» | احذف الاعتراض الذي لم يُثر، وأبقِ الخبر |
+
+### ب. إيقاع بالقاعدة
+
+| # | النمط | قبل | بعد |
+|---|-------|-----|-----|
+| 6 | **الثلاثيات المفروضة** | «الإبداع والابتكار والتميّز»؛ ثلاثة أمثلة وعبرة | استعمل العدد الذي يحتاجه المعنى |
+| 7 | **تكرار مطالع الجمل** | «كما زار… كما تفقّد… كما التقى…» | ادمج الجمل أو غيّر المطلع، والعطف بالواو طبيعي |
+| 8 | **الشرطة رابطًا عامًّا** (*لا يكفي وحده*) | «تأخر الخط عامين — لكنه افتُتح» | النقطتان أو الفاصلة أو إعادة الصياغة، وتبقى الشرطتان حول الاعتراض |
+| 9 | **تكديس التحفّظات** (*لا يكفي وحده*) | «قد يكون من الممكن القول إنه ربما…» | أبقِ ما يسنده المصدر |
+| 10 | **المقابل الأجنبي بعد كل مصطلح** (*لا يكفي وحده*) | «التوقيع الرقمي (Digital Signature)» في كل مرة | اذكره عند أول ورود |
+| 11 | **المبني للمجهول وغياب الفاعل** (*لا يكفي وحده*) | «تُحفظ النتائج تلقائيًّا» | سمِّ الفاعل حين يفيد ذكره |
+
+### ج. التضخيم والسلطة المستعارة
+
+| # | النمط | قبل | بعد |
+|---|-------|-----|-----|
+| 12 | **الكلمات المفرطة** | «تعزيز… تسليط الضوء… حجر الزاوية… محوري» | ألفاظ عادية، والمصطلح يبقى |
+| 13 | **تضخيم الأهمية** | «علامة فارقة»، «رغم التحديات… تواصل»، «المستقبل واعد» | أبقِ الخبر واحذف الأهمية، وانتهِ بآخر واقعة |
+| 14 | **الصلة المبهمة** | «يرتبط بـ»، «في إطار» | سمِّ الصلة التي يذكرها المصدر |
+| 15 | **الذيول الشكلية** | «مما يعكس…»، «في خطوة تؤكد…» | أبقِ ما يسنده المصدر |
+| 16 | **لغة الإعلان** | «تتربّع في قلب الوادي الخلّاب» | قل ما هو الشيء |
+| 17 | **السلطة المستعارة** | «يرى الخبراء…»، «ظهر في الجزيرة وبي بي سي…» | سمِّ المصدر وما قاله، أو احذف الحكم |
+| 18 | **تجنّب الجملة الاسمية والفعل البسيط** | «يمثّل… يتمتع بـ… يحظى بـ» | جملة اسمية أو فعل بسيط |
+
+### د. التنسيق بالقاعدة
+
+| # | النمط | قبل | بعد |
+|---|-------|-----|-----|
+| 19 | **الخط العريض للزينة** | «**الأداء:** تحسّن الأداء» | احذف الخط العريض، وحوّل القائمة إلى نثر |
+| 20 | **العناوين المزخرفة** | «🚀 مرحلة الإطلاق:»، «القرار في شاشة واحدة» | احذف الرموز، وسمِّ ما في القسم |
+| 21 | **الترقيم والأرقام المستعارة** (*لا يكفي وحده*) | «شارك 90 طالبًا, ونجح ٧٥ منهم?» | «،» و«؛» و«؟»، ونظام واحد للأرقام وللتنصيص |
+
+### هـ. بقايا المحادثة والمسودة
+
+| # | النمط | قبل | بعد |
+|---|-------|-----|-----|
+| 22 | **بقايا المحادثة** | «سؤال رائع!… آمل أن يكون هذا مفيدًا!» | انزع الغلاف وأبقِ المحتوى |
+| 23 | **حدود المعرفة والتخمين** | «لا تتوفر معلومات كافية… ويُرجَّح أنه…» | قل ما في المصدر، أو احذف الجملة |
+| 24 | **عنوان يكرّره السطر الأول** | «## الأداء» ثم «السرعة مهمة.» | دع العنوان يقوم بعمله |
+| 25 | **الكلام عن الوثيقة لا عن موضوعها** | «في هذا المقال سنتناول…»، «أُضيفت هذه الدالة لتحل محل…» | صف الموضوع، واذكر الاصطلاح إذا لم يستطع القارئ أن يستنتجه |
+
+### و. الكتابة لقارئ غير مقصود
+
+| # | النمط | قبل | بعد |
+|---|-------|-----|-----|
+| 26 | **إعادة شرح ما يعرفه القارئ** | رد يعيد التشخيص ويثبت الخطة قبل القرار | ابدأ بالقرار، وأبقِ الخبر الذي لا يعرفه القارئ |
+
+### ز. العُجمة: أثر الترجمة الكامنة
+
+| # | النمط | قبل | بعد |
+|---|-------|-----|-----|
+| 27 | **الفعل الخاوي والمصدر المسبوك** (*لا يكفي وحده*) | «تم تدشين المبنى من قِبَل رئيس البلدية» | «دشّن رئيس البلدية المبنى» |
+| 28 | **المتلازمات المترجمة** (*لا يكفي وحده*) | «يلعب دورًا»، «بشكل كبير»، «وبالتالي» | «يؤدي دورًا»، «كثيرًا»، «ولذلك»، دون أن يُسمّى ذلك تصحيحًا |
+| 29 | **التوكيد والتقديم بلا غرض** | «إنّ… ومما لا شك فيه… بكل تأكيد» | احذف المؤكِّد الذي لا يرد على شك |
+| 30 | **الروابط الجاهزة في صدور الفقرات** | «تجدر الإشارة إلى أن… وعلاوة على ذلك…» | احذف الرابط أو سمِّ الصلة |
+
+### ح. الزخرف بلا مقام
+
+| # | النمط | قبل | بعد |
+|---|-------|-----|-----|
+| 31 | **الترادف المزدوج** | «الجهود والمساعي»، «واضح وجليّ» | لفظ واحد، إلا إذا حمل كل لفظ معنى |
+| 32 | **السجع المتكلّف** | «بخطى ثابتة وإرادة صادقة» | المعنى الذي تحت الفاصلة، ويبقى السجع في الخطبة |
+| 33 | **خلط المستويات** | «أنّى للمرء… بس يحتاج دقيقتين» | مستوى واحد، والعامية في النص العامي ليست علامة |
+
+## مثال كامل
+
+**قبل (يبدو آليًّا):**
+> قضيت خمسة أيام لا تُنسى في مدينة فاس في أكتوبر الماضي، ودعوني أخبركم — لقد خطفت هذه المدينة قلبي تمامًا! فمنذ اللحظة التي وصلت فيها إلى الرياض الساحر الذي أقمت فيه في قلب المدينة القديمة، أدركت أنني في مكان استثنائي بكل المقاييس.
 >
-> Yes, the famous hills are challenging — with countless stairs between my hotel and everything else, my legs certainly felt it! — but every climb rewards you with breathtaking, panoramic views that make it all worthwhile.
+> نعم، أزقة المدينة القديمة متاهة حقيقية — وقد ضعت فيها أكثر من مرة! — لكن كل منعطف يكافئك بمشهد يأسر الألباب ويخطف الأنظار.
 >
-> No trip would be complete without riding the iconic Tram 28, a roughly forty-minute journey shared with plenty of fellow travelers eager to capture the magic. And the food? Simply divine. While the pastéis de nata at Pastéis de Belém are a beloved national treasure, my absolute favorite came from a hidden gem in Graça, still warm from the oven.
+> ولا تكتمل أي زيارة دون التوجه إلى دار الدباغة الشهيرة، حيث تمتزج الألوان والروائح في تجربة فريدة من نوعها. أما الطعام؟ فحدّث ولا حرج. وعلى الرغم من أن البسطيلة في المطاعم الكبرى تُعدّ كنزًا وطنيًّا، فإن أفضل ما تذوقته كان في دكان صغير قرب باب بوجلود، خرج للتو من الفرن.
 >
-> But what truly makes Lisbon special isn't just the sights — it's the feeling. Wander just a block or two above the main squares and you'll discover a quieter, more authentic side of the city, inviting you to slow down and savor every moment.
+> لكن ما يجعل فاس مميزة حقًّا ليس معالمها فحسب، بل الإحساس الذي تتركه فيك. ابتعد قليلًا عن الشوارع الرئيسية وستكتشف وجهًا أهدأ وأكثر أصالة للمدينة، يدعوك إلى التمهل والاستمتاع بكل لحظة.
 >
-> Of course, the must-see São Jorge Castle offers stunning views over the rooftops below. The queues can be long, but the experience is absolutely worth it for any history buff or curious traveler.
+> هل سأعود؟ بكل تأكيد — في الربيع هذه المرة، وبحذاء أفضل! ففاس ليست مجرد مدينة تزورها، بل مدينة تقع في حبها مرة بعد مرة. ✨
+
+**بعد:**
+> قضيت خمسة أيام في فاس في أكتوبر الماضي. أقمت في رياض داخل المدينة القديمة، وأزقتها متاهة ضعت فيها أكثر من مرة، لكن المشي فيها كان يستحق التعب.
 >
-> Would I go back? Absolutely — next time in spring, and with better shoes! Lisbon isn't just a place to visit; it's a place to fall in love with, again and again. ✨
-
-**After:**
-> I spent five days in Lisbon last October. My hotel was up in Alfama, with a lot of stairs between it and everything else, and my legs felt every one of them. The views from the top were worth the climb.
+> زرت دار الدباغة كما يفعل كل زائر، بألوانها وروائحها. والبسطيلة في المطاعم الكبرى هي المشهورة، لكن ألذّ ما أكلت كان من دكان صغير قرب باب بوجلود، وقد خرج للتو من الفرن.
 >
-> Everyone tells you to ride Tram 28, so I did. The trip took about forty minutes, and most of the car was other tourists taking pictures out the windows. The custard tarts at Pastéis de Belém are the famous ones, but my favorite came from a place in Graça, still warm from the oven.
+> وأحب ما في فاس يبدأ حين تبتعد قليلًا عن الشوارع الرئيسية، فتهدأ الأزقة ولا يستعجل أحد.
 >
-> The part of Lisbon I liked best starts a block or two above the main squares, where the streets go quiet and nobody is in a hurry. São Jorge Castle has good views over the rooftops and a long queue to get them.
->
-> I'd go back, in spring next time, and with better shoes.
+> سأعود، في الربيع هذه المرة، وبحذاء أفضل.
 
-## Sources
+## المنهج والمصادر
 
-- [Wikipedia: Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) is the source for the pattern list.
-- [WikiProject AI Cleanup](https://en.wikipedia.org/wiki/Wikipedia:WikiProject_AI_Cleanup) maintains the page.
+- **الأنماط §1–§26** من [humanizer](https://github.com/blader/humanizer) 3.1.0، المبنية على صفحة ويكيبيديا [«Signs of AI writing»](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing). ومقابلة كل نمط بأصله في [`references/upstream-mapping.md`](references/upstream-mapping.md).
+- **الأنماط §27–§33 والقواعد العربية** من كتب البلاغة والنحو واللغة، كالإيضاح للقزويني ودلائل الإعجاز للجرجاني والبيان والتبيين للجاحظ والمثل السائر لابن الأثير، ومن معاجم الاستعمال المعاصر كمعجم الصواب اللغوي، ومن أدلة التحرير، ومن الدراسات التجريبية على النص العربي المولَّد.
+- **التحقق من الشواهد:** كل شاهد تراثي قوبل بحروفه في [الشاملة](https://shamela.ws) و[تراث](https://app.turath.io)، وله مفتاح `book_id/page_id` ورابطان وبطاقة طبعة في [`references/sources.md`](references/sources.md). ولا يُنسب كلام محقق إلى المؤلف. والكتب الحديثة يُنقل معناها، ولا يزيد المقتبس منها على اثنتي عشرة كلمة. والأدلة ذات الرخصة المقيّدة يُحال إليها ولا يُنقل منها.
+- **أعراف المقامات** في [`references/registers.md`](references/registers.md)، و**أحكام التراكيب المترجمة** في [`references/calques.md`](references/calques.md).
+- **التقييم:** في `evals/` حالات تطوير، وفي `evals-holdout/` حالات حجز لا تُستعمل في التحسين. وفيها نصوص من ChatGPT وGemini وClaude، وحالات ضابطة بنص بشري لقياس الإنذار الكاذب. وبعض الحالات لا يُودَع لأن مصدرها بلا رخصة معلنة. وتُشغَّل بـ`claude plugin eval`.
+- **الماسح** `scripts/scan_ar.py` يقيس كثافة العلامات، والأرقام الناقصة والمضافة، ونسبة الجمل الباقية. وهو أداة للصيانة والقياس، والمهارة لا تستدعيه.
 
-## Version history
+## سجل الإصدارات
 
-See [CHANGELOG.md](CHANGELOG.md).
+انظر [CHANGELOG.md](CHANGELOG.md). وللقراءة بالإنجليزية: [README.en.md](README.en.md).
 
-## License
+## الرخصة
 
-MIT
+MIT. والمهارة مبنية على [humanizer](https://github.com/blader/humanizer) من Siqi Chen (blader)، برخصة MIT.
 
-If Humanizer helps you, a star helps other people find it.
+</div>

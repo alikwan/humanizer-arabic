@@ -5,3 +5,4 @@ evals/academic-abstract-generic/
 evals/human-control-academic-tam/
 evals-holdout/holdout-kfupm-jais-abstract/
 evals/human-control-wikinews-2017/
+__pycache__/

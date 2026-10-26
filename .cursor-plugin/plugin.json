@@ -1,12 +1,12 @@
 {
-  "name": "humanizer",
-  "description": "Rewrite AI-sounding text so it reads like the writer without changing what it says.",
-  "version": "3.1.0",
+  "name": "humanizer-arabic",
+  "description": "Rewrite AI-sounding Arabic text so it reads like the writer, without changing what it says.",
+  "version": "1.0.0",
   "author": {
-    "name": "blader"
+    "name": "alikwan"
   },
-  "homepage": "https://github.com/blader/humanizer",
-  "repository": "https://github.com/blader/humanizer",
+  "homepage": "https://github.com/alikwan/humanizer-arabic",
+  "repository": "https://github.com/alikwan/humanizer-arabic",
   "license": "MIT",
-  "keywords": ["writing", "editing", "humanize", "prose", "style"]
+  "keywords": ["arabic", "عربي", "writing", "editing", "humanize"]
 }

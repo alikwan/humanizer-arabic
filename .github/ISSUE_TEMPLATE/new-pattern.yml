@@ -1,24 +1,34 @@
-name: New tell
-description: A sign of AI writing that no current pattern catches.
+name: علامة جديدة
+description: علامة كتابة آلية لا يلتقطها أي نمط قائم.
 labels: ["enhancement"]
 body:
   - type: textarea
     id: before
     attributes:
-      label: Example
-      description: Real text that shows the tell. Remove anything private.
+      label: المثال
+      description: نص حقيقي فيه العلامة. احذف منه كل ما هو خاص.
     validations:
       required: true
   - type: textarea
     id: after
     attributes:
-      label: How a person would write it
+      label: كيف يكتبه إنسان
     validations:
       required: true
   - type: textarea
     id: why
     attributes:
-      label: Why no current pattern covers it
-      description: Name the closest existing pattern and say why it misses this. Most new tells fit into an existing pattern.
+      label: لماذا لا يغطيه نمط قائم
+      description: سمِّ أقرب نمط قائم، وقل لماذا لا يلتقط هذه العلامة. أكثر العلامات الجديدة تدخل في نمط قائم.
     validations:
       required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: المصدر
+      description: كتاب أو دراسة أو دليل تحرير يسند العلامة، بالجزء والصفحة أو بالرابط. اختياري.
+  - type: textarea
+    id: false-alarm
+    attributes:
+      label: حالة إنذار كاذب
+      description: نص بشري فيه العبارة نفسها مستعملة عن قصد، إن وجدته.
