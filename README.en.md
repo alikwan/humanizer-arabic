@@ -6,7 +6,7 @@
 
 Rewrite AI-sounding Arabic text so it reads like the writer, without changing what it says.
 
-[![Version](https://img.shields.io/badge/version-1.1.0-0f5257)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-1.2.0-0f5257)](CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/license-MIT-0f5257)](LICENSE)
 [![Patterns](https://img.shields.io/badge/patterns-33-0f5257)](README.md#الأنماط-33)
 [![Based on humanizer](https://img.shields.io/badge/based_on-humanizer_3.1.0-5b6b70)](https://github.com/blader/humanizer)
@@ -23,11 +23,11 @@ Humanizer Arabic is the Arabic adaptation of [Humanizer](https://github.com/blad
 
 | قبل | بعد |
 |---|---|
-| يسعدنا أن نعلن أن مكتبة الحي لم تعد مجرد مكان لاستعارة الكتب، بل أصبحت منصة ثقافية متكاملة! 📚 فقد تم تمديد ساعات العمل حتى العاشرة مساءً طوال أيام الأسبوع، مما يعكس التزامنا الراسخ بخدمة المجتمع. وعلاوة على ذلك، تمت إضافة قاعة للمذاكرة تتسع لأربعين طالبًا — في خطوة تلعب دورًا محوريًّا في تعزيز ثقافة القراءة. والأجمل؟ الاشتراك ما زال مجانيًّا. فالمعرفة حق للجميع. | صارت مكتبة الحي تفتح حتى العاشرة مساءً كل أيام الأسبوع، وفيها الآن قاعة مذاكرة تتسع لأربعين طالبًا. والاشتراك ما زال مجانيًّا. |
+| يسعدنا أن نعلن أن مكتبة الحي لم تعد مجرد مكان لاستعارة الكتب، بل أصبحت منصة ثقافية متكاملة! 📚 فقد تم تمديد ساعات العمل حتى العاشرة مساءً طوال أيام الأسبوع، مما يعكس التزامنا الراسخ بخدمة المجتمع. وعلاوة على ذلك، تمت إضافة قاعة للمذاكرة تتسع لأربعين طالبًا — في خطوة تلعب دورًا محوريًّا في تعزيز ثقافة القراءة. والأجمل؟ الاشتراك ما زال مجانيًّا. فالمعرفة حق للجميع. | يسعدنا أن نخبركم أن مكتبة الحي صارت تفتح أبوابها حتى العاشرة مساءً طوال أيام الأسبوع، وأن فيها الآن قاعة للمذاكرة تتسع لأربعين طالبًا. ويبقى الاشتراك مجانيًّا للجميع كما كان. |
 
 </div>
 
-The rewrite keeps every fact (the new hours, every day of the week, a study room for forty students, free membership) and drops the announcement, the "not just X but Y" contrast, the inflated significance, and the closing slogan.
+The rewrite keeps every fact (the new hours, every day of the week, a study room for forty students, free membership) and the warm tone of an announcement. It drops the "not just X but Y" contrast, the inflated significance, the staged question, the dash, the emoji, and the closing slogan, and joins what was left into two connected sentences.
 
 ## What it does
 
@@ -35,6 +35,7 @@ The rewrite keeps every fact (the new hours, every day of the week, a study room
 - Preserves facts, negation, uncertainty, conditions, actors, timing, and quantities. It adds no name, number, date, quote, or source, and no provision or obligation to legal or official text. In personal writing only, it may add an explicitly hypothetical example and discloses the addition. It must not invent the writer's experiences or feelings.
 - Keeps Quran verses, hadith, poetry, and other quotations letter for letter, with their diacritics and attribution. Keeps inherited formulas, such as letter openings and closings, and the terms of each field.
 - Keeps Modern Standard Arabic as Modern Standard Arabic and dialect as dialect, unless the writer asks otherwise.
+- Builds as well as cuts. It keeps the genre's tone, links sentences by what connects them, and writes at the length the occasion calls for, so a rewrite is not cut down to a list of facts.
 - Edits style. It does not mark as an error a usage that the Arabic Language Academy accepts or that usage dictionaries call correct.
 
 Getting past AI detectors is not a goal.
