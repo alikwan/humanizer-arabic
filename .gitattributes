@@ -2,3 +2,4 @@
 /evals/** export-ignore
 /evals-holdout/** export-ignore
 /tests/** export-ignore
+/.github/assets/** export-ignore
