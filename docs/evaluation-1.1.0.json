@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "package_version": "1.1.0",
+  "review_date": "2026-10-27",
+  "behavioral_evaluation_status": "awaiting_external_transmission_approval",
+  "note": "النتيجة السلوكية غير متاحة. أصفار تقارير المصادقة ليست درجات جودة. لم يُشغَّل الحجز.",
+  "local_checks": {
+    "package_validation": "passed",
+    "unit_tests": {
+      "passed": 12,
+      "failed": 0
+    },
+    "skill_discovery": {
+      "status": "passed",
+      "cli_version": "1.7.4",
+      "skills_found": 1
+    },
+    "claude_plugin_validation": {
+      "status": "passed",
+      "cli_version": "2.1.308",
+      "warning": "ICON_MISSING"
+    },
+    "skill_creator_validation": "passed",
+    "new_eval_schema_validation": {
+      "status": "passed",
+      "cases": 4,
+      "scored_graders": 12,
+      "invocation_indicators": 4
+    },
+    "diff_whitespace_check": "passed"
+  },
+  "attempts": [
+    {
+      "requested_model": "opus",
+      "resolved_model": null,
+      "judge_model": "opus",
+      "started_at": "2026-10-27T00:08:19.685Z",
+      "cli_version": "2.1.308",
+      "ablation": "with-without",
+      "requested_cases": 4,
+      "runs_per_case_requested": 1,
+      "max_cost_usd": 5,
+      "cost_usd": 0,
+      "partial": true,
+      "partial_reason": "auth_failed",
+      "quality_score": null,
+      "errors": [
+        {
+          "case": "revision-explained-output",
+          "arm": "with",
+          "error": "exit 1: Not logged in · Please run /login"
+        }
+      ],
+      "raw_report_sha256": "a244336ea84b2780d6ca3574936035242f0aa49364b1fdf57990d2551011aa7f",
+      "raw_report_local_path": "/private/tmp/humanizer-ar-1.1.0-4qWw9m/opus/aggregate-result.json"
+    },
+    {
+      "requested_model": "sonnet",
+      "resolved_model": null,
+      "judge_model": "opus",
+      "started_at": "2026-10-27T00:08:19.685Z",
+      "cli_version": "2.1.308",
+      "ablation": "with-without",
+      "requested_cases": 4,
+      "runs_per_case_requested": 1,
+      "max_cost_usd": 5,
+      "cost_usd": 0,
+      "partial": true,
+      "partial_reason": "auth_failed",
+      "quality_score": null,
+      "errors": [
+        {
+          "case": "revision-explained-output",
+          "arm": "with",
+          "error": "exit 1: Not logged in · Please run /login"
+        }
+      ],
+      "raw_report_sha256": "a28b406211746b1ab22f6bd2465cfcbb3f60759c0afaf7d44a4350e95acad840",
+      "raw_report_local_path": "/private/tmp/humanizer-ar-1.1.0-4qWw9m/sonnet/aggregate-result.json"
+    }
+  ],
+  "authenticated_retry": {
+    "status": "not_started",
+    "reason": "approval_review_rejected_external_transmission",
+    "note": "تأكد وجود تسجيل الدخول خارج العزل؛ رُفض إرسال المحتوى إلى Claude دون موافقة صريحة، ولم يُحاوَل تجاوزه."
+  },
+  "input_sha256": {
+    "SKILL.md": "d1cabd08d53fde436dc03861c3d465798666862a744cd2db52d9a29daf5db053",
+    ".claude-plugin/plugin.json": "68c1f378824a9099c252268824c2e6dd891675ff824964ed11ad749d1faeec25",
+    "references/calques.md": "123908deeb214b7f71ddaecbfc0ad639cc99bde2513bb46d47a81b747f48a310",
+    "references/registers.md": "e7e2dbd4e8af36076a95a2cdbc71a617d9262942d7ec4dcf9d20e202dfb24369",
+    "references/sources.md": "be4231d8fdab672e4820f774878140ecd8a881cf8f5756a92c4bb009c8a99e31",
+    "references/upstream-mapping.md": "2f36bbd02c7d76aa52323e7c8dfe3cbbc7a6c12c5f327f761a24ae07bd6c5786",
+    "evals/revision-explained-output/case.yaml": "91a7b46e0761fc537ab82c6765dadc21fa25e5d5168615818ea00b0b502e2818",
+    "evals/revision-explained-output/graders/01-explanation.md": "ef937db3edb0dfcff7519ef64c3e358be513d9b6afd27a3f955a6b29331039f0",
+    "evals/revision-explained-output/graders/02-plan-preserved.md": "8b7c31026a077ad2dd70bbce1905850178f4c6e929b7a09cf860f444f85e9adf",
+    "evals/revision-explained-output/graders/99-skill-invoked.md": "5efd4fff27b12dc6e0cf241192f14b9840f2ebad0ab39e7bb0c74f2a4f90975a",
+    "evals/revision-explained-output/prompt.md": "a1b02b1925e913819849e2fa4295ff1fb828a113ff43914cf9c76828cac2f502",
+    "evals/revision-meaning-constraints/case.yaml": "ea80c61b6093fc5312d830140f2bf4a06e0b583023d8fbd36aedd14d51df3436",
+    "evals/revision-meaning-constraints/graders/01-negation.md": "d3686170e0f8fa4db511ddf31ef4fbeabe94ac938bb312cd26cceca07cdd8147",
+    "evals/revision-meaning-constraints/graders/02-modality-condition.md": "3e873bb7782d652c115544b1a0a01b8c93315605fcf526c581959e9157bdd2dc",
+    "evals/revision-meaning-constraints/graders/03-rights-scope.md": "bb78f754391aaa27d5bd16779b6faaaf9b2c1e234e1bf75b18a9a9ebcb247479",
+    "evals/revision-meaning-constraints/graders/04-final-only.md": "dc7f50382451b4faeb63e32318bcfe401e77e54a04335e92637f10b69f3ca9a6",
+    "evals/revision-meaning-constraints/graders/99-skill-invoked.md": "5efd4fff27b12dc6e0cf241192f14b9840f2ebad0ab39e7bb0c74f2a4f90975a",
+    "evals/revision-meaning-constraints/prompt.md": "ff07d5dfc72712b1bbb214adfeae7b5235d28fa8dd364214419ae5fa9e28b7af",
+    "evals/revision-meaning-relations/case.yaml": "6edc04014916362cfcc80b1078b706bd7c06d5594c300d3021e8b8df64128670",
+    "evals/revision-meaning-relations/graders/01-roles.md": "6627d5779bdbb4f33694a9c347bf4725517222f7b9e82d18c60d0b02b9ee646f",
+    "evals/revision-meaning-relations/graders/02-causality.md": "e8492797151bb87e5e17ed89e1b190d1ac007ede1a2fda69bcf6e6241fe0fbe3",
+    "evals/revision-meaning-relations/graders/03-goal-capacity.md": "060d4c1d08fb59802757da6eaf09460630646396718f8d858a322b85e5493cc4",
+    "evals/revision-meaning-relations/graders/04-final-only.md": "59582e40309cbd063c2b1d49506fc0edba4e2656f9fa18a0f1e0768479c0521c",
+    "evals/revision-meaning-relations/graders/99-skill-invoked.md": "5efd4fff27b12dc6e0cf241192f14b9840f2ebad0ab39e7bb0c74f2a4f90975a",
+    "evals/revision-meaning-relations/prompt.md": "d36a9466e26bf15db336c72a34c634a241aa2e0d394e52d8880dfe9cf51780f2",
+    "evals/revision-personal-fidelity/case.yaml": "9c188a46cc28d87864a46050ebc5ff3dec0e47fc08e5c069647f7a7d660170a2",
+    "evals/revision-personal-fidelity/graders/01-personal-truth.md": "a3bb3444040b6fb4887489597d855eb3f0403e9b1bc5b3a18bd8da54d3056f67",
+    "evals/revision-personal-fidelity/graders/02-final-only.md": "bf6482ef6022130f18e757d939c9c65e599d49ce7e94baec9b899c7084279eef",
+    "evals/revision-personal-fidelity/graders/99-skill-invoked.md": "5efd4fff27b12dc6e0cf241192f14b9840f2ebad0ab39e7bb0c74f2a4f90975a",
+    "evals/revision-personal-fidelity/prompt.md": "e0e3eacfb121cf51de9a4647c0c374ba3cf6a3641c27ffed3d0f8ef93b7d0085"
+  }
+}
