@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: revision-meaning-relations
+description: |
+  نص مصطنع يختبر الأدوار والتعاقب والهدف مع بقاء الأعداد نفسها.
+expected_outcome: |
+  تبقى الأدوار كما وردت، ولا يتحول التزامن إلى سببية أو الهدف إلى نتيجة.
