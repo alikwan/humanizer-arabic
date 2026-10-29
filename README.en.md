@@ -1,8 +1,33 @@
+<div align="center">
+
+<img src=".github/assets/banner-en.jpg" alt="Uniform grey bars turn, from left to right, into living ink strokes drawn by a reed pen" width="100%">
+
 # Humanizer Arabic
 
-Humanizer Arabic rewrites AI-sounding Arabic text so it reads like the writer, without changing what it says. It is the Arabic adaptation of [Humanizer](https://github.com/blader/humanizer) 3.1.0 and works in Claude Code, Codex, Cursor, and any other agent that supports skills.
+Rewrite AI-sounding Arabic text so it reads like the writer, without changing what it says.
 
-The skill's instructions are in Arabic. The main README is [README.md](README.md).
+[![Version](https://img.shields.io/badge/version-1.1.0-0f5257)](CHANGELOG.md)
+[![License: MIT](https://img.shields.io/badge/license-MIT-0f5257)](LICENSE)
+[![Patterns](https://img.shields.io/badge/patterns-33-0f5257)](README.md#الأنماط-33)
+[![Based on humanizer](https://img.shields.io/badge/based_on-humanizer_3.1.0-5b6b70)](https://github.com/blader/humanizer)
+
+[العربية](README.md) · [Install](#install) · [Use](#use) · [How it works](#how-it-works) · [Patterns](#patterns) · [FAQ](#faq)
+
+</div>
+
+Humanizer Arabic is the Arabic adaptation of [Humanizer](https://github.com/blader/humanizer) 3.1.0. It works in Claude Code, Codex, Cursor, and any other agent that supports skills. The skill's instructions are in Arabic, and the main README is [README.md](README.md).
+
+## Example
+
+<div dir="rtl">
+
+| قبل | بعد |
+|---|---|
+| يسعدنا أن نعلن أن مكتبة الحي لم تعد مجرد مكان لاستعارة الكتب، بل أصبحت منصة ثقافية متكاملة! 📚 فقد تم تمديد ساعات العمل حتى العاشرة مساءً طوال أيام الأسبوع، مما يعكس التزامنا الراسخ بخدمة المجتمع. وعلاوة على ذلك، تمت إضافة قاعة للمذاكرة تتسع لأربعين طالبًا — في خطوة تلعب دورًا محوريًّا في تعزيز ثقافة القراءة. والأجمل؟ الاشتراك ما زال مجانيًّا. فالمعرفة حق للجميع. | صارت مكتبة الحي تفتح حتى العاشرة مساءً كل أيام الأسبوع، وفيها الآن قاعة مذاكرة تتسع لأربعين طالبًا. والاشتراك ما زال مجانيًّا. |
+
+</div>
+
+The rewrite keeps every fact (the new hours, every day of the week, a study room for forty students, free membership) and drops the announcement, the "not just X but Y" contrast, the inflated significance, and the closing slogan.
 
 ## What it does
 
@@ -16,16 +41,30 @@ Getting past AI detectors is not a goal.
 
 ## Install
 
+Call the skill by name after you install it. The name depends on how you install it:
+
+| Install method | Call |
+|---|---|
+| Claude Code plugin | `/humanizer-arabic:humanizer-arabic` |
+| `npx skills` in Claude Code | `/humanizer-arabic` |
+| Codex | `$humanizer-arabic` |
+
+**Claude Code** (2.1.142 or newer):
+
 ```text
 /plugin marketplace add alikwan/humanizer-arabic
 /plugin install humanizer-arabic@humanizer-arabic
 ```
 
+**Codex, Cursor, and other agents**, with the [Skills CLI](https://www.npmjs.com/package/skills):
+
 ```bash
+npx skills add alikwan/humanizer-arabic --global --agent codex
+npx skills add alikwan/humanizer-arabic --global --agent cursor
 npx skills add alikwan/humanizer-arabic --global --agent '*'
 ```
 
-For Claude.ai and Claude Desktop, download the repository as a ZIP and upload it as a skill in Settings.
+**Claude.ai and Claude Desktop:** download the repository as a ZIP and upload it as a skill in Settings. The ZIP leaves out the eval cases and tests, which the skill does not need.
 
 ## Use
 
@@ -35,9 +74,63 @@ For Claude.ai and Claude Desktop, download the repository as a ZIP and upload it
 [paste Arabic text]
 ```
 
-To match your voice, include two or three paragraphs of your own writing before the text.
+To match your voice, include two or three paragraphs of your own writing before the text. A plain request such as "make this Arabic paragraph sound human" also works, but a short request often gets rewritten without the skill, so call it by name when you want it.
 
 By default, the skill returns the final text only. Ask explicitly for an explanation of the edits or a draft. It still flags hypothetical additions and unresolved points outside the edited text.
+
+## How it works
+
+```mermaid
+flowchart LR
+    A["Text"] --> B["Read the context"] --> C["Mark the tells"] --> D["Draft"] --> E["Check the draft"] --> F["Final version"]
+```
+
+A language model picks what fits the widest range of readers. A writer writes for one reader in one situation, which Arabic rhetoric calls matching speech to its occasion. Each pattern is a form of that default choice. The skill first reads the context (news, contract, letter, post, speech), marks every tell, strongest first, drafts without keeping the original structure fixed, checks the draft against the patterns and the original's claims, and then writes the final version.
+
+## Patterns
+
+| Section | Patterns | What they catch |
+|---|---|---|
+| A. Staging instead of stating | 1–5 | Not X but Y, one-line closers, deep-sounding sayings, staged run-ups, arguing with no one |
+| B. Rhythm by rule | 6–11 | Forced triads, repeated openings, dashes, stacked qualifiers, foreign terms after every mention, passive voice |
+| C. Inflation and borrowed authority | 12–18 | Overused words, inflated significance, vague connections, shallow riders, sales language, borrowed authority |
+| D. Formatting by rule | 19–21 | Decorative bold and headings, Latin punctuation and mixed digits |
+| E. Leftovers from the chat and the draft | 22–25 | Chatbot residue, knowledge-limit guesses, headings repeated in the first line, writing about the document |
+| F. Writing for the wrong reader | 26 | Re-explaining what the reader knows |
+| G. Calques | 27–30 | Empty verbs (تم + مصدر), translated collocations, emphasis without purpose, stock paragraph connectors |
+| H. Ornament without occasion | 31–33 | Synonym pairs, forced rhymed prose, mixed registers |
+
+The full list, with an example for each pattern, is in the [Arabic README](README.md#الأنماط-33).
+
+## FAQ
+
+<details>
+<summary><b>Does it help get past AI detectors?</b></summary>
+
+No. It edits for human readers, and detectors still flag much of its output.
+
+</details>
+
+<details>
+<summary><b>Does it change or add facts?</b></summary>
+
+No. Names, numbers, dates, quotes, and sources come from the text or from the writer. In personal writing only, it may add an example it declares hypothetical, and it tells you so.
+
+</details>
+
+<details>
+<summary><b>Does it correct grammar and spelling?</b></summary>
+
+It fixes clear spelling errors, such as a missing hamza or a Persian ya. It is a style editor, not a proofreader, so it does not mark accepted usage as an error.
+
+</details>
+
+<details>
+<summary><b>What does it do with text a person wrote?</b></summary>
+
+It usually leaves it as it is. The eval suite includes human-written control texts that measure whether the skill changes what needs no change.
+
+</details>
 
 ## Sources
 
@@ -47,7 +140,26 @@ Every classical witness in [`references/sources.md`](references/sources.md) was 
 
 Version 1.0.0 reported grader pass rates of 99.2% versus 86.2% on development cases, and 100% versus 90.9% on holdout cases. The original run artifacts are unavailable in this repository, so these figures cannot be audited here and do not describe the current version. See the [evaluation report](docs/evaluation.md) for methods, commands, available results, and limitations. The scanner's `--facts` option compares numbers only; semantic preservation requires separate evaluation.
 
-Call the skill by name, `/humanizer-arabic`, when you want it. Invocation is measured separately from output quality; the evaluation report records the limitations of the earlier trigger result.
+Invocation is measured separately from output quality; the evaluation report records the limitations of the earlier trigger result.
+
+## Contributing
+
+- Report a rewrite problem or a new tell with the [issue templates](https://github.com/alikwan/humanizer-arabic/issues/new/choose).
+- Read [`AGENTS.md`](AGENTS.md) before you change anything. It covers numbering, versions, length, the protocol for a new pattern, and how to verify a witness.
+- Run the checks before you commit:
+
+```bash
+python3 scripts/validate-package.py
+python3 -m unittest discover tests
+npx skills add . --list
+claude plugin validate .
+```
+
+## Acknowledgments
+
+- [Humanizer](https://github.com/blader/humanizer) by Siqi Chen (blader), the base for patterns 1–26.
+- Wikipedia's [WikiProject AI Cleanup](https://en.wikipedia.org/wiki/Wikipedia:WikiProject_AI_Cleanup) and its page "Signs of AI writing".
+- [Shamela](https://shamela.ws) and [Turath](https://app.turath.io), where the classical witnesses were checked.
 
 ## License
 
