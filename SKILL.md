@@ -2,7 +2,7 @@
 name: humanizer-arabic
 description: |
   Rewrite AI-sounding Arabic text so it reads like the writer, without changing what it says.
-  أعِد كتابة النص العربي الذي يبدو آليًّا ليقرأ كأن كاتبه كتبه، دون تغيير ما يقوله.
+  أعِد كتابة النص العربي الذي يبدو آليًّا ليُقرأ كأن كاتبه كتبه، دون تغيير ما يقوله.
   Use whenever the user asks to humanize, rewrite, polish, edit, or review Arabic prose
   («أعد صياغة»، «نقّح»، «حسّن الأسلوب»، «اجعله بشريًّا»): news, statements, reports, letters,
   contracts, abstracts, articles, posts, speeches, commit messages, and replies drafted with
@@ -19,7 +19,7 @@ metadata:
 
 # أنسنة النص العربي: إزالة علامات الكتابة الآلية
 
-أعِد كتابة النص العربي الذي يبدو آليًّا حتى يقرأ كأن كاتبه كتبه. احفظ معناه، ولا تنسب إلى الكاتب تجربة لم يذكرها.
+أعِد كتابة النص العربي الذي يبدو آليًّا حتى يُقرأ كأن كاتبه كتبه. احفظ معناه، ولا تنسب إلى الكاتب تجربة لم يذكرها.
 
 ## لماذا يبدو النص الآلي آليًّا
 
