@@ -1,6 +1,6 @@
 <div dir="rtl">
 
-# Humanizer Arabic: أنسنة النص العربي
+# Humanizer Arabic: صياغة بشرية للنص العربي
 
 [English](README.en.md)
 
