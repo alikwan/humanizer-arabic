@@ -7,7 +7,7 @@ the skill must work in every agent and judges text by reading it.
     python3 scripts/scan_ar.py FILE...             tells per 100 words, from SKILL.md watch lists
     python3 scripts/scan_ar.py --heldout FILE...   tells per 100 words, from a list the skill never sees
     python3 scripts/scan_ar.py --facts INPUT OUTPUT    numbers dropped from or added to OUTPUT
-    python3 scripts/scan_ar.py --diff INPUT OUTPUT     share of INPUT sentences kept in OUTPUT
+    python3 scripts/scan_ar.py --diff INPUT OUTPUT     share of INPUT sentences kept in OUTPUT, and length ratio
 
 The counts are diagnostic. A high count is a reason to read the text, not a verdict.
 """
@@ -183,12 +183,21 @@ def kept_share(source: str, output: str) -> float:
     return sum(s in target for s in source_sentences) / len(source_sentences)
 
 
+def length_ratio(source: str, output: str) -> float:
+    """Return the output length as a share of the source length, in words of prose.
+
+    A ratio far below the norm for the genre is a reason to check what was cut.
+    """
+    words = len(strip_code(source).split())
+    return len(strip_code(output).split()) / words if words else 1.0
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--heldout", action="store_true", help="use the held-out list")
     mode.add_argument("--facts", action="store_true", help="compare numbers in INPUT and OUTPUT")
-    mode.add_argument("--diff", action="store_true", help="share of INPUT sentences kept in OUTPUT")
+    mode.add_argument("--diff", action="store_true", help="kept sentences and length ratio of OUTPUT to INPUT")
     parser.add_argument("--json", action="store_true", help="print JSON")
     parser.add_argument("files", nargs="+", type=Path)
     args = parser.parse_args()
@@ -197,7 +206,10 @@ def main() -> int:
     if args.facts or args.diff:
         if len(texts) != 2:
             parser.error("give INPUT and OUTPUT")
-        result = facts(*texts) if args.facts else {"kept": round(kept_share(*texts), 3)}
+        result = facts(*texts) if args.facts else {
+            "kept": round(kept_share(*texts), 3),
+            "length_ratio": round(length_ratio(*texts), 3),
+        }
         print(json.dumps(result, ensure_ascii=False) if args.json else
               "\n".join(f"{key}: {value}" for key, value in result.items()))
         return 0

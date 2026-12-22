@@ -108,5 +108,13 @@ class KeptShareTests(unittest.TestCase):
         self.assertEqual(scan_ar.kept_share(text, "نص آخر لا صلة له بالأول."), 0.0)
 
 
+class LengthRatioTests(unittest.TestCase):
+    def test_length_ratio_counts_prose_words(self):
+        source = "افتتح النادي ملعبًا جديدًا لكرة السلة، والتسجيل مجاني للجميع."
+        self.assertEqual(scan_ar.length_ratio(source, source), 1.0)
+        self.assertAlmostEqual(scan_ar.length_ratio(source, "افتتح النادي ملعبًا جديدًا."), 4 / 9)
+        self.assertAlmostEqual(scan_ar.length_ratio(source, "افتتح `make court` النادي ملعبًا جديدًا."), 4 / 9)
+
+
 if __name__ == "__main__":
     unittest.main()
