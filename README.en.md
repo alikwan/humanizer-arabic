@@ -91,7 +91,7 @@ By default, the skill returns the final text only. Ask explicitly for an explana
 
 ```mermaid
 flowchart LR
-    A["Text"] --> B["Read the context"] --> C["Mark the tells"] --> D["Write without inventing"] --> E["Compare with the original"] --> F["Check for stiffness"] --> G["Final version"]
+    A["Text"] --> B["Read the context"] --> C["Mark the tells"] --> D["Write without inventing"] --> E["Check for stiffness"] --> F["Compare with the original"] --> G["Final version"]
 ```
 
 A language model picks what fits the widest range of readers. A writer writes for one reader in one situation, which Arabic rhetoric calls matching speech to its occasion. Each pattern is a form of that default choice. The skill first reads the context (news, contract, letter, post, speech), marks every tell, strongest first, drafts without keeping the original structure fixed, checks the draft against the patterns and the original's claims, and then writes the final version.
