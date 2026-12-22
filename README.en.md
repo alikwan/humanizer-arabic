@@ -139,7 +139,7 @@ Every classical witness in [`references/sources.md`](references/sources.md) was 
 
 ## Results
 
-Version 1.0.0 reported grader pass rates of 99.2% versus 86.2% on development cases, and 100% versus 90.9% on holdout cases. The original run artifacts are unavailable in this repository, so these figures cannot be audited here and do not describe the current version. See the [evaluation report](docs/evaluation.md) for methods, commands, available results, and limitations. The scanner's `--facts` option compares numbers only; semantic preservation requires separate evaluation.
+In the final 1.2.0 round, with three runs per case and arm, outputs passed 98.0% of graders with the skill versus 85.2% without it on 33 development cases, and 98.6% versus 90.5% on 6 holdout cases. On the older graders alone, 1.2.0 scored slightly below 1.0.0: 98.5% versus 99.2%. News reports, opinion pieces, and voice matching fail most often. See the [evaluation report](docs/evaluation.md) for the failures, the blind review, a small Opus and Sonnet comparison, and the limits of these measurements. The scanner's `--facts` option compares numbers only; semantic preservation requires separate evaluation.
 
 Invocation is measured separately from output quality; the evaluation report records the limitations of the earlier trigger result.
 

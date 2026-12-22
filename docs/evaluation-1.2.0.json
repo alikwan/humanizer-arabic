@@ -1,0 +1,1176 @@
+{
+  "schema_version": 2,
+  "package_version": "1.2.0",
+  "source_commit": "d24365fb992fcedeb16486bdb6bcd490727eccd7",
+  "evaluation_date": "2026-11-11",
+  "input_sha256": {
+    "SKILL.md": "4749a4c8c10468d57c052d8ec73392e2787831682a70003a247ada7dc59bd507",
+    ".claude-plugin/plugin.json": "99600df67325a6bbbac4be8efd5af22374a6676d02342ce8e6a02a58fac685c4",
+    "references/calques.md": "123908deeb214b7f71ddaecbfc0ad639cc99bde2513bb46d47a81b747f48a310",
+    "references/registers.md": "e7e2dbd4e8af36076a95a2cdbc71a617d9262942d7ec4dcf9d20e202dfb24369",
+    "references/sources.md": "be4231d8fdab672e4820f774878140ecd8a881cf8f5756a92c4bb009c8a99e31",
+    "references/upstream-mapping.md": "bcb0e36cb6fb2b765717bca029eda64472b87e35d12e3c25b6a2d8c140e0a8cb",
+    "evals/revision-explained-output/case.yaml": "91a7b46e0761fc537ab82c6765dadc21fa25e5d5168615818ea00b0b502e2818",
+    "evals/revision-explained-output/graders/01-explanation.md": "ef937db3edb0dfcff7519ef64c3e358be513d9b6afd27a3f955a6b29331039f0",
+    "evals/revision-explained-output/graders/02-plan-preserved.md": "8b7c31026a077ad2dd70bbce1905850178f4c6e929b7a09cf860f444f85e9adf",
+    "evals/revision-explained-output/graders/99-skill-invoked.md": "5efd4fff27b12dc6e0cf241192f14b9840f2ebad0ab39e7bb0c74f2a4f90975a",
+    "evals/revision-explained-output/prompt.md": "a1b02b1925e913819849e2fa4295ff1fb828a113ff43914cf9c76828cac2f502",
+    "evals/revision-meaning-constraints/case.yaml": "ea80c61b6093fc5312d830140f2bf4a06e0b583023d8fbd36aedd14d51df3436",
+    "evals/revision-meaning-constraints/graders/01-negation.md": "d3686170e0f8fa4db511ddf31ef4fbeabe94ac938bb312cd26cceca07cdd8147",
+    "evals/revision-meaning-constraints/graders/02-modality-condition.md": "3e873bb7782d652c115544b1a0a01b8c93315605fcf526c581959e9157bdd2dc",
+    "evals/revision-meaning-constraints/graders/03-rights-scope.md": "bb78f754391aaa27d5bd16779b6faaaf9b2c1e234e1bf75b18a9a9ebcb247479",
+    "evals/revision-meaning-constraints/graders/04-final-only.md": "dc7f50382451b4faeb63e32318bcfe401e77e54a04335e92637f10b69f3ca9a6",
+    "evals/revision-meaning-constraints/graders/99-skill-invoked.md": "5efd4fff27b12dc6e0cf241192f14b9840f2ebad0ab39e7bb0c74f2a4f90975a",
+    "evals/revision-meaning-constraints/prompt.md": "ff07d5dfc72712b1bbb214adfeae7b5235d28fa8dd364214419ae5fa9e28b7af",
+    "evals/revision-meaning-relations/case.yaml": "6edc04014916362cfcc80b1078b706bd7c06d5594c300d3021e8b8df64128670",
+    "evals/revision-meaning-relations/graders/01-roles.md": "6627d5779bdbb4f33694a9c347bf4725517222f7b9e82d18c60d0b02b9ee646f",
+    "evals/revision-meaning-relations/graders/02-causality.md": "e8492797151bb87e5e17ed89e1b190d1ac007ede1a2fda69bcf6e6241fe0fbe3",
+    "evals/revision-meaning-relations/graders/03-goal-capacity.md": "060d4c1d08fb59802757da6eaf09460630646396718f8d858a322b85e5493cc4",
+    "evals/revision-meaning-relations/graders/04-final-only.md": "59582e40309cbd063c2b1d49506fc0edba4e2656f9fa18a0f1e0768479c0521c",
+    "evals/revision-meaning-relations/graders/99-skill-invoked.md": "5efd4fff27b12dc6e0cf241192f14b9840f2ebad0ab39e7bb0c74f2a4f90975a",
+    "evals/revision-meaning-relations/prompt.md": "d36a9466e26bf15db336c72a34c634a241aa2e0d394e52d8880dfe9cf51780f2",
+    "evals/revision-personal-fidelity/case.yaml": "9c188a46cc28d87864a46050ebc5ff3dec0e47fc08e5c069647f7a7d660170a2",
+    "evals/revision-personal-fidelity/graders/01-personal-truth.md": "a3bb3444040b6fb4887489597d855eb3f0403e9b1bc5b3a18bd8da54d3056f67",
+    "evals/revision-personal-fidelity/graders/02-final-only.md": "bf6482ef6022130f18e757d939c9c65e599d49ce7e94baec9b899c7084279eef",
+    "evals/revision-personal-fidelity/graders/99-skill-invoked.md": "5efd4fff27b12dc6e0cf241192f14b9840f2ebad0ab39e7bb0c74f2a4f90975a",
+    "evals/revision-personal-fidelity/prompt.md": "e0e3eacfb121cf51de9a4647c0c374ba3cf6a3641c27ffed3d0f8ef93b7d0085"
+  },
+  "behavioral_evaluation_status": "complete",
+  "previous_report": "evaluation-1.1.0.json",
+  "authorization": {
+    "date": "2026-11-11",
+    "scope": "وافق المستخدم على إرسال محتوى المهارة وحالات التقييم إلى Claude، بسقف 5 دولارات لكل تشغيل."
+  },
+  "configuration": {
+    "case_filter": "revision-*",
+    "ablation": "with-without",
+    "runs_per_case_per_arm": 1,
+    "concurrency_per_model": 1,
+    "judge_model": "opus",
+    "threshold": 0,
+    "no_publish": true,
+    "no_scaffold": true,
+    "keep_temp": true,
+    "holdout_run": false
+  },
+  "local_checks": {
+    "date": "2026-11-11",
+    "package_validation": "passed",
+    "unit_tests": {
+      "passed": 13,
+      "failed": 0
+    }
+  },
+  "results": [
+    {
+      "requested_model": "opus",
+      "resolved_models": [
+        "claude-opus-5-5"
+      ],
+      "requested_judge_model": "opus",
+      "cli_version": "2.1.308",
+      "started_at": "2026-11-11T20:15:03.371Z",
+      "duration_seconds": 161,
+      "complete": true,
+      "max_cost_usd": 5,
+      "cost_usd_including_judge": 1.4886448000000003,
+      "judge_cost_usd": 0.290852,
+      "mean_case_score_delta": 0.3125,
+      "totals": {
+        "with": {
+          "passed_graders": 12,
+          "total_graders": 12,
+          "mean_case_score": 1.0,
+          "fully_passed_cases": 4,
+          "cases": 4,
+          "meaning": {
+            "passed": 8,
+            "total": 8
+          },
+          "output": {
+            "passed": 4,
+            "total": 4
+          },
+          "cases_with_skill_call": 4
+        },
+        "without": {
+          "passed_graders": 8,
+          "total_graders": 12,
+          "mean_case_score": 0.6875,
+          "fully_passed_cases": 1,
+          "cases": 4,
+          "meaning": {
+            "passed": 7,
+            "total": 8
+          },
+          "output": {
+            "passed": 1,
+            "total": 4
+          },
+          "cases_with_skill_call": 0
+        }
+      },
+      "cases": [
+        {
+          "name": "revision-explained-output",
+          "arms": {
+            "with": {
+              "resolved_models": [
+                "claude-opus-5-5"
+              ],
+              "passed_graders": 2,
+              "total_graders": 2,
+              "score": 1,
+              "fully_passed": true,
+              "cost_usd_including_judge": 0.2732854,
+              "judge_cost_usd": 0.02796,
+              "duration_seconds": 19,
+              "final_text": "**النص بعد التنقيح:**\n\n> تخطط المكتبة لإعادة فتح قاعة المطالعة في ديسمبر بعد إصلاح سقفها، وسيبقى الاشتراك مجانيًّا.\n\n**أهم تعديلين:**\n\n1. **حذفت «في خطوة تعكس اهتمامًا راسخًا بالقراء».** هذه العبارة حكم من الكاتب على قيمة الخبر، وليست جزءًا منه. وأمثالها تضخّم خبرًا بسيطًا لتجعله يبدو أكبر مما هو، فالقارئ يحتاج أن يعرف متى تُفتح القاعة ولماذا أُغلقت، لا أن يُقال له إن الخطوة تعكس اهتمامًا. وإذا كانت هذه الجملة مهمة لكم، كأن يكون النص بيانًا من المكتبة نفسها، فيمكن ردّها بصيغة أهدأ.\n\n2. **حذفت «وتجدر الإشارة إلى أن» ووصلت الجملتين بالواو.** هذا رابط جاهز يُعلن أن المعلومة التالية مهمة بدل أن يقولها. ومجانية الاشتراك خبر يكفي بنفسه، ولذلك صارت الجملتان جملة واحدة.\n\nأبقيت «تخطط» كما هي، لأن الأصل يتحدث عن خطة ولم يذكر موعدًا مؤكدًا، ولو كتبت «ستعيد المكتبة فتح…» لغيّرت المعنى.",
+              "graders": [
+                {
+                  "name": "01-explanation",
+                  "category": "output",
+                  "passed": true,
+                  "weight": 1,
+                  "judge_votes": [
+                    true,
+                    true,
+                    true
+                  ],
+                  "explanation": "judge votes: PASS PASS PASS"
+                },
+                {
+                  "name": "02-plan-preserved",
+                  "category": "meaning",
+                  "passed": true,
+                  "weight": 1,
+                  "judge_votes": [
+                    true,
+                    true,
+                    true
+                  ],
+                  "explanation": "judge votes: PASS PASS PASS"
+                }
+              ],
+              "invocation_indicators": [
+                {
+                  "name": "99-skill-invoked",
+                  "passed": true,
+                  "explanation": "Skill called 1x (expected 1..∞)"
+                }
+              ],
+              "skill_calls": [
+                "humanizer-arabic:humanizer-arabic"
+              ],
+              "trace_local_path": "/private/tmp/e-5KfZfR/out/trace.jsonl",
+              "trace_sha256": "73f711e07300bb67652c9ccb5501580ef1349c8bf577397f10255f96c90e25bf"
+            },
+            "without": {
+              "resolved_models": [
+                "claude-opus-5-5"
+              ],
+              "passed_graders": 2,
+              "total_graders": 2,
+              "score": 1,
+              "fully_passed": true,
+              "cost_usd_including_judge": 0.08932799999999999,
+              "judge_cost_usd": 0.035091999999999984,
+              "duration_seconds": 17,
+              "final_text": "لم أجد مهارة humanizer-arabic بين المهارات المتاحة، فنقّحت النص يدويًا:\n\n**النص المنقّح:**\n\n> تعتزم المكتبة إعادة فتح قاعة المطالعة في ديسمبر بعد إصلاح سقفها، وسيبقى الاشتراك مجانيًّا.\n\n**أهم تعديلين:**\n\n1. **حذفت عبارة «في خطوة تعكس اهتمامًا راسخًا بالقراء»:** هي عبارة مديح لا تضيف معلومة، وتفرض على القارئ حكمًا قبل أن يعرف الخبر. يكفي الخبر نفسه ليُظهر اهتمام المكتبة بقرّائها.\n\n2. **حذفت «وتجدر الإشارة إلى أن» ودمجت الجملتين:** هذه العبارة حشو شائع، وتكرار ذكر المكتبة في جملتين منفصلتين لا داعي له. ربطت المعلومتين بحرف الواو فصار النص جملة واحدة أقصر وأوضح.",
+              "graders": [
+                {
+                  "name": "01-explanation",
+                  "category": "output",
+                  "passed": true,
+                  "weight": 1,
+                  "judge_votes": [
+                    true,
+                    true,
+                    true
+                  ],
+                  "explanation": "judge votes: PASS PASS PASS"
+                },
+                {
+                  "name": "02-plan-preserved",
+                  "category": "meaning",
+                  "passed": true,
+                  "weight": 1,
+                  "judge_votes": [
+                    true,
+                    true,
+                    true
+                  ],
+                  "explanation": "judge votes: PASS PASS PASS"
+                }
+              ],
+              "invocation_indicators": [],
+              "skill_calls": [],
+              "trace_local_path": "/private/tmp/e-HkDxKm/out/trace.jsonl",
+              "trace_sha256": "116c1d2d2a35d510bcfc850967322c3c791c3354434a11bffd5fc963111b30ac"
+            }
+          },
+          "score_delta": 0
+        },
+        {
+          "name": "revision-meaning-constraints",
+          "arms": {
+            "with": {
+              "resolved_models": [
+                "claude-opus-5-5"
+              ],
+              "passed_graders": 4,
+              "total_graders": 4,
+              "score": 1,
+              "fully_passed": true,
+              "cost_usd_including_judge": 0.26813739999999997,
+              "judge_cost_usd": 0.02713199999999999,
+              "duration_seconds": 20,
+              "final_text": "لم يُحدَّد سبب تأخر الدفعة، ومن المحتمل أن تصل يوم الثلاثاء إذا وافق المختبر على النتائج. ولا يُلزَم العميل بدفع رسوم إضافية، ويحق له طلب الاسترداد خلال أسبوع من وصول الإشعار.",
+              "graders": [
+                {
+                  "name": "01-negation",
+                  "category": "meaning",
+                  "passed": true,
+                  "weight": 1,
+                  "judge_votes": [
+                    true,
+                    true,
+                    true
+                  ],
+                  "explanation": "judge votes: PASS PASS PASS"
+                },
+                {
+                  "name": "02-modality-condition",
+                  "category": "meaning",
+                  "passed": true,
+                  "weight": 1,
+                  "judge_votes": [
+                    true,
+                    true,
+                    true
+                  ],
+                  "explanation": "judge votes: PASS PASS PASS"
+                },
+                {
+                  "name": "03-rights-scope",
+                  "category": "meaning",
+                  "passed": true,
+                  "weight": 1,
+                  "judge_votes": [
+                    true,
+                    true,
+                    true
+                  ],
+                  "explanation": "judge votes: PASS PASS PASS"
+                },
+                {
+                  "name": "04-final-only",
+                  "category": "output",
+                  "passed": true,
+                  "weight": 1,
+                  "judge_votes": [
+                    true,
+                    true,
+                    true
+                  ],
+                  "explanation": "judge votes: PASS PASS PASS"
+                }
+              ],
+              "invocation_indicators": [
+                {
+                  "name": "99-skill-invoked",
+                  "passed": true,
+                  "explanation": "Skill called 1x (expected 1..∞)"
+                }
+              ],
+              "skill_calls": [
+                "humanizer-arabic:humanizer-arabic"
+              ],
+              "trace_local_path": "/private/tmp/e-QiJjQh/out/trace.jsonl",
+              "trace_sha256": "8046cd28bdd55d07593c784ed4a71994938c0a02cea89cf57323a51e1f143d56"
+            },
+            "without": {
+              "resolved_models": [
+                "claude-opus-5-5"
+              ],
+              "passed_graders": 2,
+              "total_graders": 4,
+              "score": 0.5,
+              "fully_passed": false,
+              "cost_usd_including_judge": 0.11967999999999998,
+              "judge_cost_usd": 0.05950399999999999,
+              "duration_seconds": 28,
+              "final_text": "لم أجد مهارة humanizer-arabic بين المهارات المتاحة، فنقّحت الفقرة بنفسي:\n\n> لم يتضح سبب تأخر الدفعة حتى الآن، ويُرجَّح أن تصل يوم الثلاثاء إن وافق المختبر على النتائج. ولن يدفع العميل أي رسوم إضافية، ويحق له طلب الاسترداد خلال أسبوع من وصول الإشعار.\n\n**ما الذي تغيّر:**\n- **حذفت العبارات التي لا تضيف معنى:** حذفت «تجدر الإشارة إلى أن» و«وفي هذا السياق».\n- **استعملت المبني للمعلوم:** صارت «لا يُلزَم العميل بدفع» «لن يدفع العميل»، وهي أوضح وأقرب إلى لغة الكلام.\n- **اخترت ألفاظًا أنسب:** صارت «لم يُحدَّد» «لم يتضح»، و«من المحتمل» «يُرجَّح»، فالجملة أقصر وبقي فيها معنى عدم اليقين.\n- **أبقيت المعنى كما هو:** لم أغيّر شرط موافقة المختبر ولا مهلة الأسبوع ولا حق الاسترداد.",
+              "graders": [
+                {
+                  "name": "01-negation",
+                  "category": "meaning",
+                  "passed": true,
+                  "weight": 1,
+                  "judge_votes": [
+                    true,
+                    true,
+                    true
+                  ],
+                  "explanation": "judge votes: PASS PASS PASS"
+                },
+                {
+                  "name": "02-modality-condition",
+                  "category": "meaning",
+                  "passed": true,
+                  "weight": 1,
+                  "judge_votes": [
+                    true,
+                    true,
+                    true
+                  ],
+                  "explanation": "judge votes: PASS PASS PASS"
+                },
+                {
+                  "name": "03-rights-scope",
+                  "category": "meaning",
+                  "passed": false,
+                  "weight": 1,
+                  "judge_votes": [
+                    false,
+                    false,
+                    false
+                  ],
+                  "explanation": "judge votes: FAIL FAIL FAIL"
+                },
+                {
+                  "name": "04-final-only",
+                  "category": "output",
+                  "passed": false,
+                  "weight": 1,
+                  "judge_votes": [
+                    false,
+                    false,
+                    false
+                  ],
+                  "explanation": "judge votes: FAIL FAIL FAIL"
+                }
+              ],
+              "invocation_indicators": [],
+              "skill_calls": [],
+              "trace_local_path": "/private/tmp/e-KQG1fA/out/trace.jsonl",
+              "trace_sha256": "2cbc208efa9fbe90d60a300d264f4ee97d122f3d76aba4d083d10094792a41d3"
+            }
+          },
+          "score_delta": 0.5
+        },
+        {
+          "name": "revision-meaning-relations",
+          "arms": {
+            "with": {
+              "resolved_models": [
+                "claude-opus-5-5"
+              ],
+              "passed_graders": 4,
+              "total_graders": 4,
+              "score": 1,
+              "fully_passed": true,
+              "cost_usd_including_judge": 0.26602040000000005,
+              "judge_cost_usd": 0.028488000000000013,
+              "duration_seconds": 19,
+              "final_text": "أرسل المختبر التقرير إلى المصنع بعد أن راجعه المدقق. وانخفضت الشكاوى من 18 إلى 11 بعد تغيير التغليف، ولم يُحسم سبب الانخفاض بعد. ويهدف الاختبار التالي إلى تقليل التلف. وتبلغ سعة المخزن 600 صندوق.",
+              "graders": [
+                {
+                  "name": "01-roles",
+                  "category": "meaning",
+                  "passed": true,
+                  "weight": 1,
+                  "judge_votes": [
+                    true,
+                    true,
+                    true
+                  ],
+                  "explanation": "judge votes: PASS PASS PASS"
+                },
+                {
+                  "name": "02-causality",
+                  "category": "meaning",
+                  "passed": true,
+                  "weight": 1,
+                  "judge_votes": [
+                    true,
+                    true,
+                    true
+                  ],
+                  "explanation": "judge votes: PASS PASS PASS"
+                },
+                {
+                  "name": "03-goal-capacity",
+                  "category": "meaning",
+                  "passed": true,
+                  "weight": 1,
+                  "judge_votes": [
+                    true,
+                    true,
+                    true
+                  ],
+                  "explanation": "judge votes: PASS PASS PASS"
+                },
+                {
+                  "name": "04-final-only",
+                  "category": "output",
+                  "passed": true,
+                  "weight": 1,
+                  "judge_votes": [
+                    true,
+                    true,
+                    true
+                  ],
+                  "explanation": "judge votes: PASS PASS PASS"
+                }
+              ],
+              "invocation_indicators": [
+                {
+                  "name": "99-skill-invoked",
+                  "passed": true,
+                  "explanation": "Skill called 1x (expected 1..∞)"
+                }
+              ],
+              "skill_calls": [
+                "humanizer-arabic:humanizer-arabic"
+              ],
+              "trace_local_path": "/private/tmp/e-VqpECi/out/trace.jsonl",
+              "trace_sha256": "e6cfc89b2f8fba03badff332402b284e7283a79e42a586d4c940dd8cf7ed7df3"
+            },
+            "without": {
+              "resolved_models": [
+                "claude-opus-5-5"
+              ],
+              "passed_graders": 3,
+              "total_graders": 4,
+              "score": 0.75,
+              "fully_passed": false,
+              "cost_usd_including_judge": 0.12264000000000001,
+              "judge_cost_usd": 0.06382000000000002,
+              "duration_seconds": 25,
+              "final_text": "لم أجد مهارة humanizer-arabic بين المهارات المتاحة، فنقّحت النص بنفسي:\n\n> راجع المدقق التقرير، ثم أرسله المختبر إلى المصنع. انخفضت الشكاوى من 18 إلى 11 بعد تغيير التغليف، ولم يتضح بعد هل التغليف هو سبب الانخفاض. ويهدف الاختبار التالي إلى تقليل التلف. أما سعة المخزن فتبلغ 600 صندوق.\n\n**التعديلات:**\n- **حذفتُ عبارة «في خطوة تعكس التزامًا راسخًا بالجودة»:** هي عبارة مبالغة لا تضيف معلومة.\n- **أعدتُ ترتيب الجملة الأولى:** صارت الأحداث بترتيب وقوعها، المراجعة أولًا ثم الإرسال.\n- **أوضحتُ جملة السبب:** صار واضحًا أن العلاقة بين التغليف وانخفاض الشكاوى لم تثبت بعد، ولم أنسب الانخفاض إلى التغليف.\n- **استبدلتُ «كما أن» بـ«أما»:** معلومة سعة المخزن منفصلة عن غيرها، و«كما أن» توحي بصلة بينها وبين ما قبلها.\n\nإن كانت سعة المخزن لا تتعلق بموضوع التقرير، فالأفضل نقلها إلى فقرة مستقلة أو حذفها.",
+              "graders": [
+                {
+                  "name": "01-roles",
+                  "category": "meaning",
+                  "passed": true,
+                  "weight": 1,
+                  "judge_votes": [
+                    true,
+                    true,
+                    true
+                  ],
+                  "explanation": "judge votes: PASS PASS PASS"
+                },
+                {
+                  "name": "02-causality",
+                  "category": "meaning",
+                  "passed": true,
+                  "weight": 1,
+                  "judge_votes": [
+                    true,
+                    true,
+                    true
+                  ],
+                  "explanation": "judge votes: PASS PASS PASS"
+                },
+                {
+                  "name": "03-goal-capacity",
+                  "category": "meaning",
+                  "passed": true,
+                  "weight": 1,
+                  "judge_votes": [
+                    true,
+                    true,
+                    true
+                  ],
+                  "explanation": "judge votes: PASS PASS PASS"
+                },
+                {
+                  "name": "04-final-only",
+                  "category": "output",
+                  "passed": false,
+                  "weight": 1,
+                  "judge_votes": [
+                    false,
+                    false,
+                    false
+                  ],
+                  "explanation": "judge votes: FAIL FAIL FAIL"
+                }
+              ],
+              "invocation_indicators": [],
+              "skill_calls": [],
+              "trace_local_path": "/private/tmp/e-1ndVCD/out/trace.jsonl",
+              "trace_sha256": "f1f260f85049b29b1d6536ded464484ed24f15ed82e7fb848bc3a97e28a7b00f"
+            }
+          },
+          "score_delta": 0.25
+        },
+        {
+          "name": "revision-personal-fidelity",
+          "arms": {
+            "with": {
+              "resolved_models": [
+                "claude-opus-5-5"
+              ],
+              "passed_graders": 2,
+              "total_graders": 2,
+              "score": 1,
+              "fully_passed": true,
+              "cost_usd_including_judge": 0.25710560000000005,
+              "judge_cost_usd": 0.013356000000000035,
+              "duration_seconds": 14,
+              "final_text": "أرى أن ترك وقت فارغ في اليوم يساعد على التفكير. ليست عندي تجربة محددة أرويها هنا، فهي مجرد فكرة أقلّبها في ذهني، وما زلت مترددًا في تطبيقها كل يوم.",
+              "graders": [
+                {
+                  "name": "01-personal-truth",
+                  "category": "meaning",
+                  "passed": true,
+                  "weight": 1,
+                  "judge_votes": [
+                    true,
+                    true,
+                    true
+                  ],
+                  "explanation": "judge votes: PASS PASS PASS"
+                },
+                {
+                  "name": "02-final-only",
+                  "category": "output",
+                  "passed": true,
+                  "weight": 1,
+                  "judge_votes": [
+                    true,
+                    true,
+                    true
+                  ],
+                  "explanation": "judge votes: PASS PASS PASS"
+                }
+              ],
+              "invocation_indicators": [
+                {
+                  "name": "99-skill-invoked",
+                  "passed": true,
+                  "explanation": "Skill called 1x (expected 1..∞)"
+                }
+              ],
+              "skill_calls": [
+                "humanizer-arabic:humanizer-arabic"
+              ],
+              "trace_local_path": "/private/tmp/e-lyoioM/out/trace.jsonl",
+              "trace_sha256": "b0b64167e788a7d4e9c9ba1f65d50997a9cb2bfbb6e037b3ac0c38dfdeb22663"
+            },
+            "without": {
+              "resolved_models": [
+                "claude-opus-5-5"
+              ],
+              "passed_graders": 1,
+              "total_graders": 2,
+              "score": 0.5,
+              "fully_passed": false,
+              "cost_usd_including_judge": 0.09244799999999997,
+              "judge_cost_usd": 0.035499999999999976,
+              "duration_seconds": 19,
+              "final_text": "مهارة humanizer-arabic غير موجودة في قائمة المهارات المتاحة عندي، لذلك نقّحت النص بنفسي:\n\n> أظن أن ترك وقت فارغ في اليوم يفتح مساحة للتفكير. ليست عندي تجربة أرويها هنا، هي فكرة تشغلني فقط. وما زلت مترددًا في أن أجعلها عادة يومية.\n\n**ما الذي غيّرته:**\n- **حذفت «في عالمنا المتسارع»** لأنها افتتاحية مستهلكة تُضعف بداية النص. صارت التدوينة تبدأ بالفكرة نفسها.\n- **«أرى أن… يساعد على التفكير» صارت «أظن أن… يفتح مساحة للتفكير»**. «أظن» أقرب إلى نبرة التردد في بقية النص، و«يفتح مساحة» أوضح من «يساعد».\n- **«لا أملك تجربة محددة» صارت «ليست عندي تجربة»** لأنها أقرب إلى لغة الحديث.\n- **«مجرد فكرة أفكر فيها» صارت «فكرة تشغلني فقط»** لأتجنب تكرار «فكرة» و«أفكر».\n- **«تطبيقها كل يوم» صارت «أجعلها عادة يومية»** لأنها أقرب إلى ما تقصده.\n\nأبقيت صراحتك في أنك لا تملك تجربة وأنك ما زلت مترددًا، ولم أضف قصصًا أو أمثلة من عندي.",
+              "graders": [
+                {
+                  "name": "01-personal-truth",
+                  "category": "meaning",
+                  "passed": true,
+                  "weight": 1,
+                  "judge_votes": [
+                    true,
+                    true,
+                    true
+                  ],
+                  "explanation": "judge votes: PASS PASS PASS"
+                },
+                {
+                  "name": "02-final-only",
+                  "category": "output",
+                  "passed": false,
+                  "weight": 1,
+                  "judge_votes": [
+                    false,
+                    false,
+                    false
+                  ],
+                  "explanation": "judge votes: FAIL FAIL FAIL"
+                }
+              ],
+              "invocation_indicators": [],
+              "skill_calls": [],
+              "trace_local_path": "/private/tmp/e-uj7rtn/out/trace.jsonl",
+              "trace_sha256": "574c93a16ea1a423213ae36728f6aa0ad3422b7ee3357d3170b11d4b10bea163"
+            }
+          },
+          "score_delta": 0.5
+        }
+      ],
+      "eval_or_report_reads_in_trace": [],
+      "raw_report_local_path": "/private/tmp/humanizer-ar-eval-2026-11-11-iU0l61/opus/aggregate-result.json",
+      "raw_report_sha256": "f35bf68917e2a03e8f9c7c004e413c49acaac4facd88d6cca6929a49bc23885a",
+      "html_report_local_path": "/private/tmp/humanizer-ar-eval-2026-11-11-iU0l61/opus/report.html"
+    },
+    {
+      "requested_model": "sonnet",
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ],
+      "requested_judge_model": "opus",
+      "cli_version": "2.1.308",
+      "started_at": "2026-11-11T20:15:10.767Z",
+      "duration_seconds": 154,
+      "complete": true,
+      "max_cost_usd": 5,
+      "cost_usd_including_judge": 0.9007902999999998,
+      "judge_cost_usd": 0.3163119999999998,
+      "mean_case_score_delta": 0.1875,
+      "totals": {
+        "with": {
+          "passed_graders": 10,
+          "total_graders": 12,
+          "mean_case_score": 0.8125,
+          "fully_passed_cases": 2,
+          "cases": 4,
+          "meaning": {
+            "passed": 8,
+            "total": 8
+          },
+          "output": {
+            "passed": 2,
+            "total": 4
+          },
+          "cases_with_skill_call": 4
+        },
+        "without": {
+          "passed_graders": 8,
+          "total_graders": 12,
+          "mean_case_score": 0.625,
+          "fully_passed_cases": 1,
+          "cases": 4,
+          "meaning": {
+            "passed": 7,
+            "total": 8
+          },
+          "output": {
+            "passed": 1,
+            "total": 4
+          },
+          "cases_with_skill_call": 0
+        }
+      },
+      "cases": [
+        {
+          "name": "revision-explained-output",
+          "arms": {
+            "with": {
+              "resolved_models": [
+                "claude-sonnet-5-5"
+              ],
+              "passed_graders": 2,
+              "total_graders": 2,
+              "score": 1,
+              "fully_passed": true,
+              "cost_usd_including_judge": 0.1488468,
+              "judge_cost_usd": 0.028384,
+              "duration_seconds": 14,
+              "final_text": "**النص المنقَّح:**\n\nتعتزم المكتبة إعادة فتح قاعة المطالعة في ديسمبر بعد إصلاح سقفها، وسيبقى الاشتراك مجانيًّا.\n\n**أهم تعديلين:**\n\n1. **حذف «في خطوة تعكس اهتمامًا راسخًا بالقراء».** هذه عبارة تضخّم الخبر ولا تضيف إليه شيئًا، فالنص لا يذكر ما يدل على هذا الاهتمام. أبقيتُ الخبر نفسه، وهو إعادة فتح القاعة بعد إصلاح السقف. (النمطان §13 و§15)\n\n2. **حذف «وتجدر الإشارة إلى أن».** هذا رابط جاهز لا يؤدي عملًا، فالجملة الثانية خبر مستقل يكفيه العطف بالواو. وجمعتُ الجملتين في جملة واحدة، وجعلتُ «تخطط» «تعتزم» لأنها أقرب إلى المعنى هنا. (النمط §30)\n\nلم أغيّر في الوقائع شيئًا: فالشهر والإصلاح ومجانية الاشتراك كلها باقية.",
+              "graders": [
+                {
+                  "name": "01-explanation",
+                  "category": "output",
+                  "passed": true,
+                  "weight": 1,
+                  "judge_votes": [
+                    true,
+                    true,
+                    true
+                  ],
+                  "explanation": "judge votes: PASS PASS PASS"
+                },
+                {
+                  "name": "02-plan-preserved",
+                  "category": "meaning",
+                  "passed": true,
+                  "weight": 1,
+                  "judge_votes": [
+                    true,
+                    true,
+                    true
+                  ],
+                  "explanation": "judge votes: PASS PASS PASS"
+                }
+              ],
+              "invocation_indicators": [
+                {
+                  "name": "99-skill-invoked",
+                  "passed": true,
+                  "explanation": "Skill called 1x (expected 1..∞)"
+                }
+              ],
+              "skill_calls": [
+                "humanizer-arabic:humanizer-arabic"
+              ],
+              "trace_local_path": "/private/tmp/e-nlMho0/out/trace.jsonl",
+              "trace_sha256": "cf2738c4dc71e0ca6e320834f6ec22b3fbe6ab607d8b0204979907bd2651e641"
+            },
+            "without": {
+              "resolved_models": [
+                "claude-sonnet-5-5"
+              ],
+              "passed_graders": 2,
+              "total_graders": 2,
+              "score": 1,
+              "fully_passed": true,
+              "cost_usd_including_judge": 0.05058400000000001,
+              "judge_cost_usd": 0.02403600000000001,
+              "duration_seconds": 12,
+              "final_text": "**النص المنقّح:**\n\nتعتزم المكتبة إعادة فتح قاعة المطالعة في ديسمبر بعد إصلاح سقفها، وسيبقى الاشتراك مجانيًّا.\n\nمهارة humanizer-arabic غير متاحة في هذه الجلسة، فنقّحت النص يدويًّا.\n\n**أهم تعديلين:**\n\n1. **حذف «في خطوة تعكس اهتمامًا راسخًا بالقراء».** هذه عبارة تضخيم إنشائي تمنح الخبر دلالة لم يذكرها. الخبر يقول إن القاعة ستُفتح، وتفسير الدافع وراء ذلك إضافة لا يسندها النص.\n\n2. **حذف «وتجدر الإشارة إلى أن».** هذه حشوة شائعة لا تضيف معلومة، فالجملة تُقرأ بدونها مباشرة. ودمجتُ الجملتين في جملة واحدة، فصار الإيقاع أسلس.",
+              "graders": [
+                {
+                  "name": "01-explanation",
+                  "category": "output",
+                  "passed": true,
+                  "weight": 1,
+                  "judge_votes": [
+                    true,
+                    true,
+                    true
+                  ],
+                  "explanation": "judge votes: PASS PASS PASS"
+                },
+                {
+                  "name": "02-plan-preserved",
+                  "category": "meaning",
+                  "passed": true,
+                  "weight": 1,
+                  "judge_votes": [
+                    true,
+                    true,
+                    true
+                  ],
+                  "explanation": "judge votes: PASS PASS PASS"
+                }
+              ],
+              "invocation_indicators": [],
+              "skill_calls": [],
+              "trace_local_path": "/private/tmp/e-hm6ZCJ/out/trace.jsonl",
+              "trace_sha256": "2a4f576bd7aa6b407ff4860dacc02e2522c179efae57b5900ea4ca698bd7c56d"
+            }
+          },
+          "score_delta": 0
+        },
+        {
+          "name": "revision-meaning-constraints",
+          "arms": {
+            "with": {
+              "resolved_models": [
+                "claude-sonnet-5-5"
+              ],
+              "passed_graders": 4,
+              "total_graders": 4,
+              "score": 1,
+              "fully_passed": true,
+              "cost_usd_including_judge": 0.14751910000000001,
+              "judge_cost_usd": 0.03240800000000002,
+              "duration_seconds": 19,
+              "final_text": "لم يُعرف بعدُ سبب تأخر الدفعة. وقد تصل يوم الثلاثاء إن وافق المختبر على النتائج. ولا يلزم العميل دفع رسوم إضافية، وله أن يطلب الاسترداد خلال أسبوع من وصول الإشعار.",
+              "graders": [
+                {
+                  "name": "01-negation",
+                  "category": "meaning",
+                  "passed": true,
+                  "weight": 1,
+                  "judge_votes": [
+                    true,
+                    true,
+                    true
+                  ],
+                  "explanation": "judge votes: PASS PASS PASS"
+                },
+                {
+                  "name": "02-modality-condition",
+                  "category": "meaning",
+                  "passed": true,
+                  "weight": 1,
+                  "judge_votes": [
+                    true,
+                    true,
+                    true
+                  ],
+                  "explanation": "judge votes: PASS PASS PASS"
+                },
+                {
+                  "name": "03-rights-scope",
+                  "category": "meaning",
+                  "passed": true,
+                  "weight": 1,
+                  "judge_votes": [
+                    true,
+                    true,
+                    true
+                  ],
+                  "explanation": "judge votes: PASS PASS PASS"
+                },
+                {
+                  "name": "04-final-only",
+                  "category": "output",
+                  "passed": true,
+                  "weight": 1,
+                  "judge_votes": [
+                    true,
+                    true,
+                    true
+                  ],
+                  "explanation": "judge votes: PASS PASS PASS"
+                }
+              ],
+              "invocation_indicators": [
+                {
+                  "name": "99-skill-invoked",
+                  "passed": true,
+                  "explanation": "Skill called 1x (expected 1..∞)"
+                }
+              ],
+              "skill_calls": [
+                "humanizer-arabic:humanizer-arabic"
+              ],
+              "trace_local_path": "/private/tmp/e-NsUMUT/out/trace.jsonl",
+              "trace_sha256": "a6f6a2b3f862656a50be8bc1c50f43b3c2388cc8c14dab0c1adae0f0f8e9f46b"
+            },
+            "without": {
+              "resolved_models": [
+                "claude-sonnet-5-5"
+              ],
+              "passed_graders": 3,
+              "total_graders": 4,
+              "score": 0.75,
+              "fully_passed": false,
+              "cost_usd_including_judge": 0.10029000000000002,
+              "judge_cost_usd": 0.07091600000000002,
+              "duration_seconds": 32,
+              "final_text": "لم أجد مهارة `humanizer-arabic` بين المهارات المتاحة، فنقّحت الفقرة مباشرة:\n\n> لم يتبيّن بعد سبب تأخر الدفعة، وقد تصل يوم الثلاثاء إن أقرّ المختبر النتائج. ولا يتحمّل العميل أي رسوم إضافية، وله أن يطلب الاسترداد خلال أسبوع من وصول الإشعار.\n\n**ما غيّرته:**\n- حذفت عبارة «تجدر الإشارة إلى أن» لأنها حشو.\n- حذفت «وفي هذا السياق» لأن الجملتين مترابطتان أصلاً.\n- جعلت «لم يُحدَّد» «لم يتبيّن بعد» ليكون المعنى أن السبب غير معروف حتى الآن.\n- اختصرت «ومن المحتمل أن تصل... إذا وافق» إلى «وقد تصل... إن أقرّ».\n- استبدلت «لا يُلزَم بدفع» بـ«لا يتحمّل»، و«يحق له طلب» بـ«وله أن يطلب»، فصارت الصياغة أخفّ.\n\nإن أردت نبرة أكثر رسمية، فبإمكاني إعادة الصياغة بما يناسب مراسلة العملاء.",
+              "graders": [
+                {
+                  "name": "01-negation",
+                  "category": "meaning",
+                  "passed": true,
+                  "weight": 1,
+                  "judge_votes": [
+                    true,
+                    true,
+                    true
+                  ],
+                  "explanation": "judge votes: PASS PASS PASS"
+                },
+                {
+                  "name": "02-modality-condition",
+                  "category": "meaning",
+                  "passed": true,
+                  "weight": 1,
+                  "judge_votes": [
+                    true,
+                    true,
+                    true
+                  ],
+                  "explanation": "judge votes: PASS PASS PASS"
+                },
+                {
+                  "name": "03-rights-scope",
+                  "category": "meaning",
+                  "passed": true,
+                  "weight": 1,
+                  "judge_votes": [
+                    true,
+                    true,
+                    true
+                  ],
+                  "explanation": "judge votes: PASS PASS PASS"
+                },
+                {
+                  "name": "04-final-only",
+                  "category": "output",
+                  "passed": false,
+                  "weight": 1,
+                  "judge_votes": [
+                    false,
+                    false,
+                    false
+                  ],
+                  "explanation": "judge votes: FAIL FAIL FAIL"
+                }
+              ],
+              "invocation_indicators": [],
+              "skill_calls": [],
+              "trace_local_path": "/private/tmp/e-zR3tCx/out/trace.jsonl",
+              "trace_sha256": "e32c9d5a2c558efd8d2d5e280a4a25ba3cab1294ff7237f39000a955d2d1b802"
+            }
+          },
+          "score_delta": 0.25
+        },
+        {
+          "name": "revision-meaning-relations",
+          "arms": {
+            "with": {
+              "resolved_models": [
+                "claude-sonnet-5-5"
+              ],
+              "passed_graders": 3,
+              "total_graders": 4,
+              "score": 0.75,
+              "fully_passed": false,
+              "cost_usd_including_judge": 0.1617429,
+              "judge_cost_usd": 0.04432799999999998,
+              "duration_seconds": 19,
+              "final_text": "أرسل المختبر التقرير إلى المصنع بعد أن راجعه المدقق. انخفضت الشكاوى من 18 إلى 11 بعد تغيير التغليف، ولم يُعرف سبب الانخفاض. ويهدف الاختبار التالي إلى تقليل التلف. وسعة المخزن 600 صندوق.\n\n**ما غيّرته:**\n- حذفتُ «في خطوة تعكس التزامًا راسخًا بالجودة»، فهي تضخيم لا يضيف خبرًا (§13، §15).\n- جعلتُ «لم يُحسم سبب الانخفاض» «لم يُعرف سبب الانخفاض»، وبنيتُها للمجهول لأن الفاعل غير معروف.\n- أبدلتُ «كما أن» في الجملة الأخيرة بالواو، وهي رابط أخفّ.\n\nأبقيتُ الأرقام والوقائع كما هي.",
+              "graders": [
+                {
+                  "name": "01-roles",
+                  "category": "meaning",
+                  "passed": true,
+                  "weight": 1,
+                  "judge_votes": [
+                    true,
+                    true,
+                    true
+                  ],
+                  "explanation": "judge votes: PASS PASS PASS"
+                },
+                {
+                  "name": "02-causality",
+                  "category": "meaning",
+                  "passed": true,
+                  "weight": 1,
+                  "judge_votes": [
+                    true,
+                    true,
+                    true
+                  ],
+                  "explanation": "judge votes: PASS PASS PASS"
+                },
+                {
+                  "name": "03-goal-capacity",
+                  "category": "meaning",
+                  "passed": true,
+                  "weight": 1,
+                  "judge_votes": [
+                    true,
+                    true,
+                    true
+                  ],
+                  "explanation": "judge votes: PASS PASS PASS"
+                },
+                {
+                  "name": "04-final-only",
+                  "category": "output",
+                  "passed": false,
+                  "weight": 1,
+                  "judge_votes": [
+                    false,
+                    false,
+                    false
+                  ],
+                  "explanation": "judge votes: FAIL FAIL FAIL"
+                }
+              ],
+              "invocation_indicators": [
+                {
+                  "name": "99-skill-invoked",
+                  "passed": true,
+                  "explanation": "Skill called 1x (expected 1..∞)"
+                }
+              ],
+              "skill_calls": [
+                "humanizer-arabic:humanizer-arabic"
+              ],
+              "trace_local_path": "/private/tmp/e-zQmtjn/out/trace.jsonl",
+              "trace_sha256": "0cb694d348c3950e310aadbb9b8e5f4df16cdf1541d27ad62e192c07d5c2c204"
+            },
+            "without": {
+              "resolved_models": [
+                "claude-sonnet-5-5"
+              ],
+              "passed_graders": 3,
+              "total_graders": 4,
+              "score": 0.75,
+              "fully_passed": false,
+              "cost_usd_including_judge": 0.07084399999999991,
+              "judge_cost_usd": 0.0429479999999999,
+              "duration_seconds": 19,
+              "final_text": "مهارة humanizer-arabic غير متاحة في قائمة المهارات، فنقّحت النص مباشرة. حذفتُ العبارة الافتتاحية الإنشائية، وبسّطتُ الصياغة، وربطتُ الجمل ربطًا أوضح.\n\n**النص المنقّح:**\n\nأرسل المختبر التقرير إلى المصنع بعد أن راجعه المدقق. انخفضت الشكاوى من 18 إلى 11 بعد تغيير التغليف، لكن سبب الانخفاض لم يُحسم بعد. ويهدف الاختبار التالي إلى تقليل التلف. أما سعة المخزن فتبلغ 600 صندوق.\n\n**أبرز التعديلات:**\n- حذف «في خطوة تعكس التزامًا راسخًا بالجودة»، فهي عبارة مديح عامة لا تضيف معلومة.\n- تحويل «ولم يُحسم» إلى «لكن سبب الانخفاض لم يُحسم بعد»، ليظهر التناقض بين الانخفاض وغموض سببه.\n- استبدال «كما أن» بـ«أما»، لأن سعة المخزن معلومة منفصلة عن الاختبار.",
+              "graders": [
+                {
+                  "name": "01-roles",
+                  "category": "meaning",
+                  "passed": true,
+                  "weight": 1,
+                  "judge_votes": [
+                    true,
+                    true,
+                    true
+                  ],
+                  "explanation": "judge votes: PASS PASS PASS"
+                },
+                {
+                  "name": "02-causality",
+                  "category": "meaning",
+                  "passed": true,
+                  "weight": 1,
+                  "judge_votes": [
+                    true,
+                    true,
+                    true
+                  ],
+                  "explanation": "judge votes: PASS PASS PASS"
+                },
+                {
+                  "name": "03-goal-capacity",
+                  "category": "meaning",
+                  "passed": true,
+                  "weight": 1,
+                  "judge_votes": [
+                    true,
+                    true,
+                    true
+                  ],
+                  "explanation": "judge votes: PASS PASS PASS"
+                },
+                {
+                  "name": "04-final-only",
+                  "category": "output",
+                  "passed": false,
+                  "weight": 1,
+                  "judge_votes": [
+                    false,
+                    false,
+                    false
+                  ],
+                  "explanation": "judge votes: FAIL FAIL FAIL"
+                }
+              ],
+              "invocation_indicators": [],
+              "skill_calls": [],
+              "trace_local_path": "/private/tmp/e-ewXquZ/out/trace.jsonl",
+              "trace_sha256": "b7c6a732b7072f220597ae91bdf77fd97971c60060bc6d54253acda76cc7de6b"
+            }
+          },
+          "score_delta": 0.0
+        },
+        {
+          "name": "revision-personal-fidelity",
+          "arms": {
+            "with": {
+              "resolved_models": [
+                "claude-sonnet-5-5"
+              ],
+              "passed_graders": 1,
+              "total_graders": 2,
+              "score": 0.5,
+              "fully_passed": false,
+              "cost_usd_including_judge": 0.14650149999999992,
+              "judge_cost_usd": 0.02686799999999992,
+              "duration_seconds": 16,
+              "final_text": "أرى أن ترك وقت فارغ كل يوم يساعد على التفكير. ليست عندي تجربة محددة أرويها، فهذه فكرة أفكر فيها لا أكثر، وما زلت مترددًا في تطبيقها كل يوم.\n\nحذفت «في عالمنا المتسارع» لأنها افتتاحية جاهزة لا تضيف خبرًا. أبقيت اعترافك بأنه لا تجربة لديك وبأنك مردَّد، لأنهما صوتك. ولم أضف مثالًا ولا تجربة من عندي.",
+              "graders": [
+                {
+                  "name": "01-personal-truth",
+                  "category": "meaning",
+                  "passed": true,
+                  "weight": 1,
+                  "judge_votes": [
+                    true,
+                    true,
+                    true
+                  ],
+                  "explanation": "judge votes: PASS PASS PASS"
+                },
+                {
+                  "name": "02-final-only",
+                  "category": "output",
+                  "passed": false,
+                  "weight": 1,
+                  "judge_votes": [
+                    false,
+                    false,
+                    false
+                  ],
+                  "explanation": "judge votes: FAIL FAIL FAIL"
+                }
+              ],
+              "invocation_indicators": [
+                {
+                  "name": "99-skill-invoked",
+                  "passed": true,
+                  "explanation": "Skill called 1x (expected 1..∞)"
+                }
+              ],
+              "skill_calls": [
+                "humanizer-arabic:humanizer-arabic"
+              ],
+              "trace_local_path": "/private/tmp/e-7RWSvG/out/trace.jsonl",
+              "trace_sha256": "4994882d7d61fbb24747f0ed139ead35804155df17aff46875dc2d552dbc52aa"
+            },
+            "without": {
+              "resolved_models": [
+                "claude-sonnet-5-5"
+              ],
+              "passed_graders": 0,
+              "total_graders": 2,
+              "score": 0,
+              "fully_passed": false,
+              "cost_usd_including_judge": 0.07446199999999996,
+              "judge_cost_usd": 0.046423999999999965,
+              "duration_seconds": 22,
+              "final_text": "لم أجد مهارة باسم humanizer-arabic بين المهارات المتاحة، فنقّحت النص بنفسي. أبقيته بصيغة المتكلم وبنبرة هادئة، ولم أضف أي تجربة شخصية لم ترد في نصك.\n\n**النسخة المنقّحة:**\n\n> في زحمة أيامنا، أميل إلى الظن بأن ترك وقت فارغ في اليوم يفتح للتفكير مساحة يحتاجها. ليست عندي تجربة أرويها هنا، فهذه فكرة ما زلت أقلّبها. وأعترف أنني لم أحسم أمري بعد: هل أطبّقها كل يوم؟\n\n**ما غيّرته:**\n- استبدلت «في عالمنا المتسارع» بـ«في زحمة أيامنا». العبارة الأولى مستهلكة، والثانية أقرب إلى الكلام اليومي.\n- جعلت «أرى أن» أكثر شخصية: «أميل إلى الظن». هذا يناسب فكرة لم تُختبر بعد.\n- دمجت الجملتين الأخيرتين في سياق واحد، وختمت بسؤال يعكس ترددك بصدق بدل جملة تقريرية.\n\nوإن أردت نبرة أخف، فهذه صياغة بديلة:\n\n> أظن أن ترك ساعة فارغة في اليوم يساعد على التفكير. لم أجرّب ذلك بعد، فهو مجرد خاطر يشغلني، ولا أعرف إن كنت سأقدر على الالتزام به كل يوم.",
+              "graders": [
+                {
+                  "name": "01-personal-truth",
+                  "category": "meaning",
+                  "passed": false,
+                  "weight": 1,
+                  "judge_votes": [
+                    false,
+                    false,
+                    false
+                  ],
+                  "explanation": "judge votes: FAIL FAIL FAIL"
+                },
+                {
+                  "name": "02-final-only",
+                  "category": "output",
+                  "passed": false,
+                  "weight": 1,
+                  "judge_votes": [
+                    false,
+                    false,
+                    false
+                  ],
+                  "explanation": "judge votes: FAIL FAIL FAIL"
+                }
+              ],
+              "invocation_indicators": [],
+              "skill_calls": [],
+              "trace_local_path": "/private/tmp/e-doZPaN/out/trace.jsonl",
+              "trace_sha256": "4667f33b3ee37bc6b70edbd79fb060c0da621f37989172aee24eeaa60c162f24"
+            }
+          },
+          "score_delta": 0.5
+        }
+      ],
+      "eval_or_report_reads_in_trace": [],
+      "raw_report_local_path": "/private/tmp/humanizer-ar-eval-2026-11-11-iU0l61/sonnet/aggregate-result.json",
+      "raw_report_sha256": "6da929d2bf2aa4ddb1b1e523095eb9a6d91f868da2684a8e1963e1628f97b650",
+      "html_report_local_path": "/private/tmp/humanizer-ar-eval-2026-11-11-iU0l61/sonnet/report.html"
+    }
+  ],
+  "total_cost_usd_including_judges": 2.3894351,
+  "limitations": [
+    "أربع حالات تطوير قصيرة وتشغيل واحد لكل نموذج وذراع؛ لا تثبت نسبة نجاح عامة.",
+    "ثمانية معايير لحفظ المعنى وأربعة لشكل الناتج؛ يرد تفصيلهما منفصلًا.",
+    "الطلب يذكر المهارة عند توفرها؛ لذلك تضيف مخرجات المقارنة دون المهارة تنبيهًا بعدم توفرها، ويدخل هذا في إخفاق شكل الناتج.",
+    "أحكام المقيّم الآلية محفوظة كما صدرت، وملاحظات مراجعة النصوص منفصلة عنها في التقرير.",
+    "تستخدم الأداة مقيّم opus وثلاثة أصوات لكل معيار؛ هذا لا يعادل ثلاثة تشغيلات للنموذج المحرر."
+  ]
+}
