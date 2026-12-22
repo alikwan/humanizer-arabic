@@ -3,3 +3,5 @@
 /evals-holdout/** export-ignore
 /tests/** export-ignore
 /.github/assets/** export-ignore
+# GitHub CLI reads the Git tree. ZIP installs need only the root skill.
+/humanizer-arabic/** export-ignore

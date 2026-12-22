@@ -6,16 +6,16 @@
 
 Rewrite AI-sounding Arabic text so it reads like the writer, without changing what it says.
 
-[![Version](https://img.shields.io/badge/version-1.2.0-0f5257)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-1.3.0-0f5257)](CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/license-MIT-0f5257)](LICENSE)
 [![Patterns](https://img.shields.io/badge/patterns-33-0f5257)](README.md#الأنماط-33)
-[![Based on humanizer](https://img.shields.io/badge/based_on-humanizer_3.1.0-5b6b70)](https://github.com/blader/humanizer)
+[![Based on humanizer](https://img.shields.io/badge/based_on-humanizer_5.0.2-5b6b70)](https://github.com/blader/humanizer)
 
 [العربية](README.md) · [Install](#install) · [Use](#use) · [How it works](#how-it-works) · [Patterns](#patterns) · [FAQ](#faq)
 
 </div>
 
-Humanizer Arabic is the Arabic adaptation of [Humanizer](https://github.com/blader/humanizer) 3.1.0. It works in Claude Code, Codex, Cursor, and any other agent that supports skills. The skill's instructions are in Arabic, and the main README is [README.md](README.md).
+Humanizer Arabic is the Arabic adaptation of [Humanizer](https://github.com/blader/humanizer) 5.0.2. It works in Claude Code, Codex, Cursor, and any other agent that supports skills. The skill's instructions are in Arabic, and the main README is [README.md](README.md).
 
 ## Example
 
@@ -35,7 +35,7 @@ The rewrite keeps every fact (the new hours, every day of the week, a study room
 - Preserves facts, negation, uncertainty, conditions, actors, timing, and quantities. It adds no name, number, date, quote, or source, and no provision or obligation to legal or official text. In personal writing only, it may add an explicitly hypothetical example and discloses the addition. It must not invent the writer's experiences or feelings.
 - Keeps Quran verses, hadith, poetry, and other quotations letter for letter, with their diacritics and attribution. Keeps inherited formulas, such as letter openings and closings, and the terms of each field.
 - Keeps Modern Standard Arabic as Modern Standard Arabic and dialect as dialect, unless the writer asks otherwise.
-- Builds as well as cuts. It keeps the genre's tone, links sentences by what connects them, and writes at the length the occasion calls for, so a rewrite is not cut down to a list of facts.
+- Builds as well as cuts. It keeps the genre's tone and the writer's opinions and feelings, and links sentences by what connects them. Before it returns a rewrite, it checks for stiffness, and rewrites from the original if only a row of bare facts is left.
 - Edits style. It does not mark as an error a usage that the Arabic Language Academy accepts or that usage dictionaries call correct.
 
 Getting past AI detectors is not a goal.
@@ -65,6 +65,12 @@ npx skills add alikwan/humanizer-arabic --global --agent cursor
 npx skills add alikwan/humanizer-arabic --global --agent '*'
 ```
 
+**GitHub CLI** (`gh skill` is in preview):
+
+```bash
+gh skill install alikwan/humanizer-arabic humanizer-arabic --agent claude-code --scope user
+```
+
 **Claude.ai and Claude Desktop:** download the repository as a ZIP and upload it as a skill in Settings. The ZIP leaves out the eval cases and tests, which the skill does not need.
 
 ## Use
@@ -77,13 +83,15 @@ npx skills add alikwan/humanizer-arabic --global --agent '*'
 
 To match your voice, include two or three paragraphs of your own writing before the text. A plain request such as "make this Arabic paragraph sound human" also works, but a short request often gets rewritten without the skill, so call it by name when you want it.
 
+For feedback without a rewrite, ask it to review the text and not rewrite it.
+
 By default, the skill returns the final text only. Ask explicitly for an explanation of the edits or a draft. It still flags hypothetical additions and unresolved points outside the edited text.
 
 ## How it works
 
 ```mermaid
 flowchart LR
-    A["Text"] --> B["Read the context"] --> C["Mark the tells"] --> D["Draft"] --> E["Check the draft"] --> F["Final version"]
+    A["Text"] --> B["Read the context"] --> C["Mark the tells"] --> D["Write without inventing"] --> E["Compare with the original"] --> F["Check for stiffness"] --> G["Final version"]
 ```
 
 A language model picks what fits the widest range of readers. A writer writes for one reader in one situation, which Arabic rhetoric calls matching speech to its occasion. Each pattern is a form of that default choice. The skill first reads the context (news, contract, letter, post, speech), marks every tell, strongest first, drafts without keeping the original structure fixed, checks the draft against the patterns and the original's claims, and then writes the final version.
