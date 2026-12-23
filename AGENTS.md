@@ -57,7 +57,8 @@ Humanizer Arabic مهارة مكتوبة بـ Markdown، وهي النسخة ا�
 
 ## التقييم
 
-- شغّل الحالات بـ `claude plugin eval`، ومعه دائمًا `--no-publish` و`--judge-model opus` و`--threshold 0` و`--output-dir` خارج المستودع، و`--max-cost-usd` بسقف تحدده.
+- شغّل الحالات بـ `claude plugin eval`، ومعه دائمًا `--no-publish` و`--judge-model` و`--threshold 0` و`--output-dir` خارج المستودع، و`--max-cost-usd` بسقف تحدده.
+- ثبّت النموذج والمقيّم بمعرّفيهما الكاملين، مثل `--model claude-opus-5-6`. فالاسم المستعار `opus` ينتقل إلى نموذج أحدث، فتفسد مقارنة الإصدارات.
 - لا تُشغّل `evals-holdout/` إلا مرة واحدة في نهاية دورة التحسين.
 - لا تأخذ مثالًا لـ `SKILL.md` من نصوص الاختبار.
 - الحالات المبنية من بيانات بلا رخصة معلنة تبقى محلية، وهي مذكورة في `.gitignore`.

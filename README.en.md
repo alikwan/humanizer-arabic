@@ -35,7 +35,7 @@ The rewrite keeps every fact (the new hours, every day of the week, a study room
 - Preserves facts, negation, uncertainty, conditions, actors, timing, and quantities. It adds no name, number, date, quote, or source, and no provision or obligation to legal or official text. In personal writing only, it may add an explicitly hypothetical example and discloses the addition. It must not invent the writer's experiences or feelings.
 - Keeps Quran verses, hadith, poetry, and other quotations letter for letter, with their diacritics and attribution. Keeps inherited formulas, such as letter openings and closings, and the terms of each field.
 - Keeps Modern Standard Arabic as Modern Standard Arabic and dialect as dialect, unless the writer asks otherwise.
-- Builds as well as cuts. It keeps the genre's tone and the writer's opinions and feelings, and links sentences by what connects them. Before it returns a rewrite, it checks for stiffness, and rewrites from the original if only a row of bare facts is left.
+- Rebuilds instead of paraphrasing. It chooses where to start and what to stress, writes posts in the writer's own voice, and writes news in plain Arabic without generic filler. Then it checks for stiff or clumsy sentences and compares the facts with the original.
 - Edits style. It does not mark as an error a usage that the Arabic Language Academy accepts or that usage dictionaries call correct.
 
 Getting past AI detectors is not a goal.
@@ -91,7 +91,7 @@ By default, the skill returns the final text only. Ask explicitly for an explana
 
 ```mermaid
 flowchart LR
-    A["Text"] --> B["Read the context"] --> C["Mark the tells"] --> D["Write without inventing"] --> E["Check for stiffness"] --> F["Compare with the original"] --> G["Final version"]
+    A["Text"] --> B["Read the context"] --> C["Mark the tells"] --> D["Rebuild without inventing"] --> E["Check for stiff or clumsy sentences"] --> F["Compare the facts with the original"] --> G["Final version"]
 ```
 
 A language model picks what fits the widest range of readers. A writer writes for one reader in one situation, which Arabic rhetoric calls matching speech to its occasion. Each pattern is a form of that default choice. The skill first reads the context (news, contract, letter, post, speech), marks every tell, strongest first, drafts without keeping the original structure fixed, checks the draft against the patterns and the original's claims, and then writes the final version.
@@ -123,7 +123,7 @@ No. It edits for human readers, and detectors still flag much of its output.
 <details>
 <summary><b>Does it change or add facts?</b></summary>
 
-No. Names, numbers, dates, quotes, and sources come from the text or from the writer. In personal writing only, it may add an example it declares hypothetical, and it tells you so.
+The skill forbids it, but the model can slip in a word or a small inference, so check the text before you publish it. Names, numbers, dates, quotes, and sources come from the text or from the writer. In personal writing only, it may add an example it declares hypothetical, and it tells you so.
 
 </details>
 
@@ -147,7 +147,7 @@ Every classical witness in [`references/sources.md`](references/sources.md) was 
 
 ## Results
 
-In the final 1.2.0 round, with three runs per case and arm, outputs passed 98.0% of graders with the skill versus 85.2% without it on 33 development cases, and 98.6% versus 90.5% on 6 holdout cases. On the older graders alone, 1.2.0 scored slightly below 1.0.0: 98.5% versus 99.2%. News reports, opinion pieces, and voice matching fail most often. See the [evaluation report](docs/evaluation.md) for the failures, the blind review, a small Opus and Sonnet comparison, and the limits of these measurements. The scanner's `--facts` option compares numbers only; semantic preservation requires separate evaluation.
+On Opus 5.6, version 1.3.0 passed 97.8% of graders with the skill versus 92.3% without it on 39 development cases, and all graders versus 90.5% on 6 holdout cases. It did not beat 1.2.0 on the automatic graders (98.6% on development), which do not measure stiffness. Rebuilding a text can occasionally introduce a word that was not in the original, so check it before you publish. See the [evaluation report](docs/evaluation.md) for the failures, the owner's verdicts on stiffness, and the limits of these measurements. The scanner's `--facts` option compares numbers only; semantic preservation requires separate evaluation.
 
 Invocation is measured separately from output quality; the evaluation report records the limitations of the earlier trigger result.
 
