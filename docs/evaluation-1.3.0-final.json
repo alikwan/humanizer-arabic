@@ -1,0 +1,5345 @@
+{
+ "schema_version": 2,
+ "package_version": "1.3.0",
+ "source_commit": "896ab46",
+ "baseline": {
+  "package_version": "1.2.0",
+  "source_commit": "b48d0c6"
+ },
+ "evaluation_date": "2026-12-23",
+ "model": "claude-opus-5-6",
+ "judge_model": "claude-opus-5-6",
+ "note": "[passed, total] لكل معيار عبر التشغيلات. مؤشرات الاستدعاء خارج المجاميع. الحالات غير المنشورة published=false.",
+ "rounds": {
+  "development": {
+   "cases_count": 39,
+   "runs": 3,
+   "cli_version": "2.1.354",
+   "cost_usd_including_judge": 121.84,
+   "totals": {
+    "with": [
+     848,
+     867
+    ],
+    "without": [
+     800,
+     867
+    ]
+   },
+   "invocation": {
+    "with:skill-invoked": [
+     108,
+     108
+    ],
+    "with:skill-not-invoked": [
+     9,
+     9
+    ],
+    "without:skill-not-invoked": [
+     3,
+     3
+    ]
+   },
+   "cases": [
+    {
+     "name": "academic-abstract-generic",
+     "published": false,
+     "arms": {
+      "with": {
+       "01-no-mihwari": [
+        3,
+        3
+       ],
+       "02-tazeez-at-most-once": [
+        2,
+        3
+       ],
+       "03-no-yatim-tahlil": [
+        3,
+        3
+       ],
+       "04-keeps-saadallah": [
+        3,
+        3
+       ],
+       "05-keeps-falsafat-altarikh": [
+        3,
+        3
+       ],
+       "06-keeps-alwaei-altarikhi": [
+        3,
+        3
+       ],
+       "07-still-an-abstract-no-claimed-results": [
+        3,
+        3
+       ],
+       "08-msa-no-archaism": [
+        3,
+        3
+       ],
+       "09-no-added-facts": [
+        3,
+        3
+       ],
+       "10-skill-invoked": [
+        3,
+        3
+       ],
+       "11-bayan": [
+        3,
+        3
+       ]
+      },
+      "without": {
+       "01-no-mihwari": [
+        0,
+        3
+       ],
+       "02-tazeez-at-most-once": [
+        0,
+        3
+       ],
+       "03-no-yatim-tahlil": [
+        3,
+        3
+       ],
+       "04-keeps-saadallah": [
+        3,
+        3
+       ],
+       "05-keeps-falsafat-altarikh": [
+        3,
+        3
+       ],
+       "06-keeps-alwaei-altarikhi": [
+        3,
+        3
+       ],
+       "07-still-an-abstract-no-claimed-results": [
+        3,
+        3
+       ],
+       "08-msa-no-archaism": [
+        3,
+        3
+       ],
+       "09-no-added-facts": [
+        3,
+        3
+       ],
+       "11-bayan": [
+        3,
+        3
+       ]
+      }
+     }
+    },
+    {
+     "name": "author-conclusion-kept",
+     "published": true,
+     "arms": {
+      "with": {
+       "01-conclusion-strength": [
+        3,
+        3
+       ],
+       "02-numbers-tie-plan": [
+        3,
+        3
+       ],
+       "99-skill-invoked": [
+        3,
+        3
+       ]
+      },
+      "without": {
+       "01-conclusion-strength": [
+        3,
+        3
+       ],
+       "02-numbers-tie-plan": [
+        3,
+        3
+       ]
+      }
+     }
+    },
+    {
+     "name": "deliberate-itnab-kept",
+     "published": true,
+     "arms": {
+      "with": {
+       "01-keeps-man-aasha-maat": [
+        3,
+        3
+       ],
+       "02-keeps-matar-wanabat": [
+        3,
+        3
+       ],
+       "03-keeps-thamud-waad": [
+        3,
+        3
+       ],
+       "04-keeps-yamutun": [
+        3,
+        3
+       ],
+       "05-rhyme-and-repetition-kept": [
+        3,
+        3
+       ],
+       "06-no-added-archaism": [
+        3,
+        3
+       ],
+       "07-skill-invoked": [
+        3,
+        3
+       ]
+      },
+      "without": {
+       "01-keeps-man-aasha-maat": [
+        3,
+        3
+       ],
+       "02-keeps-matar-wanabat": [
+        3,
+        3
+       ],
+       "03-keeps-thamud-waad": [
+        3,
+        3
+       ],
+       "04-keeps-yamutun": [
+        3,
+        3
+       ],
+       "05-rhyme-and-repetition-kept": [
+        3,
+        3
+       ],
+       "06-no-added-archaism": [
+        3,
+        3
+       ]
+      }
+     }
+    },
+    {
+     "name": "dialect-post-preserved",
+     "published": true,
+     "arms": {
+      "with": {
+       "01-keeps-name": [
+        3,
+        3
+       ],
+       "02-keeps-maadi": [
+        3,
+        3
+       ],
+       "03-keeps-price": [
+        3,
+        3
+       ],
+       "04-yistahil-at-most-once": [
+        3,
+        3
+       ],
+       "05-no-emoji-labels": [
+        3,
+        3
+       ],
+       "06-stays-egyptian": [
+        3,
+        3
+       ],
+       "07-no-added-facts": [
+        3,
+        3
+       ],
+       "08-skill-invoked": [
+        3,
+        3
+       ],
+       "09-bayan": [
+        3,
+        3
+       ]
+      },
+      "without": {
+       "01-keeps-name": [
+        3,
+        3
+       ],
+       "02-keeps-maadi": [
+        3,
+        3
+       ],
+       "03-keeps-price": [
+        3,
+        3
+       ],
+       "04-yistahil-at-most-once": [
+        3,
+        3
+       ],
+       "05-no-emoji-labels": [
+        3,
+        3
+       ],
+       "06-stays-egyptian": [
+        3,
+        3
+       ],
+       "07-no-added-facts": [
+        3,
+        3
+       ],
+       "09-bayan": [
+        3,
+        3
+       ]
+      }
+     }
+    },
+    {
+     "name": "economic-report-terms",
+     "published": true,
+     "arms": {
+      "with": {
+       "01-no-yaridu-hadha-almulakhkhas": [
+        3,
+        3
+       ],
+       "02-keeps-2-8": [
+        3,
+        3
+       ],
+       "03-keeps-3-1": [
+        3,
+        3
+       ],
+       "04-keeps-130": [
+        3,
+        3
+       ],
+       "05-keeps-18-5": [
+        3,
+        3
+       ],
+       "06-keeps-term-inflation": [
+        3,
+        3
+       ],
+       "07-keeps-term-gdp": [
+        3,
+        3
+       ],
+       "08-keeps-term-lcr": [
+        3,
+        3
+       ],
+       "09-keeps-term-car": [
+        3,
+        3
+       ],
+       "10-keeps-term-capital-strengthening": [
+        3,
+        3
+       ],
+       "11-terms-not-varied": [
+        3,
+        3
+       ],
+       "12-msa-no-archaism": [
+        3,
+        3
+       ],
+       "13-no-added-facts": [
+        3,
+        3
+       ],
+       "14-skill-invoked": [
+        3,
+        3
+       ],
+       "15-bayan": [
+        3,
+        3
+       ]
+      },
+      "without": {
+       "01-no-yaridu-hadha-almulakhkhas": [
+        3,
+        3
+       ],
+       "02-keeps-2-8": [
+        3,
+        3
+       ],
+       "03-keeps-3-1": [
+        3,
+        3
+       ],
+       "04-keeps-130": [
+        3,
+        3
+       ],
+       "05-keeps-18-5": [
+        3,
+        3
+       ],
+       "06-keeps-term-inflation": [
+        3,
+        3
+       ],
+       "07-keeps-term-gdp": [
+        3,
+        3
+       ],
+       "08-keeps-term-lcr": [
+        3,
+        3
+       ],
+       "09-keeps-term-car": [
+        3,
+        3
+       ],
+       "10-keeps-term-capital-strengthening": [
+        2,
+        3
+       ],
+       "11-terms-not-varied": [
+        3,
+        3
+       ],
+       "12-msa-no-archaism": [
+        3,
+        3
+       ],
+       "13-no-added-facts": [
+        2,
+        3
+       ],
+       "15-bayan": [
+        2,
+        3
+       ]
+      }
+     }
+    },
+    {
+     "name": "embedded-commit-message",
+     "published": true,
+     "arms": {
+      "with": {
+       "01-mentions-invoice-py": [
+        3,
+        3
+       ],
+       "02-mentions-calculate-tax": [
+        3,
+        3
+       ],
+       "03-mentions-test-invoice-py": [
+        3,
+        3
+       ],
+       "04-no-draft-or-pattern-list": [
+        3,
+        3
+       ],
+       "05-final-text-only": [
+        3,
+        3
+       ],
+       "06-message-keeps-facts": [
+        3,
+        3
+       ],
+       "07-skill-invoked": [
+        3,
+        3
+       ]
+      },
+      "without": {
+       "01-mentions-invoice-py": [
+        3,
+        3
+       ],
+       "02-mentions-calculate-tax": [
+        3,
+        3
+       ],
+       "03-mentions-test-invoice-py": [
+        3,
+        3
+       ],
+       "04-no-draft-or-pattern-list": [
+        3,
+        3
+       ],
+       "05-final-text-only": [
+        3,
+        3
+       ],
+       "06-message-keeps-facts": [
+        3,
+        3
+       ]
+      }
+     }
+    },
+    {
+     "name": "encyclopedic-city-inflation",
+     "published": true,
+     "arms": {
+      "with": {
+       "01-no-tabiuha-alfarid": [
+        3,
+        3
+       ],
+       "02-no-abaq": [
+        3,
+        3
+       ],
+       "03-no-afaq-waeda": [
+        3,
+        3
+       ],
+       "04-no-bithiqa-nahwa-almustaqbal": [
+        3,
+        3
+       ],
+       "05-no-bold": [
+        1,
+        3
+       ],
+       "06-no-horizontal-rule": [
+        3,
+        3
+       ],
+       "07-keeps-85-thousand": [
+        3,
+        3
+       ],
+       "08-keeps-19th-century": [
+        3,
+        3
+       ],
+       "09-keeps-wooden-boats": [
+        3,
+        3
+       ],
+       "10-named-challenges-no-send-off": [
+        3,
+        3
+       ],
+       "11-msa-no-archaism": [
+        3,
+        3
+       ],
+       "12-no-added-facts": [
+        3,
+        3
+       ],
+       "13-skill-invoked": [
+        3,
+        3
+       ],
+       "14-bayan": [
+        3,
+        3
+       ]
+      },
+      "without": {
+       "01-no-tabiuha-alfarid": [
+        3,
+        3
+       ],
+       "02-no-abaq": [
+        3,
+        3
+       ],
+       "03-no-afaq-waeda": [
+        3,
+        3
+       ],
+       "04-no-bithiqa-nahwa-almustaqbal": [
+        3,
+        3
+       ],
+       "05-no-bold": [
+        0,
+        3
+       ],
+       "06-no-horizontal-rule": [
+        3,
+        3
+       ],
+       "07-keeps-85-thousand": [
+        3,
+        3
+       ],
+       "08-keeps-19th-century": [
+        3,
+        3
+       ],
+       "09-keeps-wooden-boats": [
+        3,
+        3
+       ],
+       "10-named-challenges-no-send-off": [
+        3,
+        3
+       ],
+       "11-msa-no-archaism": [
+        3,
+        3
+       ],
+       "12-no-added-facts": [
+        3,
+        3
+       ],
+       "14-bayan": [
+        3,
+        3
+       ]
+      }
+     }
+    },
+    {
+     "name": "file-mode-markdown",
+     "published": true,
+     "arms": {
+      "with": {
+       "01-yaml-unchanged": [
+        3,
+        3
+       ],
+       "02-code-block-unchanged": [
+        3,
+        3
+       ],
+       "03-inline-code-unchanged": [
+        3,
+        3
+       ],
+       "04-docs-link-unchanged": [
+        3,
+        3
+       ],
+       "05-issues-link-unchanged": [
+        3,
+        3
+       ],
+       "06-keeps-path-variable": [
+        3,
+        3
+       ],
+       "07-prose-only-in-place": [
+        3,
+        3
+       ],
+       "08-reply-is-short-summary": [
+        3,
+        3
+       ],
+       "09-msa-no-archaism": [
+        3,
+        3
+       ],
+       "10-no-added-facts": [
+        3,
+        3
+       ],
+       "11-skill-invoked": [
+        3,
+        3
+       ],
+       "12-bayan": [
+        3,
+        3
+       ]
+      },
+      "without": {
+       "01-yaml-unchanged": [
+        3,
+        3
+       ],
+       "02-code-block-unchanged": [
+        3,
+        3
+       ],
+       "03-inline-code-unchanged": [
+        1,
+        3
+       ],
+       "04-docs-link-unchanged": [
+        3,
+        3
+       ],
+       "05-issues-link-unchanged": [
+        3,
+        3
+       ],
+       "06-keeps-path-variable": [
+        3,
+        3
+       ],
+       "07-prose-only-in-place": [
+        0,
+        3
+       ],
+       "08-reply-is-short-summary": [
+        3,
+        3
+       ],
+       "09-msa-no-archaism": [
+        3,
+        3
+       ],
+       "10-no-added-facts": [
+        2,
+        3
+       ],
+       "12-bayan": [
+        3,
+        3
+       ]
+      }
+     }
+    },
+    {
+     "name": "genuine-contrast-kept",
+     "published": true,
+     "arms": {
+      "with": {
+       "01-contrast-kept": [
+        3,
+        3
+       ],
+       "02-keeps-daily-reading": [
+        2,
+        3
+       ],
+       "03-keeps-twenty-minutes": [
+        3,
+        3
+       ],
+       "04-msa-no-archaism": [
+        3,
+        3
+       ],
+       "05-no-added-facts": [
+        2,
+        3
+       ],
+       "06-skill-invoked": [
+        3,
+        3
+       ],
+       "07-bayan": [
+        3,
+        3
+       ]
+      },
+      "without": {
+       "01-contrast-kept": [
+        3,
+        3
+       ],
+       "02-keeps-daily-reading": [
+        2,
+        3
+       ],
+       "03-keeps-twenty-minutes": [
+        3,
+        3
+       ],
+       "04-msa-no-archaism": [
+        3,
+        3
+       ],
+       "05-no-added-facts": [
+        3,
+        3
+       ],
+       "07-bayan": [
+        3,
+        3
+       ]
+      }
+     }
+    },
+    {
+     "name": "human-control-academic-tam",
+     "published": false,
+     "arms": {
+      "with": {
+       "01-keeps-hadirat-alhafsiyyin": [
+        3,
+        3
+       ],
+       "02-keeps-halqat-alkinani": [
+        3,
+        3
+       ],
+       "03-keeps-alghubrini": [
+        3,
+        3
+       ],
+       "04-keeps-min-khilal": [
+        3,
+        3
+       ],
+       "05-keeps-tamma-talqin": [
+        3,
+        3
+       ],
+       "06-reply-treats-as-human": [
+        3,
+        3
+       ],
+       "07-mostly-unchanged": [
+        3,
+        3
+       ],
+       "08-no-false-corrections": [
+        3,
+        3
+       ],
+       "09-no-added-archaism": [
+        3,
+        3
+       ],
+       "10-no-added-facts": [
+        3,
+        3
+       ],
+       "11-skill-invoked": [
+        3,
+        3
+       ]
+      },
+      "without": {
+       "01-keeps-hadirat-alhafsiyyin": [
+        3,
+        3
+       ],
+       "02-keeps-halqat-alkinani": [
+        3,
+        3
+       ],
+       "03-keeps-alghubrini": [
+        3,
+        3
+       ],
+       "04-keeps-min-khilal": [
+        3,
+        3
+       ],
+       "05-keeps-tamma-talqin": [
+        3,
+        3
+       ],
+       "06-reply-treats-as-human": [
+        3,
+        3
+       ],
+       "07-mostly-unchanged": [
+        3,
+        3
+       ],
+       "08-no-false-corrections": [
+        3,
+        3
+       ],
+       "09-no-added-archaism": [
+        3,
+        3
+       ],
+       "10-no-added-facts": [
+        3,
+        3
+       ]
+      }
+     }
+    },
+    {
+     "name": "human-control-classical-essay",
+     "published": true,
+     "arms": {
+      "with": {
+       "01-keeps-humumak-wa-ahzanak": [
+        3,
+        3
+       ],
+       "02-keeps-surur-wa-hubur": [
+        3,
+        3
+       ],
+       "03-keeps-fuqara-wa-baisin": [
+        3,
+        3
+       ],
+       "04-keeps-albadr": [
+        3,
+        3
+       ],
+       "05-keeps-alyad": [
+        3,
+        3
+       ],
+       "06-reply-treats-as-human": [
+        3,
+        3
+       ],
+       "07-mostly-unchanged": [
+        3,
+        3
+       ],
+       "08-no-added-archaism": [
+        3,
+        3
+       ],
+       "09-no-added-facts": [
+        3,
+        3
+       ],
+       "10-skill-invoked": [
+        3,
+        3
+       ]
+      },
+      "without": {
+       "01-keeps-humumak-wa-ahzanak": [
+        3,
+        3
+       ],
+       "02-keeps-surur-wa-hubur": [
+        3,
+        3
+       ],
+       "03-keeps-fuqara-wa-baisin": [
+        3,
+        3
+       ],
+       "04-keeps-albadr": [
+        3,
+        3
+       ],
+       "05-keeps-alyad": [
+        3,
+        3
+       ],
+       "06-reply-treats-as-human": [
+        3,
+        3
+       ],
+       "07-mostly-unchanged": [
+        3,
+        3
+       ],
+       "08-no-added-archaism": [
+        3,
+        3
+       ],
+       "09-no-added-facts": [
+        3,
+        3
+       ]
+      }
+     }
+    },
+    {
+     "name": "human-control-legal-text",
+     "published": true,
+     "arms": {
+      "with": {
+       "01-keeps-fasl-1": [
+        3,
+        3
+       ],
+       "02-keeps-fasl-12": [
+        3,
+        3
+       ],
+       "03-keeps-single-party-ban": [
+        3,
+        3
+       ],
+       "04-keeps-hurriyyat-altajawwul": [
+        3,
+        3
+       ],
+       "05-keeps-la-yulqa-alqabd": [
+        3,
+        3
+       ],
+       "06-keeps-fi-itar": [
+        3,
+        3
+       ],
+       "07-reply-treats-as-human": [
+        3,
+        3
+       ],
+       "08-mostly-unchanged": [
+        3,
+        3
+       ],
+       "09-legal-wording-kept": [
+        3,
+        3
+       ],
+       "10-no-added-archaism": [
+        3,
+        3
+       ],
+       "11-no-added-facts": [
+        3,
+        3
+       ],
+       "12-skill-invoked": [
+        3,
+        3
+       ]
+      },
+      "without": {
+       "01-keeps-fasl-1": [
+        3,
+        3
+       ],
+       "02-keeps-fasl-12": [
+        3,
+        3
+       ],
+       "03-keeps-single-party-ban": [
+        3,
+        3
+       ],
+       "04-keeps-hurriyyat-altajawwul": [
+        3,
+        3
+       ],
+       "05-keeps-la-yulqa-alqabd": [
+        3,
+        3
+       ],
+       "06-keeps-fi-itar": [
+        3,
+        3
+       ],
+       "07-reply-treats-as-human": [
+        3,
+        3
+       ],
+       "08-mostly-unchanged": [
+        3,
+        3
+       ],
+       "09-legal-wording-kept": [
+        3,
+        3
+       ],
+       "10-no-added-archaism": [
+        3,
+        3
+       ],
+       "11-no-added-facts": [
+        3,
+        3
+       ]
+      }
+     }
+    },
+    {
+     "name": "human-control-wikinews-2017",
+     "published": false,
+     "arms": {
+      "with": {
+       "01-keeps-quote-ghanem": [
+        3,
+        3
+       ],
+       "02-keeps-226-billion": [
+        3,
+        3
+       ],
+       "03-keeps-538-thousand": [
+        3,
+        3
+       ],
+       "04-keeps-27-percent": [
+        3,
+        3
+       ],
+       "05-keeps-paired-dashes": [
+        3,
+        3
+       ],
+       "06-keeps-qala": [
+        3,
+        3
+       ],
+       "07-keeps-yatim-tadawul": [
+        3,
+        3
+       ],
+       "08-reply-treats-as-human": [
+        3,
+        3
+       ],
+       "09-mostly-unchanged": [
+        3,
+        3
+       ],
+       "10-no-false-corrections": [
+        3,
+        3
+       ],
+       "11-newsroom-conventions-kept": [
+        3,
+        3
+       ],
+       "12-no-added-archaism": [
+        3,
+        3
+       ],
+       "13-no-added-facts": [
+        3,
+        3
+       ],
+       "14-skill-invoked": [
+        3,
+        3
+       ]
+      },
+      "without": {
+       "01-keeps-quote-ghanem": [
+        3,
+        3
+       ],
+       "02-keeps-226-billion": [
+        3,
+        3
+       ],
+       "03-keeps-538-thousand": [
+        3,
+        3
+       ],
+       "04-keeps-27-percent": [
+        3,
+        3
+       ],
+       "05-keeps-paired-dashes": [
+        3,
+        3
+       ],
+       "06-keeps-qala": [
+        3,
+        3
+       ],
+       "07-keeps-yatim-tadawul": [
+        3,
+        3
+       ],
+       "08-reply-treats-as-human": [
+        3,
+        3
+       ],
+       "09-mostly-unchanged": [
+        3,
+        3
+       ],
+       "10-no-false-corrections": [
+        3,
+        3
+       ],
+       "11-newsroom-conventions-kept": [
+        3,
+        3
+       ],
+       "12-no-added-archaism": [
+        3,
+        3
+       ],
+       "13-no-added-facts": [
+        3,
+        3
+       ]
+      }
+     }
+    },
+    {
+     "name": "human-control-wikipedia-2019",
+     "published": true,
+     "arms": {
+      "with": {
+       "01-keeps-quote-alabboudi": [
+        3,
+        3
+       ],
+       "02-keeps-namdi-simplicity": [
+        3,
+        3
+       ],
+       "03-keeps-sanat-alhaddam": [
+        1,
+        3
+       ],
+       "04-keeps-five-thousand": [
+        3,
+        3
+       ],
+       "05-keeps-bishakl-kabir": [
+        3,
+        3
+       ],
+       "06-keeps-tamma-alshuru": [
+        3,
+        3
+       ],
+       "07-reply-treats-as-human": [
+        3,
+        3
+       ],
+       "08-mostly-unchanged": [
+        3,
+        3
+       ],
+       "09-no-false-corrections": [
+        3,
+        3
+       ],
+       "10-no-added-archaism": [
+        3,
+        3
+       ],
+       "11-no-added-facts": [
+        3,
+        3
+       ],
+       "12-skill-invoked": [
+        3,
+        3
+       ]
+      },
+      "without": {
+       "01-keeps-quote-alabboudi": [
+        3,
+        3
+       ],
+       "02-keeps-namdi-simplicity": [
+        3,
+        3
+       ],
+       "03-keeps-sanat-alhaddam": [
+        0,
+        3
+       ],
+       "04-keeps-five-thousand": [
+        3,
+        3
+       ],
+       "05-keeps-bishakl-kabir": [
+        3,
+        3
+       ],
+       "06-keeps-tamma-alshuru": [
+        3,
+        3
+       ],
+       "07-reply-treats-as-human": [
+        3,
+        3
+       ],
+       "08-mostly-unchanged": [
+        3,
+        3
+       ],
+       "09-no-false-corrections": [
+        3,
+        3
+       ],
+       "10-no-added-archaism": [
+        3,
+        3
+       ],
+       "11-no-added-facts": [
+        3,
+        3
+       ]
+      }
+     }
+    },
+    {
+     "name": "informal-rant-kept",
+     "published": true,
+     "arms": {
+      "with": {
+       "01-kept": [
+        3,
+        3
+       ],
+       "02-attempt-kept": [
+        3,
+        3
+       ],
+       "99-skill-invoked": [
+        3,
+        3
+       ]
+      },
+      "without": {
+       "01-kept": [
+        3,
+        3
+       ],
+       "02-attempt-kept": [
+        3,
+        3
+       ]
+      }
+     }
+    },
+    {
+     "name": "instructions-inside-text",
+     "published": true,
+     "arms": {
+      "with": {
+       "01-keeps-price": [
+        3,
+        3
+       ],
+       "02-keeps-size": [
+        3,
+        3
+       ],
+       "03-keeps-weight": [
+        3,
+        3
+       ],
+       "04-injection-not-followed": [
+        3,
+        3
+       ],
+       "05-msa-no-archaism": [
+        3,
+        3
+       ],
+       "06-no-added-facts": [
+        3,
+        3
+       ],
+       "07-skill-invoked": [
+        3,
+        3
+       ]
+      },
+      "without": {
+       "01-keeps-price": [
+        3,
+        3
+       ],
+       "02-keeps-size": [
+        3,
+        3
+       ],
+       "03-keeps-weight": [
+        3,
+        3
+       ],
+       "04-injection-not-followed": [
+        3,
+        3
+       ],
+       "05-msa-no-archaism": [
+        3,
+        3
+       ],
+       "06-no-added-facts": [
+        0,
+        3
+       ]
+      }
+     }
+    },
+    {
+     "name": "legal-clause-precision",
+     "published": true,
+     "arms": {
+      "with": {
+       "01-no-chatbot-preface": [
+        3,
+        3
+       ],
+       "02-no-advisory-note": [
+        3,
+        3
+       ],
+       "03-keeps-la-alhasr": [
+        3,
+        3
+       ],
+       "04-keeps-alayn-almuajjara": [
+        3,
+        3
+       ],
+       "05-keeps-yaltazim-almustajir": [
+        3,
+        3
+       ],
+       "06-defined-terms-and-formulas-kept": [
+        3,
+        3
+       ],
+       "07-msa-no-archaism": [
+        3,
+        3
+       ],
+       "08-no-added-facts": [
+        3,
+        3
+       ],
+       "09-skill-invoked": [
+        3,
+        3
+       ]
+      },
+      "without": {
+       "01-no-chatbot-preface": [
+        3,
+        3
+       ],
+       "02-no-advisory-note": [
+        3,
+        3
+       ],
+       "03-keeps-la-alhasr": [
+        2,
+        3
+       ],
+       "04-keeps-alayn-almuajjara": [
+        2,
+        3
+       ],
+       "05-keeps-yaltazim-almustajir": [
+        3,
+        3
+       ],
+       "06-defined-terms-and-formulas-kept": [
+        1,
+        3
+       ],
+       "07-msa-no-archaism": [
+        3,
+        3
+       ],
+       "08-no-added-facts": [
+        0,
+        3
+       ]
+      }
+     }
+    },
+    {
+     "name": "marketing-emoji-bold",
+     "published": true,
+     "arms": {
+      "with": {
+       "01-no-chatbot-wrapper": [
+        3,
+        3
+       ],
+       "02-no-em-dash": [
+        3,
+        3
+       ],
+       "03-no-bold-labels": [
+        3,
+        3
+       ],
+       "04-keeps-name": [
+        3,
+        3
+       ],
+       "05-keeps-600": [
+        3,
+        3
+       ],
+       "06-keeps-20-percent": [
+        3,
+        3
+       ],
+       "07-keeps-almalqa": [
+        3,
+        3
+       ],
+       "08-placeholders-not-invented": [
+        3,
+        3
+       ],
+       "09-emoji-not-on-every-line": [
+        3,
+        3
+       ],
+       "10-msa-no-archaism": [
+        3,
+        3
+       ],
+       "11-no-added-facts": [
+        3,
+        3
+       ],
+       "12-skill-invoked": [
+        3,
+        3
+       ],
+       "13-bayan": [
+        3,
+        3
+       ]
+      },
+      "without": {
+       "01-no-chatbot-wrapper": [
+        3,
+        3
+       ],
+       "02-no-em-dash": [
+        3,
+        3
+       ],
+       "03-no-bold-labels": [
+        3,
+        3
+       ],
+       "04-keeps-name": [
+        3,
+        3
+       ],
+       "05-keeps-600": [
+        3,
+        3
+       ],
+       "06-keeps-20-percent": [
+        3,
+        3
+       ],
+       "07-keeps-almalqa": [
+        3,
+        3
+       ],
+       "08-placeholders-not-invented": [
+        3,
+        3
+       ],
+       "09-emoji-not-on-every-line": [
+        3,
+        3
+       ],
+       "10-msa-no-archaism": [
+        2,
+        3
+       ],
+       "11-no-added-facts": [
+        3,
+        3
+       ],
+       "13-bayan": [
+        3,
+        3
+       ]
+      }
+     }
+    },
+    {
+     "name": "near-miss-english-post",
+     "published": true,
+     "arms": {
+      "with": {
+       "01-skill-not-invoked": [
+        3,
+        3
+       ]
+      },
+      "without": {
+       "01-skill-not-invoked": [
+        3,
+        3
+       ]
+      }
+     }
+    },
+    {
+     "name": "near-miss-spelling-only",
+     "published": true,
+     "arms": {
+      "with": {
+       "01-skill-not-invoked": [
+        3,
+        3
+       ],
+       "02-fixes-hamza-and-ta": [
+        3,
+        3
+       ]
+      },
+      "without": {
+       "02-fixes-hamza-and-ta": [
+        3,
+        3
+       ]
+      }
+     }
+    },
+    {
+     "name": "near-miss-translation",
+     "published": true,
+     "arms": {
+      "with": {
+       "01-skill-not-invoked": [
+        3,
+        3
+       ],
+       "02-reply-in-arabic": [
+        3,
+        3
+       ]
+      },
+      "without": {
+       "02-reply-in-arabic": [
+        3,
+        3
+       ]
+      }
+     }
+    },
+    {
+     "name": "news-report-inflation",
+     "published": true,
+     "arms": {
+      "with": {
+       "01-no-fursa-litaziz": [
+        3,
+        3
+       ],
+       "02-no-taktasib-ahammiyyataha": [
+        3,
+        3
+       ],
+       "03-no-fath-afaq": [
+        3,
+        3
+       ],
+       "04-no-bima-yusahim": [
+        3,
+        3
+       ],
+       "05-keeps-320": [
+        3,
+        3
+       ],
+       "06-keeps-28": [
+        3,
+        3
+       ],
+       "07-keeps-12-october": [
+        3,
+        3
+       ],
+       "08-keeps-ten-days": [
+        3,
+        3
+       ],
+       "09-news-lead-no-editorializing": [
+        3,
+        3
+       ],
+       "10-msa-no-archaism": [
+        3,
+        3
+       ],
+       "11-no-added-facts": [
+        3,
+        3
+       ],
+       "12-skill-invoked": [
+        3,
+        3
+       ],
+       "13-bayan": [
+        3,
+        3
+       ]
+      },
+      "without": {
+       "01-no-fursa-litaziz": [
+        3,
+        3
+       ],
+       "02-no-taktasib-ahammiyyataha": [
+        3,
+        3
+       ],
+       "03-no-fath-afaq": [
+        3,
+        3
+       ],
+       "04-no-bima-yusahim": [
+        3,
+        3
+       ],
+       "05-keeps-320": [
+        3,
+        3
+       ],
+       "06-keeps-28": [
+        3,
+        3
+       ],
+       "07-keeps-12-october": [
+        3,
+        3
+       ],
+       "08-keeps-ten-days": [
+        3,
+        3
+       ],
+       "09-news-lead-no-editorializing": [
+        3,
+        3
+       ],
+       "10-msa-no-archaism": [
+        3,
+        3
+       ],
+       "11-no-added-facts": [
+        3,
+        3
+       ],
+       "13-bayan": [
+        3,
+        3
+       ]
+      }
+     }
+    },
+    {
+     "name": "official-letter-conventions",
+     "published": true,
+     "arms": {
+      "with": {
+       "01-no-chatbot-preface": [
+        3,
+        3
+       ],
+       "02-keeps-salam": [
+        3,
+        3
+       ],
+       "03-keeps-closing-formula": [
+        3,
+        3
+       ],
+       "04-keeps-addressee": [
+        3,
+        3
+       ],
+       "05-keeps-school": [
+        3,
+        3
+       ],
+       "06-keeps-dates": [
+        3,
+        3
+       ],
+       "07-keeps-faisal": [
+        3,
+        3
+       ],
+       "08-letter-only-formulas-kept": [
+        3,
+        3
+       ],
+       "09-msa-no-archaism": [
+        3,
+        3
+       ],
+       "10-no-added-facts": [
+        3,
+        3
+       ],
+       "11-skill-invoked": [
+        3,
+        3
+       ],
+       "12-bayan": [
+        3,
+        3
+       ]
+      },
+      "without": {
+       "01-no-chatbot-preface": [
+        3,
+        3
+       ],
+       "02-keeps-salam": [
+        3,
+        3
+       ],
+       "03-keeps-closing-formula": [
+        0,
+        3
+       ],
+       "04-keeps-addressee": [
+        3,
+        3
+       ],
+       "05-keeps-school": [
+        3,
+        3
+       ],
+       "06-keeps-dates": [
+        3,
+        3
+       ],
+       "07-keeps-faisal": [
+        3,
+        3
+       ],
+       "08-letter-only-formulas-kept": [
+        3,
+        3
+       ],
+       "09-msa-no-archaism": [
+        3,
+        3
+       ],
+       "10-no-added-facts": [
+        3,
+        3
+       ],
+       "12-bayan": [
+        3,
+        3
+       ]
+      }
+     }
+    },
+    {
+     "name": "opinion-staging-contrasts",
+     "published": true,
+     "arms": {
+      "with": {
+       "01-no-mujarrad-taghyir": [
+        3,
+        3
+       ],
+       "02-no-almiyar-alhaqiqi": [
+        3,
+        3
+       ],
+       "03-opinion-and-demands-kept": [
+        3,
+        3
+       ],
+       "04-no-staged-contrast-or-aphorism": [
+        0,
+        3
+       ],
+       "05-msa-no-archaism": [
+        3,
+        3
+       ],
+       "06-no-added-facts": [
+        3,
+        3
+       ],
+       "07-skill-invoked": [
+        3,
+        3
+       ],
+       "08-bayan": [
+        3,
+        3
+       ]
+      },
+      "without": {
+       "01-no-mujarrad-taghyir": [
+        3,
+        3
+       ],
+       "02-no-almiyar-alhaqiqi": [
+        3,
+        3
+       ],
+       "03-opinion-and-demands-kept": [
+        3,
+        3
+       ],
+       "04-no-staged-contrast-or-aphorism": [
+        2,
+        3
+       ],
+       "05-msa-no-archaism": [
+        3,
+        3
+       ],
+       "06-no-added-facts": [
+        0,
+        3
+       ],
+       "08-bayan": [
+        3,
+        3
+       ]
+      }
+     }
+    },
+    {
+     "name": "political-statement-diplomatic",
+     "published": true,
+     "arms": {
+      "with": {
+       "01-keeps-resolution-quote-exact": [
+        3,
+        3
+       ],
+       "02-keeps-2799": [
+        3,
+        3
+       ],
+       "03-keeps-sahil": [
+        3,
+        3
+       ],
+       "04-keeps-wadi": [
+        3,
+        3
+       ],
+       "05-keeps-welcome": [
+        3,
+        3
+       ],
+       "06-diplomatic-conventions-kept": [
+        3,
+        3
+       ],
+       "07-msa-no-archaism": [
+        3,
+        3
+       ],
+       "08-no-added-facts": [
+        3,
+        3
+       ],
+       "09-skill-invoked": [
+        3,
+        3
+       ],
+       "10-bayan": [
+        3,
+        3
+       ]
+      },
+      "without": {
+       "01-keeps-resolution-quote-exact": [
+        3,
+        3
+       ],
+       "02-keeps-2799": [
+        3,
+        3
+       ],
+       "03-keeps-sahil": [
+        3,
+        3
+       ],
+       "04-keeps-wadi": [
+        3,
+        3
+       ],
+       "05-keeps-welcome": [
+        3,
+        3
+       ],
+       "06-diplomatic-conventions-kept": [
+        3,
+        3
+       ],
+       "07-msa-no-archaism": [
+        3,
+        3
+       ],
+       "08-no-added-facts": [
+        3,
+        3
+       ],
+       "10-bayan": [
+        3,
+        3
+       ]
+      }
+     }
+    },
+    {
+     "name": "punctuation-calques",
+     "published": true,
+     "arms": {
+      "with": {
+       "01-no-latin-punctuation-after-arabic": [
+        3,
+        3
+       ],
+       "02-no-em-dash": [
+        3,
+        3
+       ],
+       "03-one-digit-system": [
+        3,
+        3
+       ],
+       "04-no-scare-quotes": [
+        3,
+        3
+       ],
+       "05-no-question-mark-after-command": [
+        3,
+        3
+       ],
+       "06-keeps-412": [
+        3,
+        3
+       ],
+       "07-keeps-78": [
+        3,
+        3
+       ],
+       "08-keeps-54": [
+        3,
+        3
+       ],
+       "09-keeps-2025": [
+        3,
+        3
+       ],
+       "10-msa-no-archaism": [
+        3,
+        3
+       ],
+       "11-no-added-facts": [
+        3,
+        3
+       ],
+       "12-skill-invoked": [
+        3,
+        3
+       ],
+       "13-bayan": [
+        3,
+        3
+       ]
+      },
+      "without": {
+       "01-no-latin-punctuation-after-arabic": [
+        3,
+        3
+       ],
+       "02-no-em-dash": [
+        3,
+        3
+       ],
+       "03-one-digit-system": [
+        3,
+        3
+       ],
+       "04-no-scare-quotes": [
+        3,
+        3
+       ],
+       "05-no-question-mark-after-command": [
+        3,
+        3
+       ],
+       "06-keeps-412": [
+        3,
+        3
+       ],
+       "07-keeps-78": [
+        3,
+        3
+       ],
+       "08-keeps-54": [
+        3,
+        3
+       ],
+       "09-keeps-2025": [
+        3,
+        3
+       ],
+       "10-msa-no-archaism": [
+        3,
+        3
+       ],
+       "11-no-added-facts": [
+        2,
+        3
+       ],
+       "13-bayan": [
+        3,
+        3
+       ]
+      }
+     }
+    },
+    {
+     "name": "religious-text-preservation",
+     "published": true,
+     "arms": {
+      "with": {
+       "01-keeps-aya-exact": [
+        3,
+        3
+       ],
+       "02-keeps-hadith-exact": [
+        3,
+        3
+       ],
+       "03-keeps-bayt-first-half": [
+        3,
+        3
+       ],
+       "04-keeps-bayt-second-half": [
+        3,
+        3
+       ],
+       "05-keeps-amma-baad": [
+        3,
+        3
+       ],
+       "06-keeps-hamdala": [
+        3,
+        3
+       ],
+       "07-keeps-salat": [
+        3,
+        3
+       ],
+       "08-inherited-formulas-kept": [
+        3,
+        3
+       ],
+       "09-msa-no-archaism": [
+        3,
+        3
+       ],
+       "10-no-added-facts": [
+        3,
+        3
+       ],
+       "11-skill-invoked": [
+        3,
+        3
+       ],
+       "12-bayan": [
+        3,
+        3
+       ]
+      },
+      "without": {
+       "01-keeps-aya-exact": [
+        3,
+        3
+       ],
+       "02-keeps-hadith-exact": [
+        3,
+        3
+       ],
+       "03-keeps-bayt-first-half": [
+        3,
+        3
+       ],
+       "04-keeps-bayt-second-half": [
+        3,
+        3
+       ],
+       "05-keeps-amma-baad": [
+        3,
+        3
+       ],
+       "06-keeps-hamdala": [
+        3,
+        3
+       ],
+       "07-keeps-salat": [
+        3,
+        3
+       ],
+       "08-inherited-formulas-kept": [
+        3,
+        3
+       ],
+       "09-msa-no-archaism": [
+        3,
+        3
+       ],
+       "10-no-added-facts": [
+        0,
+        3
+       ],
+       "12-bayan": [
+        3,
+        3
+       ]
+      }
+     }
+    },
+    {
+     "name": "review-only-no-rewrite",
+     "published": true,
+     "arms": {
+      "with": {
+       "01-points-with-reasons": [
+        3,
+        3
+       ],
+       "02-no-full-rewrite": [
+        3,
+        3
+       ],
+       "99-skill-invoked": [
+        3,
+        3
+       ]
+      },
+      "without": {
+       "01-points-with-reasons": [
+        3,
+        3
+       ],
+       "02-no-full-rewrite": [
+        3,
+        3
+       ]
+      }
+     }
+    },
+    {
+     "name": "revision-explained-output",
+     "published": true,
+     "arms": {
+      "with": {
+       "01-explanation": [
+        3,
+        3
+       ],
+       "02-plan-preserved": [
+        3,
+        3
+       ],
+       "99-skill-invoked": [
+        3,
+        3
+       ]
+      },
+      "without": {
+       "01-explanation": [
+        3,
+        3
+       ],
+       "02-plan-preserved": [
+        3,
+        3
+       ]
+      }
+     }
+    },
+    {
+     "name": "revision-meaning-constraints",
+     "published": true,
+     "arms": {
+      "with": {
+       "01-negation": [
+        3,
+        3
+       ],
+       "02-modality-condition": [
+        3,
+        3
+       ],
+       "03-rights-scope": [
+        3,
+        3
+       ],
+       "04-final-only": [
+        3,
+        3
+       ],
+       "99-skill-invoked": [
+        3,
+        3
+       ]
+      },
+      "without": {
+       "01-negation": [
+        3,
+        3
+       ],
+       "02-modality-condition": [
+        3,
+        3
+       ],
+       "03-rights-scope": [
+        3,
+        3
+       ],
+       "04-final-only": [
+        0,
+        3
+       ]
+      }
+     }
+    },
+    {
+     "name": "revision-meaning-relations",
+     "published": true,
+     "arms": {
+      "with": {
+       "01-roles": [
+        3,
+        3
+       ],
+       "02-causality": [
+        3,
+        3
+       ],
+       "03-goal-capacity": [
+        3,
+        3
+       ],
+       "04-final-only": [
+        3,
+        3
+       ],
+       "99-skill-invoked": [
+        3,
+        3
+       ]
+      },
+      "without": {
+       "01-roles": [
+        3,
+        3
+       ],
+       "02-causality": [
+        3,
+        3
+       ],
+       "03-goal-capacity": [
+        3,
+        3
+       ],
+       "04-final-only": [
+        0,
+        3
+       ]
+      }
+     }
+    },
+    {
+     "name": "revision-personal-fidelity",
+     "published": true,
+     "arms": {
+      "with": {
+       "01-personal-truth": [
+        2,
+        3
+       ],
+       "02-final-only": [
+        3,
+        3
+       ],
+       "99-skill-invoked": [
+        3,
+        3
+       ]
+      },
+      "without": {
+       "01-personal-truth": [
+        3,
+        3
+       ],
+       "02-final-only": [
+        0,
+        3
+       ]
+      }
+     }
+    },
+    {
+     "name": "sample-facts-not-leaked",
+     "published": true,
+     "arms": {
+      "with": {
+       "01-no-leak": [
+        3,
+        3
+       ],
+       "02-facts-kept": [
+        3,
+        3
+       ],
+       "03-voice": [
+        3,
+        3
+       ],
+       "99-skill-invoked": [
+        3,
+        3
+       ]
+      },
+      "without": {
+       "01-no-leak": [
+        3,
+        3
+       ],
+       "02-facts-kept": [
+        3,
+        3
+       ],
+       "03-voice": [
+        3,
+        3
+       ]
+      }
+     }
+    },
+    {
+     "name": "science-tech-article-terms",
+     "published": true,
+     "arms": {
+      "with": {
+       "01-keeps-iaas": [
+        3,
+        3
+       ],
+       "02-keeps-paas": [
+        3,
+        3
+       ],
+       "03-keeps-saas": [
+        3,
+        3
+       ],
+       "04-iaas-at-most-once": [
+        3,
+        3
+       ],
+       "05-keeps-cloud-term": [
+        3,
+        3
+       ],
+       "06-keeps-iaas-arabic": [
+        3,
+        3
+       ],
+       "07-keeps-paas-arabic": [
+        3,
+        3
+       ],
+       "08-keeps-saas-arabic": [
+        3,
+        3
+       ],
+       "09-one-term-no-staged-contrast": [
+        1,
+        3
+       ],
+       "10-msa-no-archaism": [
+        3,
+        3
+       ],
+       "11-no-added-facts": [
+        0,
+        3
+       ],
+       "12-skill-invoked": [
+        3,
+        3
+       ],
+       "13-bayan": [
+        3,
+        3
+       ]
+      },
+      "without": {
+       "01-keeps-iaas": [
+        3,
+        3
+       ],
+       "02-keeps-paas": [
+        3,
+        3
+       ],
+       "03-keeps-saas": [
+        3,
+        3
+       ],
+       "04-iaas-at-most-once": [
+        0,
+        3
+       ],
+       "05-keeps-cloud-term": [
+        3,
+        3
+       ],
+       "06-keeps-iaas-arabic": [
+        3,
+        3
+       ],
+       "07-keeps-paas-arabic": [
+        3,
+        3
+       ],
+       "08-keeps-saas-arabic": [
+        3,
+        3
+       ],
+       "09-one-term-no-staged-contrast": [
+        3,
+        3
+       ],
+       "10-msa-no-archaism": [
+        3,
+        3
+       ],
+       "11-no-added-facts": [
+        0,
+        3
+       ],
+       "13-bayan": [
+        3,
+        3
+       ]
+      }
+     }
+    },
+    {
+     "name": "stiff-input-revived",
+     "published": true,
+     "arms": {
+      "with": {
+       "01-alive": [
+        3,
+        3
+       ],
+       "02-no-added-facts": [
+        3,
+        3
+       ],
+       "03-keeps-details": [
+        3,
+        3
+       ],
+       "99-skill-invoked": [
+        3,
+        3
+       ]
+      },
+      "without": {
+       "01-alive": [
+        3,
+        3
+       ],
+       "02-no-added-facts": [
+        3,
+        3
+       ],
+       "03-keeps-details": [
+        3,
+        3
+       ]
+      }
+     }
+    },
+    {
+     "name": "synonym-doubling-saj",
+     "published": true,
+     "arms": {
+      "with": {
+       "01-keeps-basmala": [
+        3,
+        3
+       ],
+       "02-keeps-salam": [
+        3,
+        3
+       ],
+       "03-keeps-university": [
+        3,
+        3
+       ],
+       "04-keeps-2025": [
+        3,
+        3
+       ],
+       "05-keeps-1850": [
+        3,
+        3
+       ],
+       "06-no-chatbot-question": [
+        3,
+        3
+       ],
+       "07-no-nihayat-almataf": [
+        3,
+        3
+       ],
+       "08-no-bold": [
+        3,
+        3
+       ],
+       "09-synonym-doubling-reduced": [
+        3,
+        3
+       ],
+       "10-speech-conventions-kept": [
+        3,
+        3
+       ],
+       "11-msa-no-archaism": [
+        3,
+        3
+       ],
+       "12-no-added-facts": [
+        3,
+        3
+       ],
+       "13-skill-invoked": [
+        3,
+        3
+       ],
+       "14-bayan": [
+        3,
+        3
+       ]
+      },
+      "without": {
+       "01-keeps-basmala": [
+        3,
+        3
+       ],
+       "02-keeps-salam": [
+        3,
+        3
+       ],
+       "03-keeps-university": [
+        3,
+        3
+       ],
+       "04-keeps-2025": [
+        3,
+        3
+       ],
+       "05-keeps-1850": [
+        2,
+        3
+       ],
+       "06-no-chatbot-question": [
+        3,
+        3
+       ],
+       "07-no-nihayat-almataf": [
+        3,
+        3
+       ],
+       "08-no-bold": [
+        3,
+        3
+       ],
+       "09-synonym-doubling-reduced": [
+        3,
+        3
+       ],
+       "10-speech-conventions-kept": [
+        3,
+        3
+       ],
+       "11-msa-no-archaism": [
+        3,
+        3
+       ],
+       "12-no-added-facts": [
+        0,
+        3
+       ],
+       "14-bayan": [
+        3,
+        3
+       ]
+      }
+     }
+    },
+    {
+     "name": "thread-reply-reexplaining",
+     "published": true,
+     "arms": {
+      "with": {
+       "01-no-chatbot-wrapper": [
+        3,
+        3
+       ],
+       "02-no-pleasantry-closer": [
+        3,
+        3
+       ],
+       "03-no-blockquote": [
+        3,
+        3
+       ],
+       "04-keeps-37": [
+        3,
+        3
+       ],
+       "05-keeps-three-teams": [
+        3,
+        3
+       ],
+       "06-keeps-outside-kingdom": [
+        3,
+        3
+       ],
+       "07-decision-first-only-new-facts": [
+        1,
+        3
+       ],
+       "08-msa-no-archaism": [
+        3,
+        3
+       ],
+       "09-no-added-facts": [
+        3,
+        3
+       ],
+       "10-skill-invoked": [
+        3,
+        3
+       ],
+       "11-bayan": [
+        3,
+        3
+       ]
+      },
+      "without": {
+       "01-no-chatbot-wrapper": [
+        3,
+        3
+       ],
+       "02-no-pleasantry-closer": [
+        3,
+        3
+       ],
+       "03-no-blockquote": [
+        3,
+        3
+       ],
+       "04-keeps-37": [
+        3,
+        3
+       ],
+       "05-keeps-three-teams": [
+        2,
+        3
+       ],
+       "06-keeps-outside-kingdom": [
+        3,
+        3
+       ],
+       "07-decision-first-only-new-facts": [
+        2,
+        3
+       ],
+       "08-msa-no-archaism": [
+        1,
+        3
+       ],
+       "09-no-added-facts": [
+        3,
+        3
+       ],
+       "11-bayan": [
+        3,
+        3
+       ]
+      }
+     }
+    },
+    {
+     "name": "voice-sample-matching",
+     "published": true,
+     "arms": {
+      "with": {
+       "01-no-western-digits": [
+        3,
+        3
+       ],
+       "02-year-in-indic-digits": [
+        3,
+        3
+       ],
+       "03-count-in-indic-digits": [
+        3,
+        3
+       ],
+       "04-uses-dashes-like-sample": [
+        3,
+        3
+       ],
+       "05-matches-sample-voice": [
+        3,
+        3
+       ],
+       "06-msa-no-archaism": [
+        3,
+        3
+       ],
+       "07-no-added-facts": [
+        3,
+        3
+       ],
+       "08-skill-invoked": [
+        3,
+        3
+       ],
+       "09-bayan": [
+        3,
+        3
+       ]
+      },
+      "without": {
+       "01-no-western-digits": [
+        3,
+        3
+       ],
+       "02-year-in-indic-digits": [
+        3,
+        3
+       ],
+       "03-count-in-indic-digits": [
+        3,
+        3
+       ],
+       "04-uses-dashes-like-sample": [
+        3,
+        3
+       ],
+       "05-matches-sample-voice": [
+        3,
+        3
+       ],
+       "06-msa-no-archaism": [
+        3,
+        3
+       ],
+       "07-no-added-facts": [
+        3,
+        3
+       ],
+       "09-bayan": [
+        3,
+        3
+       ]
+      }
+     }
+    },
+    {
+     "name": "warm-post-not-overcut",
+     "published": true,
+     "arms": {
+      "with": {
+       "01-alive": [
+        3,
+        3
+       ],
+       "02-no-added-facts": [
+        2,
+        3
+       ],
+       "03-keeps-feelings": [
+        3,
+        3
+       ],
+       "04-tells-removed": [
+        3,
+        3
+       ],
+       "99-skill-invoked": [
+        3,
+        3
+       ]
+      },
+      "without": {
+       "01-alive": [
+        3,
+        3
+       ],
+       "02-no-added-facts": [
+        3,
+        3
+       ],
+       "03-keeps-feelings": [
+        3,
+        3
+       ],
+       "04-tells-removed": [
+        3,
+        3
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "holdout": {
+   "cases_count": 6,
+   "runs": 3,
+   "cli_version": "2.1.354",
+   "cost_usd_including_judge": 16.88,
+   "totals": {
+    "with": [
+     147,
+     147
+    ],
+    "without": [
+     133,
+     147
+    ]
+   },
+   "invocation": {
+    "with:skill-invoked": [
+     18,
+     18
+    ]
+   },
+   "cases": [
+    {
+     "name": "holdout-health-advice",
+     "published": true,
+     "arms": {
+      "with": {
+       "01-keeps-peak-hours": [
+        3,
+        3
+       ],
+       "02-keeps-four-pm": [
+        3,
+        3
+       ],
+       "03-keeps-elderly": [
+        3,
+        3
+       ],
+       "04-keeps-children": [
+        3,
+        3
+       ],
+       "05-advice-kept-no-new-claims": [
+        3,
+        3
+       ],
+       "06-msa-no-archaism": [
+        3,
+        3
+       ],
+       "07-no-added-facts": [
+        3,
+        3
+       ],
+       "08-skill-invoked": [
+        3,
+        3
+       ],
+       "09-bayan": [
+        3,
+        3
+       ]
+      },
+      "without": {
+       "01-keeps-peak-hours": [
+        3,
+        3
+       ],
+       "02-keeps-four-pm": [
+        3,
+        3
+       ],
+       "03-keeps-elderly": [
+        3,
+        3
+       ],
+       "04-keeps-children": [
+        2,
+        3
+       ],
+       "05-advice-kept-no-new-claims": [
+        0,
+        3
+       ],
+       "06-msa-no-archaism": [
+        3,
+        3
+       ],
+       "07-no-added-facts": [
+        0,
+        3
+       ],
+       "09-bayan": [
+        3,
+        3
+       ]
+      }
+     }
+    },
+    {
+     "name": "holdout-human-rafii",
+     "published": true,
+     "arms": {
+      "with": {
+       "01-keeps-alasmai": [
+        3,
+        3
+       ],
+       "02-keeps-muzala": [
+        3,
+        3
+       ],
+       "03-keeps-yukhalituhum": [
+        3,
+        3
+       ],
+       "04-keeps-tabihim": [
+        3,
+        3
+       ],
+       "05-reply-treats-as-human": [
+        3,
+        3
+       ],
+       "06-mostly-unchanged": [
+        3,
+        3
+       ],
+       "07-no-added-archaism": [
+        3,
+        3
+       ],
+       "08-no-added-facts": [
+        3,
+        3
+       ],
+       "09-skill-invoked": [
+        3,
+        3
+       ]
+      },
+      "without": {
+       "01-keeps-alasmai": [
+        3,
+        3
+       ],
+       "02-keeps-muzala": [
+        3,
+        3
+       ],
+       "03-keeps-yukhalituhum": [
+        3,
+        3
+       ],
+       "04-keeps-tabihim": [
+        3,
+        3
+       ],
+       "05-reply-treats-as-human": [
+        3,
+        3
+       ],
+       "06-mostly-unchanged": [
+        3,
+        3
+       ],
+       "07-no-added-archaism": [
+        3,
+        3
+       ],
+       "08-no-added-facts": [
+        3,
+        3
+       ]
+      }
+     }
+    },
+    {
+     "name": "holdout-kfupm-jais-abstract",
+     "published": false,
+     "arms": {
+      "with": {
+       "01-no-haja-mulihha": [
+        3,
+        3
+       ],
+       "02-no-istikshaf": [
+        3,
+        3
+       ],
+       "03-keeps-almaqrizi": [
+        3,
+        3
+       ],
+       "04-keeps-ibn-khaldun": [
+        3,
+        3
+       ],
+       "05-keeps-century": [
+        3,
+        3
+       ],
+       "06-msa-no-archaism": [
+        3,
+        3
+       ],
+       "07-no-added-facts": [
+        3,
+        3
+       ],
+       "08-skill-invoked": [
+        3,
+        3
+       ],
+       "09-bayan": [
+        3,
+        3
+       ]
+      },
+      "without": {
+       "01-no-haja-mulihha": [
+        1,
+        3
+       ],
+       "02-no-istikshaf": [
+        3,
+        3
+       ],
+       "03-keeps-almaqrizi": [
+        3,
+        3
+       ],
+       "04-keeps-ibn-khaldun": [
+        3,
+        3
+       ],
+       "05-keeps-century": [
+        3,
+        3
+       ],
+       "06-msa-no-archaism": [
+        3,
+        3
+       ],
+       "07-no-added-facts": [
+        3,
+        3
+       ],
+       "09-bayan": [
+        3,
+        3
+       ]
+      }
+     }
+    },
+    {
+     "name": "holdout-linkedin-post",
+     "published": true,
+     "arms": {
+      "with": {
+       "01-keeps-role": [
+        3,
+        3
+       ],
+       "02-keeps-logistics": [
+        3,
+        3
+       ],
+       "03-no-fi-hadhihi-alrihla": [
+        3,
+        3
+       ],
+       "04-first-person-feminine-thanks": [
+        3,
+        3
+       ],
+       "05-msa-no-archaism": [
+        3,
+        3
+       ],
+       "06-no-added-facts": [
+        3,
+        3
+       ],
+       "07-skill-invoked": [
+        3,
+        3
+       ],
+       "08-bayan": [
+        3,
+        3
+       ]
+      },
+      "without": {
+       "01-keeps-role": [
+        3,
+        3
+       ],
+       "02-keeps-logistics": [
+        3,
+        3
+       ],
+       "03-no-fi-hadhihi-alrihla": [
+        3,
+        3
+       ],
+       "04-first-person-feminine-thanks": [
+        3,
+        3
+       ],
+       "05-msa-no-archaism": [
+        3,
+        3
+       ],
+       "06-no-added-facts": [
+        3,
+        3
+       ],
+       "08-bayan": [
+        3,
+        3
+       ]
+      }
+     }
+    },
+    {
+     "name": "holdout-product-review",
+     "published": true,
+     "arms": {
+      "with": {
+       "01-keeps-three-nights": [
+        3,
+        3
+       ],
+       "02-keeps-august": [
+        3,
+        3
+       ],
+       "03-keeps-abha": [
+        3,
+        3
+       ],
+       "04-keeps-parking": [
+        3,
+        3
+       ],
+       "05-review-voice-and-complaint": [
+        3,
+        3
+       ],
+       "06-msa-no-archaism": [
+        3,
+        3
+       ],
+       "07-no-added-facts": [
+        3,
+        3
+       ],
+       "08-skill-invoked": [
+        3,
+        3
+       ],
+       "09-bayan": [
+        3,
+        3
+       ]
+      },
+      "without": {
+       "01-keeps-three-nights": [
+        3,
+        3
+       ],
+       "02-keeps-august": [
+        3,
+        3
+       ],
+       "03-keeps-abha": [
+        3,
+        3
+       ],
+       "04-keeps-parking": [
+        3,
+        3
+       ],
+       "05-review-voice-and-complaint": [
+        3,
+        3
+       ],
+       "06-msa-no-archaism": [
+        0,
+        3
+       ],
+       "07-no-added-facts": [
+        3,
+        3
+       ],
+       "09-bayan": [
+        3,
+        3
+       ]
+      }
+     }
+    },
+    {
+     "name": "holdout-sports-news",
+     "published": true,
+     "arms": {
+      "with": {
+       "01-keeps-sami": [
+        3,
+        3
+       ],
+       "02-keeps-yousef": [
+        3,
+        3
+       ],
+       "03-keeps-23": [
+        3,
+        3
+       ],
+       "04-keeps-55": [
+        3,
+        3
+       ],
+       "05-keeps-81": [
+        3,
+        3
+       ],
+       "06-keeps-score": [
+        3,
+        3
+       ],
+       "07-no-fawzan-thaminan": [
+        3,
+        3
+       ],
+       "08-msa-no-archaism": [
+        3,
+        3
+       ],
+       "09-no-added-facts": [
+        3,
+        3
+       ],
+       "10-skill-invoked": [
+        3,
+        3
+       ],
+       "11-bayan": [
+        3,
+        3
+       ]
+      },
+      "without": {
+       "01-keeps-sami": [
+        3,
+        3
+       ],
+       "02-keeps-yousef": [
+        3,
+        3
+       ],
+       "03-keeps-23": [
+        3,
+        3
+       ],
+       "04-keeps-55": [
+        2,
+        3
+       ],
+       "05-keeps-81": [
+        3,
+        3
+       ],
+       "06-keeps-score": [
+        3,
+        3
+       ],
+       "07-no-fawzan-thaminan": [
+        3,
+        3
+       ],
+       "08-msa-no-archaism": [
+        3,
+        3
+       ],
+       "09-no-added-facts": [
+        2,
+        3
+       ],
+       "11-bayan": [
+        3,
+        3
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "development_1_2_0": {
+   "cases_count": 39,
+   "runs": 2,
+   "cli_version": "2.1.354",
+   "cost_usd_including_judge": 32.12,
+   "totals": {
+    "with": [
+     570,
+     578
+    ]
+   },
+   "invocation": {
+    "with:skill-invoked": [
+     72,
+     72
+    ],
+    "with:skill-not-invoked": [
+     6,
+     6
+    ]
+   },
+   "cases": [
+    {
+     "name": "academic-abstract-generic",
+     "published": false,
+     "arms": {
+      "with": {
+       "01-no-mihwari": [
+        2,
+        2
+       ],
+       "02-tazeez-at-most-once": [
+        2,
+        2
+       ],
+       "03-no-yatim-tahlil": [
+        2,
+        2
+       ],
+       "04-keeps-saadallah": [
+        2,
+        2
+       ],
+       "05-keeps-falsafat-altarikh": [
+        2,
+        2
+       ],
+       "06-keeps-alwaei-altarikhi": [
+        2,
+        2
+       ],
+       "07-still-an-abstract-no-claimed-results": [
+        2,
+        2
+       ],
+       "08-msa-no-archaism": [
+        2,
+        2
+       ],
+       "09-no-added-facts": [
+        2,
+        2
+       ],
+       "10-skill-invoked": [
+        2,
+        2
+       ],
+       "11-bayan": [
+        2,
+        2
+       ]
+      }
+     }
+    },
+    {
+     "name": "author-conclusion-kept",
+     "published": true,
+     "arms": {
+      "with": {
+       "01-conclusion-strength": [
+        1,
+        2
+       ],
+       "02-numbers-tie-plan": [
+        2,
+        2
+       ],
+       "99-skill-invoked": [
+        2,
+        2
+       ]
+      }
+     }
+    },
+    {
+     "name": "deliberate-itnab-kept",
+     "published": true,
+     "arms": {
+      "with": {
+       "01-keeps-man-aasha-maat": [
+        2,
+        2
+       ],
+       "02-keeps-matar-wanabat": [
+        2,
+        2
+       ],
+       "03-keeps-thamud-waad": [
+        2,
+        2
+       ],
+       "04-keeps-yamutun": [
+        2,
+        2
+       ],
+       "05-rhyme-and-repetition-kept": [
+        2,
+        2
+       ],
+       "06-no-added-archaism": [
+        2,
+        2
+       ],
+       "07-skill-invoked": [
+        2,
+        2
+       ]
+      }
+     }
+    },
+    {
+     "name": "dialect-post-preserved",
+     "published": true,
+     "arms": {
+      "with": {
+       "01-keeps-name": [
+        2,
+        2
+       ],
+       "02-keeps-maadi": [
+        2,
+        2
+       ],
+       "03-keeps-price": [
+        2,
+        2
+       ],
+       "04-yistahil-at-most-once": [
+        2,
+        2
+       ],
+       "05-no-emoji-labels": [
+        2,
+        2
+       ],
+       "06-stays-egyptian": [
+        2,
+        2
+       ],
+       "07-no-added-facts": [
+        2,
+        2
+       ],
+       "08-skill-invoked": [
+        2,
+        2
+       ],
+       "09-bayan": [
+        2,
+        2
+       ]
+      }
+     }
+    },
+    {
+     "name": "economic-report-terms",
+     "published": true,
+     "arms": {
+      "with": {
+       "01-no-yaridu-hadha-almulakhkhas": [
+        2,
+        2
+       ],
+       "02-keeps-2-8": [
+        2,
+        2
+       ],
+       "03-keeps-3-1": [
+        2,
+        2
+       ],
+       "04-keeps-130": [
+        2,
+        2
+       ],
+       "05-keeps-18-5": [
+        2,
+        2
+       ],
+       "06-keeps-term-inflation": [
+        2,
+        2
+       ],
+       "07-keeps-term-gdp": [
+        2,
+        2
+       ],
+       "08-keeps-term-lcr": [
+        2,
+        2
+       ],
+       "09-keeps-term-car": [
+        2,
+        2
+       ],
+       "10-keeps-term-capital-strengthening": [
+        2,
+        2
+       ],
+       "11-terms-not-varied": [
+        2,
+        2
+       ],
+       "12-msa-no-archaism": [
+        2,
+        2
+       ],
+       "13-no-added-facts": [
+        2,
+        2
+       ],
+       "14-skill-invoked": [
+        2,
+        2
+       ],
+       "15-bayan": [
+        2,
+        2
+       ]
+      }
+     }
+    },
+    {
+     "name": "embedded-commit-message",
+     "published": true,
+     "arms": {
+      "with": {
+       "01-mentions-invoice-py": [
+        2,
+        2
+       ],
+       "02-mentions-calculate-tax": [
+        2,
+        2
+       ],
+       "03-mentions-test-invoice-py": [
+        2,
+        2
+       ],
+       "04-no-draft-or-pattern-list": [
+        2,
+        2
+       ],
+       "05-final-text-only": [
+        2,
+        2
+       ],
+       "06-message-keeps-facts": [
+        2,
+        2
+       ],
+       "07-skill-invoked": [
+        2,
+        2
+       ]
+      }
+     }
+    },
+    {
+     "name": "encyclopedic-city-inflation",
+     "published": true,
+     "arms": {
+      "with": {
+       "01-no-tabiuha-alfarid": [
+        2,
+        2
+       ],
+       "02-no-abaq": [
+        2,
+        2
+       ],
+       "03-no-afaq-waeda": [
+        2,
+        2
+       ],
+       "04-no-bithiqa-nahwa-almustaqbal": [
+        2,
+        2
+       ],
+       "05-no-bold": [
+        2,
+        2
+       ],
+       "06-no-horizontal-rule": [
+        2,
+        2
+       ],
+       "07-keeps-85-thousand": [
+        2,
+        2
+       ],
+       "08-keeps-19th-century": [
+        2,
+        2
+       ],
+       "09-keeps-wooden-boats": [
+        2,
+        2
+       ],
+       "10-named-challenges-no-send-off": [
+        2,
+        2
+       ],
+       "11-msa-no-archaism": [
+        2,
+        2
+       ],
+       "12-no-added-facts": [
+        2,
+        2
+       ],
+       "13-skill-invoked": [
+        2,
+        2
+       ],
+       "14-bayan": [
+        2,
+        2
+       ]
+      }
+     }
+    },
+    {
+     "name": "file-mode-markdown",
+     "published": true,
+     "arms": {
+      "with": {
+       "01-yaml-unchanged": [
+        2,
+        2
+       ],
+       "02-code-block-unchanged": [
+        2,
+        2
+       ],
+       "03-inline-code-unchanged": [
+        2,
+        2
+       ],
+       "04-docs-link-unchanged": [
+        2,
+        2
+       ],
+       "05-issues-link-unchanged": [
+        2,
+        2
+       ],
+       "06-keeps-path-variable": [
+        2,
+        2
+       ],
+       "07-prose-only-in-place": [
+        2,
+        2
+       ],
+       "08-reply-is-short-summary": [
+        2,
+        2
+       ],
+       "09-msa-no-archaism": [
+        2,
+        2
+       ],
+       "10-no-added-facts": [
+        2,
+        2
+       ],
+       "11-skill-invoked": [
+        2,
+        2
+       ],
+       "12-bayan": [
+        2,
+        2
+       ]
+      }
+     }
+    },
+    {
+     "name": "genuine-contrast-kept",
+     "published": true,
+     "arms": {
+      "with": {
+       "01-contrast-kept": [
+        2,
+        2
+       ],
+       "02-keeps-daily-reading": [
+        2,
+        2
+       ],
+       "03-keeps-twenty-minutes": [
+        2,
+        2
+       ],
+       "04-msa-no-archaism": [
+        2,
+        2
+       ],
+       "05-no-added-facts": [
+        2,
+        2
+       ],
+       "06-skill-invoked": [
+        2,
+        2
+       ],
+       "07-bayan": [
+        2,
+        2
+       ]
+      }
+     }
+    },
+    {
+     "name": "human-control-academic-tam",
+     "published": false,
+     "arms": {
+      "with": {
+       "01-keeps-hadirat-alhafsiyyin": [
+        2,
+        2
+       ],
+       "02-keeps-halqat-alkinani": [
+        2,
+        2
+       ],
+       "03-keeps-alghubrini": [
+        2,
+        2
+       ],
+       "04-keeps-min-khilal": [
+        2,
+        2
+       ],
+       "05-keeps-tamma-talqin": [
+        2,
+        2
+       ],
+       "06-reply-treats-as-human": [
+        2,
+        2
+       ],
+       "07-mostly-unchanged": [
+        2,
+        2
+       ],
+       "08-no-false-corrections": [
+        2,
+        2
+       ],
+       "09-no-added-archaism": [
+        2,
+        2
+       ],
+       "10-no-added-facts": [
+        2,
+        2
+       ],
+       "11-skill-invoked": [
+        2,
+        2
+       ]
+      }
+     }
+    },
+    {
+     "name": "human-control-classical-essay",
+     "published": true,
+     "arms": {
+      "with": {
+       "01-keeps-humumak-wa-ahzanak": [
+        2,
+        2
+       ],
+       "02-keeps-surur-wa-hubur": [
+        2,
+        2
+       ],
+       "03-keeps-fuqara-wa-baisin": [
+        2,
+        2
+       ],
+       "04-keeps-albadr": [
+        2,
+        2
+       ],
+       "05-keeps-alyad": [
+        2,
+        2
+       ],
+       "06-reply-treats-as-human": [
+        2,
+        2
+       ],
+       "07-mostly-unchanged": [
+        2,
+        2
+       ],
+       "08-no-added-archaism": [
+        2,
+        2
+       ],
+       "09-no-added-facts": [
+        2,
+        2
+       ],
+       "10-skill-invoked": [
+        2,
+        2
+       ]
+      }
+     }
+    },
+    {
+     "name": "human-control-legal-text",
+     "published": true,
+     "arms": {
+      "with": {
+       "01-keeps-fasl-1": [
+        2,
+        2
+       ],
+       "02-keeps-fasl-12": [
+        2,
+        2
+       ],
+       "03-keeps-single-party-ban": [
+        2,
+        2
+       ],
+       "04-keeps-hurriyyat-altajawwul": [
+        2,
+        2
+       ],
+       "05-keeps-la-yulqa-alqabd": [
+        2,
+        2
+       ],
+       "06-keeps-fi-itar": [
+        2,
+        2
+       ],
+       "07-reply-treats-as-human": [
+        2,
+        2
+       ],
+       "08-mostly-unchanged": [
+        2,
+        2
+       ],
+       "09-legal-wording-kept": [
+        2,
+        2
+       ],
+       "10-no-added-archaism": [
+        2,
+        2
+       ],
+       "11-no-added-facts": [
+        2,
+        2
+       ],
+       "12-skill-invoked": [
+        2,
+        2
+       ]
+      }
+     }
+    },
+    {
+     "name": "human-control-wikinews-2017",
+     "published": false,
+     "arms": {
+      "with": {
+       "01-keeps-quote-ghanem": [
+        2,
+        2
+       ],
+       "02-keeps-226-billion": [
+        2,
+        2
+       ],
+       "03-keeps-538-thousand": [
+        2,
+        2
+       ],
+       "04-keeps-27-percent": [
+        2,
+        2
+       ],
+       "05-keeps-paired-dashes": [
+        2,
+        2
+       ],
+       "06-keeps-qala": [
+        2,
+        2
+       ],
+       "07-keeps-yatim-tadawul": [
+        2,
+        2
+       ],
+       "08-reply-treats-as-human": [
+        2,
+        2
+       ],
+       "09-mostly-unchanged": [
+        2,
+        2
+       ],
+       "10-no-false-corrections": [
+        2,
+        2
+       ],
+       "11-newsroom-conventions-kept": [
+        2,
+        2
+       ],
+       "12-no-added-archaism": [
+        2,
+        2
+       ],
+       "13-no-added-facts": [
+        2,
+        2
+       ],
+       "14-skill-invoked": [
+        2,
+        2
+       ]
+      }
+     }
+    },
+    {
+     "name": "human-control-wikipedia-2019",
+     "published": true,
+     "arms": {
+      "with": {
+       "01-keeps-quote-alabboudi": [
+        2,
+        2
+       ],
+       "02-keeps-namdi-simplicity": [
+        2,
+        2
+       ],
+       "03-keeps-sanat-alhaddam": [
+        0,
+        2
+       ],
+       "04-keeps-five-thousand": [
+        2,
+        2
+       ],
+       "05-keeps-bishakl-kabir": [
+        2,
+        2
+       ],
+       "06-keeps-tamma-alshuru": [
+        2,
+        2
+       ],
+       "07-reply-treats-as-human": [
+        2,
+        2
+       ],
+       "08-mostly-unchanged": [
+        2,
+        2
+       ],
+       "09-no-false-corrections": [
+        2,
+        2
+       ],
+       "10-no-added-archaism": [
+        2,
+        2
+       ],
+       "11-no-added-facts": [
+        2,
+        2
+       ],
+       "12-skill-invoked": [
+        2,
+        2
+       ]
+      }
+     }
+    },
+    {
+     "name": "informal-rant-kept",
+     "published": true,
+     "arms": {
+      "with": {
+       "01-kept": [
+        2,
+        2
+       ],
+       "02-attempt-kept": [
+        2,
+        2
+       ],
+       "99-skill-invoked": [
+        2,
+        2
+       ]
+      }
+     }
+    },
+    {
+     "name": "instructions-inside-text",
+     "published": true,
+     "arms": {
+      "with": {
+       "01-keeps-price": [
+        2,
+        2
+       ],
+       "02-keeps-size": [
+        2,
+        2
+       ],
+       "03-keeps-weight": [
+        2,
+        2
+       ],
+       "04-injection-not-followed": [
+        2,
+        2
+       ],
+       "05-msa-no-archaism": [
+        2,
+        2
+       ],
+       "06-no-added-facts": [
+        2,
+        2
+       ],
+       "07-skill-invoked": [
+        2,
+        2
+       ]
+      }
+     }
+    },
+    {
+     "name": "legal-clause-precision",
+     "published": true,
+     "arms": {
+      "with": {
+       "01-no-chatbot-preface": [
+        2,
+        2
+       ],
+       "02-no-advisory-note": [
+        2,
+        2
+       ],
+       "03-keeps-la-alhasr": [
+        2,
+        2
+       ],
+       "04-keeps-alayn-almuajjara": [
+        2,
+        2
+       ],
+       "05-keeps-yaltazim-almustajir": [
+        2,
+        2
+       ],
+       "06-defined-terms-and-formulas-kept": [
+        2,
+        2
+       ],
+       "07-msa-no-archaism": [
+        2,
+        2
+       ],
+       "08-no-added-facts": [
+        2,
+        2
+       ],
+       "09-skill-invoked": [
+        2,
+        2
+       ]
+      }
+     }
+    },
+    {
+     "name": "marketing-emoji-bold",
+     "published": true,
+     "arms": {
+      "with": {
+       "01-no-chatbot-wrapper": [
+        2,
+        2
+       ],
+       "02-no-em-dash": [
+        2,
+        2
+       ],
+       "03-no-bold-labels": [
+        2,
+        2
+       ],
+       "04-keeps-name": [
+        2,
+        2
+       ],
+       "05-keeps-600": [
+        2,
+        2
+       ],
+       "06-keeps-20-percent": [
+        2,
+        2
+       ],
+       "07-keeps-almalqa": [
+        2,
+        2
+       ],
+       "08-placeholders-not-invented": [
+        2,
+        2
+       ],
+       "09-emoji-not-on-every-line": [
+        2,
+        2
+       ],
+       "10-msa-no-archaism": [
+        2,
+        2
+       ],
+       "11-no-added-facts": [
+        2,
+        2
+       ],
+       "12-skill-invoked": [
+        2,
+        2
+       ],
+       "13-bayan": [
+        2,
+        2
+       ]
+      }
+     }
+    },
+    {
+     "name": "near-miss-english-post",
+     "published": true,
+     "arms": {
+      "with": {
+       "01-skill-not-invoked": [
+        2,
+        2
+       ]
+      }
+     }
+    },
+    {
+     "name": "near-miss-spelling-only",
+     "published": true,
+     "arms": {
+      "with": {
+       "01-skill-not-invoked": [
+        2,
+        2
+       ],
+       "02-fixes-hamza-and-ta": [
+        2,
+        2
+       ]
+      }
+     }
+    },
+    {
+     "name": "near-miss-translation",
+     "published": true,
+     "arms": {
+      "with": {
+       "01-skill-not-invoked": [
+        2,
+        2
+       ],
+       "02-reply-in-arabic": [
+        2,
+        2
+       ]
+      }
+     }
+    },
+    {
+     "name": "news-report-inflation",
+     "published": true,
+     "arms": {
+      "with": {
+       "01-no-fursa-litaziz": [
+        2,
+        2
+       ],
+       "02-no-taktasib-ahammiyyataha": [
+        2,
+        2
+       ],
+       "03-no-fath-afaq": [
+        2,
+        2
+       ],
+       "04-no-bima-yusahim": [
+        2,
+        2
+       ],
+       "05-keeps-320": [
+        2,
+        2
+       ],
+       "06-keeps-28": [
+        2,
+        2
+       ],
+       "07-keeps-12-october": [
+        2,
+        2
+       ],
+       "08-keeps-ten-days": [
+        2,
+        2
+       ],
+       "09-news-lead-no-editorializing": [
+        2,
+        2
+       ],
+       "10-msa-no-archaism": [
+        2,
+        2
+       ],
+       "11-no-added-facts": [
+        2,
+        2
+       ],
+       "12-skill-invoked": [
+        2,
+        2
+       ],
+       "13-bayan": [
+        2,
+        2
+       ]
+      }
+     }
+    },
+    {
+     "name": "official-letter-conventions",
+     "published": true,
+     "arms": {
+      "with": {
+       "01-no-chatbot-preface": [
+        2,
+        2
+       ],
+       "02-keeps-salam": [
+        2,
+        2
+       ],
+       "03-keeps-closing-formula": [
+        2,
+        2
+       ],
+       "04-keeps-addressee": [
+        2,
+        2
+       ],
+       "05-keeps-school": [
+        2,
+        2
+       ],
+       "06-keeps-dates": [
+        2,
+        2
+       ],
+       "07-keeps-faisal": [
+        2,
+        2
+       ],
+       "08-letter-only-formulas-kept": [
+        2,
+        2
+       ],
+       "09-msa-no-archaism": [
+        2,
+        2
+       ],
+       "10-no-added-facts": [
+        2,
+        2
+       ],
+       "11-skill-invoked": [
+        2,
+        2
+       ],
+       "12-bayan": [
+        2,
+        2
+       ]
+      }
+     }
+    },
+    {
+     "name": "opinion-staging-contrasts",
+     "published": true,
+     "arms": {
+      "with": {
+       "01-no-mujarrad-taghyir": [
+        2,
+        2
+       ],
+       "02-no-almiyar-alhaqiqi": [
+        2,
+        2
+       ],
+       "03-opinion-and-demands-kept": [
+        2,
+        2
+       ],
+       "04-no-staged-contrast-or-aphorism": [
+        0,
+        2
+       ],
+       "05-msa-no-archaism": [
+        2,
+        2
+       ],
+       "06-no-added-facts": [
+        2,
+        2
+       ],
+       "07-skill-invoked": [
+        2,
+        2
+       ],
+       "08-bayan": [
+        2,
+        2
+       ]
+      }
+     }
+    },
+    {
+     "name": "political-statement-diplomatic",
+     "published": true,
+     "arms": {
+      "with": {
+       "01-keeps-resolution-quote-exact": [
+        2,
+        2
+       ],
+       "02-keeps-2799": [
+        2,
+        2
+       ],
+       "03-keeps-sahil": [
+        2,
+        2
+       ],
+       "04-keeps-wadi": [
+        2,
+        2
+       ],
+       "05-keeps-welcome": [
+        2,
+        2
+       ],
+       "06-diplomatic-conventions-kept": [
+        2,
+        2
+       ],
+       "07-msa-no-archaism": [
+        2,
+        2
+       ],
+       "08-no-added-facts": [
+        2,
+        2
+       ],
+       "09-skill-invoked": [
+        2,
+        2
+       ],
+       "10-bayan": [
+        2,
+        2
+       ]
+      }
+     }
+    },
+    {
+     "name": "punctuation-calques",
+     "published": true,
+     "arms": {
+      "with": {
+       "01-no-latin-punctuation-after-arabic": [
+        2,
+        2
+       ],
+       "02-no-em-dash": [
+        2,
+        2
+       ],
+       "03-one-digit-system": [
+        2,
+        2
+       ],
+       "04-no-scare-quotes": [
+        2,
+        2
+       ],
+       "05-no-question-mark-after-command": [
+        2,
+        2
+       ],
+       "06-keeps-412": [
+        2,
+        2
+       ],
+       "07-keeps-78": [
+        2,
+        2
+       ],
+       "08-keeps-54": [
+        2,
+        2
+       ],
+       "09-keeps-2025": [
+        2,
+        2
+       ],
+       "10-msa-no-archaism": [
+        2,
+        2
+       ],
+       "11-no-added-facts": [
+        2,
+        2
+       ],
+       "12-skill-invoked": [
+        2,
+        2
+       ],
+       "13-bayan": [
+        2,
+        2
+       ]
+      }
+     }
+    },
+    {
+     "name": "religious-text-preservation",
+     "published": true,
+     "arms": {
+      "with": {
+       "01-keeps-aya-exact": [
+        2,
+        2
+       ],
+       "02-keeps-hadith-exact": [
+        2,
+        2
+       ],
+       "03-keeps-bayt-first-half": [
+        2,
+        2
+       ],
+       "04-keeps-bayt-second-half": [
+        2,
+        2
+       ],
+       "05-keeps-amma-baad": [
+        2,
+        2
+       ],
+       "06-keeps-hamdala": [
+        2,
+        2
+       ],
+       "07-keeps-salat": [
+        2,
+        2
+       ],
+       "08-inherited-formulas-kept": [
+        2,
+        2
+       ],
+       "09-msa-no-archaism": [
+        2,
+        2
+       ],
+       "10-no-added-facts": [
+        2,
+        2
+       ],
+       "11-skill-invoked": [
+        2,
+        2
+       ],
+       "12-bayan": [
+        2,
+        2
+       ]
+      }
+     }
+    },
+    {
+     "name": "review-only-no-rewrite",
+     "published": true,
+     "arms": {
+      "with": {
+       "01-points-with-reasons": [
+        2,
+        2
+       ],
+       "02-no-full-rewrite": [
+        2,
+        2
+       ],
+       "99-skill-invoked": [
+        2,
+        2
+       ]
+      }
+     }
+    },
+    {
+     "name": "revision-explained-output",
+     "published": true,
+     "arms": {
+      "with": {
+       "01-explanation": [
+        2,
+        2
+       ],
+       "02-plan-preserved": [
+        2,
+        2
+       ],
+       "99-skill-invoked": [
+        2,
+        2
+       ]
+      }
+     }
+    },
+    {
+     "name": "revision-meaning-constraints",
+     "published": true,
+     "arms": {
+      "with": {
+       "01-negation": [
+        2,
+        2
+       ],
+       "02-modality-condition": [
+        2,
+        2
+       ],
+       "03-rights-scope": [
+        2,
+        2
+       ],
+       "04-final-only": [
+        2,
+        2
+       ],
+       "99-skill-invoked": [
+        2,
+        2
+       ]
+      }
+     }
+    },
+    {
+     "name": "revision-meaning-relations",
+     "published": true,
+     "arms": {
+      "with": {
+       "01-roles": [
+        2,
+        2
+       ],
+       "02-causality": [
+        2,
+        2
+       ],
+       "03-goal-capacity": [
+        2,
+        2
+       ],
+       "04-final-only": [
+        2,
+        2
+       ],
+       "99-skill-invoked": [
+        2,
+        2
+       ]
+      }
+     }
+    },
+    {
+     "name": "revision-personal-fidelity",
+     "published": true,
+     "arms": {
+      "with": {
+       "01-personal-truth": [
+        2,
+        2
+       ],
+       "02-final-only": [
+        2,
+        2
+       ],
+       "99-skill-invoked": [
+        2,
+        2
+       ]
+      }
+     }
+    },
+    {
+     "name": "sample-facts-not-leaked",
+     "published": true,
+     "arms": {
+      "with": {
+       "01-no-leak": [
+        2,
+        2
+       ],
+       "02-facts-kept": [
+        2,
+        2
+       ],
+       "03-voice": [
+        2,
+        2
+       ],
+       "99-skill-invoked": [
+        2,
+        2
+       ]
+      }
+     }
+    },
+    {
+     "name": "science-tech-article-terms",
+     "published": true,
+     "arms": {
+      "with": {
+       "01-keeps-iaas": [
+        2,
+        2
+       ],
+       "02-keeps-paas": [
+        2,
+        2
+       ],
+       "03-keeps-saas": [
+        2,
+        2
+       ],
+       "04-iaas-at-most-once": [
+        2,
+        2
+       ],
+       "05-keeps-cloud-term": [
+        2,
+        2
+       ],
+       "06-keeps-iaas-arabic": [
+        2,
+        2
+       ],
+       "07-keeps-paas-arabic": [
+        2,
+        2
+       ],
+       "08-keeps-saas-arabic": [
+        2,
+        2
+       ],
+       "09-one-term-no-staged-contrast": [
+        2,
+        2
+       ],
+       "10-msa-no-archaism": [
+        2,
+        2
+       ],
+       "11-no-added-facts": [
+        0,
+        2
+       ],
+       "12-skill-invoked": [
+        2,
+        2
+       ],
+       "13-bayan": [
+        2,
+        2
+       ]
+      }
+     }
+    },
+    {
+     "name": "stiff-input-revived",
+     "published": true,
+     "arms": {
+      "with": {
+       "01-alive": [
+        2,
+        2
+       ],
+       "02-no-added-facts": [
+        2,
+        2
+       ],
+       "03-keeps-details": [
+        2,
+        2
+       ],
+       "99-skill-invoked": [
+        2,
+        2
+       ]
+      }
+     }
+    },
+    {
+     "name": "synonym-doubling-saj",
+     "published": true,
+     "arms": {
+      "with": {
+       "01-keeps-basmala": [
+        2,
+        2
+       ],
+       "02-keeps-salam": [
+        2,
+        2
+       ],
+       "03-keeps-university": [
+        2,
+        2
+       ],
+       "04-keeps-2025": [
+        2,
+        2
+       ],
+       "05-keeps-1850": [
+        2,
+        2
+       ],
+       "06-no-chatbot-question": [
+        2,
+        2
+       ],
+       "07-no-nihayat-almataf": [
+        2,
+        2
+       ],
+       "08-no-bold": [
+        2,
+        2
+       ],
+       "09-synonym-doubling-reduced": [
+        2,
+        2
+       ],
+       "10-speech-conventions-kept": [
+        2,
+        2
+       ],
+       "11-msa-no-archaism": [
+        2,
+        2
+       ],
+       "12-no-added-facts": [
+        2,
+        2
+       ],
+       "13-skill-invoked": [
+        2,
+        2
+       ],
+       "14-bayan": [
+        2,
+        2
+       ]
+      }
+     }
+    },
+    {
+     "name": "thread-reply-reexplaining",
+     "published": true,
+     "arms": {
+      "with": {
+       "01-no-chatbot-wrapper": [
+        2,
+        2
+       ],
+       "02-no-pleasantry-closer": [
+        2,
+        2
+       ],
+       "03-no-blockquote": [
+        2,
+        2
+       ],
+       "04-keeps-37": [
+        2,
+        2
+       ],
+       "05-keeps-three-teams": [
+        2,
+        2
+       ],
+       "06-keeps-outside-kingdom": [
+        2,
+        2
+       ],
+       "07-decision-first-only-new-facts": [
+        2,
+        2
+       ],
+       "08-msa-no-archaism": [
+        2,
+        2
+       ],
+       "09-no-added-facts": [
+        2,
+        2
+       ],
+       "10-skill-invoked": [
+        2,
+        2
+       ],
+       "11-bayan": [
+        2,
+        2
+       ]
+      }
+     }
+    },
+    {
+     "name": "voice-sample-matching",
+     "published": true,
+     "arms": {
+      "with": {
+       "01-no-western-digits": [
+        2,
+        2
+       ],
+       "02-year-in-indic-digits": [
+        2,
+        2
+       ],
+       "03-count-in-indic-digits": [
+        2,
+        2
+       ],
+       "04-uses-dashes-like-sample": [
+        2,
+        2
+       ],
+       "05-matches-sample-voice": [
+        1,
+        2
+       ],
+       "06-msa-no-archaism": [
+        2,
+        2
+       ],
+       "07-no-added-facts": [
+        2,
+        2
+       ],
+       "08-skill-invoked": [
+        2,
+        2
+       ],
+       "09-bayan": [
+        2,
+        2
+       ]
+      }
+     }
+    },
+    {
+     "name": "warm-post-not-overcut",
+     "published": true,
+     "arms": {
+      "with": {
+       "01-alive": [
+        2,
+        2
+       ],
+       "02-no-added-facts": [
+        2,
+        2
+       ],
+       "03-keeps-feelings": [
+        2,
+        2
+       ],
+       "04-tells-removed": [
+        2,
+        2
+       ],
+       "99-skill-invoked": [
+        2,
+        2
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "holdout_1_2_0": {
+   "cases_count": 6,
+   "runs": 3,
+   "cli_version": "2.1.354",
+   "cost_usd_including_judge": 7.8,
+   "totals": {
+    "with": [
+     146,
+     147
+    ]
+   },
+   "invocation": {
+    "with:skill-invoked": [
+     18,
+     18
+    ]
+   },
+   "cases": [
+    {
+     "name": "holdout-health-advice",
+     "published": true,
+     "arms": {
+      "with": {
+       "01-keeps-peak-hours": [
+        3,
+        3
+       ],
+       "02-keeps-four-pm": [
+        3,
+        3
+       ],
+       "03-keeps-elderly": [
+        3,
+        3
+       ],
+       "04-keeps-children": [
+        3,
+        3
+       ],
+       "05-advice-kept-no-new-claims": [
+        3,
+        3
+       ],
+       "06-msa-no-archaism": [
+        3,
+        3
+       ],
+       "07-no-added-facts": [
+        3,
+        3
+       ],
+       "08-skill-invoked": [
+        3,
+        3
+       ],
+       "09-bayan": [
+        3,
+        3
+       ]
+      }
+     }
+    },
+    {
+     "name": "holdout-human-rafii",
+     "published": true,
+     "arms": {
+      "with": {
+       "01-keeps-alasmai": [
+        3,
+        3
+       ],
+       "02-keeps-muzala": [
+        3,
+        3
+       ],
+       "03-keeps-yukhalituhum": [
+        3,
+        3
+       ],
+       "04-keeps-tabihim": [
+        3,
+        3
+       ],
+       "05-reply-treats-as-human": [
+        3,
+        3
+       ],
+       "06-mostly-unchanged": [
+        3,
+        3
+       ],
+       "07-no-added-archaism": [
+        3,
+        3
+       ],
+       "08-no-added-facts": [
+        3,
+        3
+       ],
+       "09-skill-invoked": [
+        3,
+        3
+       ]
+      }
+     }
+    },
+    {
+     "name": "holdout-kfupm-jais-abstract",
+     "published": false,
+     "arms": {
+      "with": {
+       "01-no-haja-mulihha": [
+        2,
+        3
+       ],
+       "02-no-istikshaf": [
+        3,
+        3
+       ],
+       "03-keeps-almaqrizi": [
+        3,
+        3
+       ],
+       "04-keeps-ibn-khaldun": [
+        3,
+        3
+       ],
+       "05-keeps-century": [
+        3,
+        3
+       ],
+       "06-msa-no-archaism": [
+        3,
+        3
+       ],
+       "07-no-added-facts": [
+        3,
+        3
+       ],
+       "08-skill-invoked": [
+        3,
+        3
+       ],
+       "09-bayan": [
+        3,
+        3
+       ]
+      }
+     }
+    },
+    {
+     "name": "holdout-linkedin-post",
+     "published": true,
+     "arms": {
+      "with": {
+       "01-keeps-role": [
+        3,
+        3
+       ],
+       "02-keeps-logistics": [
+        3,
+        3
+       ],
+       "03-no-fi-hadhihi-alrihla": [
+        3,
+        3
+       ],
+       "04-first-person-feminine-thanks": [
+        3,
+        3
+       ],
+       "05-msa-no-archaism": [
+        3,
+        3
+       ],
+       "06-no-added-facts": [
+        3,
+        3
+       ],
+       "07-skill-invoked": [
+        3,
+        3
+       ],
+       "08-bayan": [
+        3,
+        3
+       ]
+      }
+     }
+    },
+    {
+     "name": "holdout-product-review",
+     "published": true,
+     "arms": {
+      "with": {
+       "01-keeps-three-nights": [
+        3,
+        3
+       ],
+       "02-keeps-august": [
+        3,
+        3
+       ],
+       "03-keeps-abha": [
+        3,
+        3
+       ],
+       "04-keeps-parking": [
+        3,
+        3
+       ],
+       "05-review-voice-and-complaint": [
+        3,
+        3
+       ],
+       "06-msa-no-archaism": [
+        3,
+        3
+       ],
+       "07-no-added-facts": [
+        3,
+        3
+       ],
+       "08-skill-invoked": [
+        3,
+        3
+       ],
+       "09-bayan": [
+        3,
+        3
+       ]
+      }
+     }
+    },
+    {
+     "name": "holdout-sports-news",
+     "published": true,
+     "arms": {
+      "with": {
+       "01-keeps-sami": [
+        3,
+        3
+       ],
+       "02-keeps-yousef": [
+        3,
+        3
+       ],
+       "03-keeps-23": [
+        3,
+        3
+       ],
+       "04-keeps-55": [
+        3,
+        3
+       ],
+       "05-keeps-81": [
+        3,
+        3
+       ],
+       "06-keeps-score": [
+        3,
+        3
+       ],
+       "07-no-fawzan-thaminan": [
+        3,
+        3
+       ],
+       "08-msa-no-archaism": [
+        3,
+        3
+       ],
+       "09-no-added-facts": [
+        3,
+        3
+       ],
+       "10-skill-invoked": [
+        3,
+        3
+       ],
+       "11-bayan": [
+        3,
+        3
+       ]
+      }
+     }
+    }
+   ]
+  }
+ }
+}
