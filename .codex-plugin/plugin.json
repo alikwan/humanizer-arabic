@@ -1,6 +1,6 @@
 {
   "name": "humanizer-arabic",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "description": "Rewrite AI-sounding Arabic text so it reads like the writer, without changing what it says.",
   "author": {
     "name": "alikwan",

@@ -6,7 +6,7 @@
 
 Rewrite AI-sounding Arabic text so it reads like the writer, without changing what it says.
 
-[![Version](https://img.shields.io/badge/version-1.3.0-0f5257)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-1.4.0-0f5257)](CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/license-MIT-0f5257)](LICENSE)
 [![Patterns](https://img.shields.io/badge/patterns-33-0f5257)](README.md#الأنماط-33)
 [![Based on humanizer](https://img.shields.io/badge/based_on-humanizer_5.0.2-5b6b70)](https://github.com/blader/humanizer)
@@ -35,7 +35,8 @@ The rewrite keeps every fact (the new hours, every day of the week, a study room
 - Preserves facts, negation, uncertainty, conditions, actors, timing, and quantities. It adds no name, number, date, quote, or source, and no provision or obligation to legal or official text. In personal writing only, it may add an explicitly hypothetical example and discloses the addition. It must not invent the writer's experiences or feelings.
 - Keeps Quran verses, hadith, poetry, and other quotations letter for letter, with their diacritics and attribution. Keeps inherited formulas, such as letter openings and closings, and the terms of each field.
 - Keeps Modern Standard Arabic as Modern Standard Arabic and dialect as dialect, unless the writer asks otherwise.
-- Rebuilds instead of paraphrasing. It chooses where to start and what to stress, writes posts in the writer's own voice, and writes news in plain Arabic without generic filler. Then it checks for stiff or clumsy sentences and compares the facts with the original.
+- Rebuilds each genre its own way. Posts keep the writer's voice, news follows the inverted pyramid, and articles move from the issue to the argument to the conclusion.
+- Writes contemporary Modern Standard Arabic, the language of today's Arabic press, not bookish Arabic. Then it checks for stiffness and compares the facts with the original.
 - Edits style. It does not mark as an error a usage that the Arabic Language Academy accepts or that usage dictionaries call correct.
 
 Getting past AI detectors is not a goal.
@@ -147,7 +148,7 @@ Every classical witness in [`references/sources.md`](references/sources.md) was 
 
 ## Results
 
-On Opus 5.6, version 1.3.0 passed 97.8% of graders with the skill versus 92.3% without it on 39 development cases, and all graders versus 90.5% on 6 holdout cases. It did not beat 1.2.0 on the automatic graders (98.6% on development), which do not measure stiffness. Rebuilding a text can occasionally introduce a word that was not in the original, so check it before you publish. See the [evaluation report](docs/evaluation.md) for the failures, the owner's verdicts on stiffness, and the limits of these measurements. The scanner's `--facts` option compares numbers only; semantic preservation requires separate evaluation.
+On Opus 5.6, version 1.4.0 passed 97.8% of graders with the skill versus 92.1% without it on 44 development cases, and all graders versus 90.5% on 6 holdout cases. These are close to the 1.3.0 scores: what changed is the language, which the automatic graders do not measure. A rewrite can occasionally contain a word that was not in the original, so check it before you publish. See the [evaluation report](docs/evaluation.md) for the failures, the owner's verdicts on the language, and the limits of these measurements. The scanner's `--facts` option compares numbers only; semantic preservation requires separate evaluation.
 
 Invocation is measured separately from output quality; the evaluation report records the limitations of the earlier trigger result.
 
