@@ -8,7 +8,7 @@
 
 مهارة تعيد كتابة النص العربي الذي يبدو آليًّا حتى يُقرأ كأن كاتبه كتبه، دون أن تغيّر ما يقوله.
 
-[![Version](https://img.shields.io/badge/version-1.3.0-0f5257)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-1.4.0-0f5257)](CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/license-MIT-0f5257)](LICENSE)
 [![Patterns](https://img.shields.io/badge/patterns-33-0f5257)](#الأنماط-33)
 [![Based on humanizer](https://img.shields.io/badge/based_on-humanizer_5.0.2-5b6b70)](https://github.com/blader/humanizer)
