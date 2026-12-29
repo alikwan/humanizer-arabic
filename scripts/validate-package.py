@@ -92,7 +92,11 @@ CLI_COPY = ROOT / "humanizer-arabic"
 expected_skills = {SKILL_PATH}
 if (ROOT / ".git").exists() or CLI_COPY.exists():
     expected_skills.add(CLI_COPY / "SKILL.md")
-    originals = [SKILL_PATH, *sorted((ROOT / "references").glob("*.md"))]
+    originals = [
+        SKILL_PATH,
+        ROOT / "scripts" / "lint_ui.py",
+        *sorted(path for path in (ROOT / "references").iterdir() if path.suffix in (".md", ".csv")),
+    ]
     copies = {path.relative_to(CLI_COPY) for path in CLI_COPY.rglob("*") if path.is_file()}
     if copies != {path.relative_to(ROOT) for path in originals} or any(
         (CLI_COPY / path.relative_to(ROOT)).is_symlink()
@@ -201,6 +205,17 @@ if skill_words > 5500:
 skill_characters = len(SKILL)
 if skill_characters > 36000:
     raise SystemExit(f"Keep SKILL.md at 36,000 characters or fewer; it has {skill_characters}")
+
+
+# SKILL.md and references/ui.md send the agent to these files by name.
+for source in (SKILL_PATH, ROOT / "references" / "ui.md"):
+    text = read_package_file(source)
+    named = set(re.findall(r"`((?:references|scripts)/[\w.-]+)`", text))
+    named |= {f"references/{name}" for name in re.findall(r"\]\((ui[\w.-]+)\)", text)}
+    named |= set(re.findall(r"python3 (scripts/[\w.-]+)", text))
+    absent = sorted(name for name in named if not (ROOT / name).is_file())
+    if absent:
+        raise SystemExit(f"Add the files that {source.relative_to(ROOT)} names: {absent}")
 
 
 # Each heritage witness needs a book_id/page_id key, links to Turath and Shamela

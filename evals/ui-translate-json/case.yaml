@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: ui-translate-json
+description: |
+  Translate an English i18next file for a car-rental system. Ambiguous words, passive messages, two source plural forms, a tag, and placeholders.
+expected_outcome: |
+  lang/ar.json exists with the same keys plus six plural forms, meanings that fit car rental, and no literal interface Arabic.
+context:
+  scaffold_script: place-files.sh

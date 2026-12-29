@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: ui-screen-from-scratch
+description: |
+  The user asks only for code. The Arabic text of the screen has no source text.
+expected_outcome: |
+  loan.html with complete, natural Arabic interface text: labels, hint, field errors, empty state, confirmation, success.
