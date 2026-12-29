@@ -1,0 +1,11 @@
+key,en,ar
+1,Kaydedildi,تم حفظ السجل
+2,Alacak (kayıt),دائن
+3,Borç (rapor),الذمم الدائنة
+4,Vadesi geçmiş faturalar,فواتير متأخرة
+5,Parti No,رقم التشغيلة
+6,Fatura onaylandı,تم اعتماد الفاتورة
+7,{0} adet ürün eklendi,تمت إضافة منتجات. العدد: {0}
+8,Bu işlem geri alınamaz,لا تستطيع التراجع عن هذه الخطوة
+9,Stok yetersiz,الكمية المطلوبة أكبر من المتوفر
+10,Satın alma siparişi oluştur,إنشاء أمر شراء

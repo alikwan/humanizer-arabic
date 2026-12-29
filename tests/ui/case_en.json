@@ -1,0 +1,4 @@
+{"pos":{"change":"Change","tendered":"Amount tendered","close_btn":"Close register","close_confirm":"Are you sure you want to close the register?"},
+"crm":{"lead":"Lead","lost_reason":"Lost Reason","open":"Open","medium":"Medium","assign_ok":"Lead successfully assigned to {user}","new_leads":"{count, plural, one {# new lead} other {# new leads}}","empty":"No data available"},
+"acc":{"draft":"Draft","post_btn":"Post","posted":"Your invoice has been posted successfully!","due":"Due Date","journals":"Journals","err_closed":"Failed to post invoice {number}: period is closed","bill":"Vendor Bill"},
+"stock":{"return_btn":"Return","batch":"Batch","upload":"Upload","download":"Download","min":"Please enter a valid quantity","delete":"Delete {count} items? This action cannot be undone."}}

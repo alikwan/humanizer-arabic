@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: ui-fix-generated
+description: |
+  AI-generated Arabic interface strings for a gym system, mixed with strings that are already right. Fix the wrong ones in place and leave the rest.
+expected_outcome: |
+  lang/ar.json edited in place: same keys and placeholders, faults repaired, correct strings untouched.
+context:
+  scaffold_script: place-files.sh
