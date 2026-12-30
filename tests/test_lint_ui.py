@@ -152,7 +152,7 @@ class Language(unittest.TestCase):
     def test_correct_text_passes(self):
         # إنذارات كاذبة ظهرت في لوحة إدارة حقيقية.
         for text in ("REDIS_HOST و REDIS_PORT مطلوبان", "وبقي %d كما هو", "كل إجراء، ومن قام به ومتى",
-                     "تحديد كمية الطلب", "واو العطف", "تم النسخ ✓", "مالك المعرض", "تحديد كل العناصر", "INV-2026-0042 — مدفوعة"):
+                     "تحديد كمية الطلب", "واو العطف", "لم يتم الاتصال بعد", "تم تغيير الحالة إلى «تم الوفاء»", "تم النسخ ✓", "مالك المعرض", "تحديد كل العناصر", "INV-2026-0042 — مدفوعة"):
             with self.subTest(text):
                 self.assertEqual(rules({"t": text}), set())
 
@@ -168,6 +168,22 @@ $seo = ['keywords' => 'برنامج مخازن, نظام مبيعات'];
 """
         found = {(f["rule"], f["key"].rsplit(":", 1)[1]) for f in lint(code, None, "/Actions.php")}
         self.assertEqual(found, {("P01", "3"), ("E07", "6")})
+
+    def test_comparisons_are_not_text(self):
+        code = "if (a > 0) { const x = null; label('المبلغ') } else if (b < 3) {}"
+        found = [text for _, _, text in self.read(code, ".js")]
+        self.assertEqual(found, ["المبلغ"])
+
+    def read(self, code, suffix):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder, "a" + suffix)
+            path.write_text(code, encoding="utf-8")
+            return lint_ui.load(str(path))
+
+    def test_chosen_words(self):
+        texts = ["وكيل جديد", "للوكلاء", "التوكيل", "الموظف", "مُوظف آخر"]
+        counts = lint_ui.count_words([("", "", text) for text in texts], "وكيل,وكلاء|موظف")
+        self.assertEqual(counts, [("وكيل", 2), ("موظف", 2)])
 
     def test_rival_terms(self):
         texts = ["عميل جديد", "صفحة العميل", "نسخة الزبون", "للزبون", "فاتورة متأخرة", "طلب متأخر"]

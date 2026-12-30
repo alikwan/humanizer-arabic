@@ -6,7 +6,7 @@
 
 Rewrite AI-sounding Arabic text so it reads like the writer, without changing what it says.
 
-[![Version](https://img.shields.io/badge/version-1.6.0-0f5257)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-1.7.0-0f5257)](CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/license-MIT-0f5257)](LICENSE)
 [![Patterns](https://img.shields.io/badge/patterns-33-0f5257)](README.md#الأنماط-33)
 [![Based on humanizer](https://img.shields.io/badge/based_on-humanizer_5.0.2-5b6b70)](https://github.com/blader/humanizer)
@@ -98,9 +98,9 @@ Buttons, fields, errors, notifications, and language files follow a separate rou
 Translate lang/en.json into Arabic in lang/ar.json. It is a sales system used in Iraq.
 ```
 
-The prose patterns do not apply there: «تم حفظ الفاتورة» is the standard success message, and consistency matters more than variety. Terms come from a [437-term glossary](references/ui-glossary.csv) for sales, stock, accounting, and HR systems. Terms already settled in your project take priority. The default market is Iraq, so name your country if it is another.
+The prose patterns do not apply there: «تم حفظ الفاتورة» is the standard success message, and consistency matters more than variety. Terms come from a [448-term glossary](references/ui-glossary.csv) for sales, stock, accounting, and HR systems. Terms already settled in your project take priority. The default market is Iraq, so name your country if it is another.
 
-A linter checks JSON, ARB, PO, CSV, YAML, TXT, and Android `strings.xml` for missing keys, untranslated text, lost placeholders and tags, incomplete Arabic plural forms, translated filler, and wrong terms. It also reads Arabic strings inside PHP, Blade, Vue, JS, TS, Python, and HTML source, and `--terms` counts competing words for the same thing. It exits with 1 on an error, so it can run in CI:
+A linter checks JSON, ARB, PO, CSV, YAML, TXT, and Android `strings.xml` for missing keys, untranslated text, lost placeholders and tags, incomplete Arabic plural forms, translated filler, and wrong terms. It also reads Arabic strings inside PHP, Blade, Vue, JS, TS, Python, and HTML source, `--terms` and `--words` count competing words for the same thing, and `--dump` lists every string with its place. It exits with 1 on an error, so it can run in CI:
 
 ```bash
 python3 scripts/lint_ui.py ar.json --en en.json
@@ -172,7 +172,7 @@ Every classical witness in [`references/sources.md`](references/sources.md) was 
 
 On Opus 5.6, version 1.4.0 passed 97.8% of graders with the skill versus 92.1% without it on 44 development cases, and all graders versus 90.5% on 6 holdout cases. These are close to the 1.3.0 scores: what changed is the language, which the automatic graders do not measure. A rewrite can occasionally contain a word that was not in the original, so check it before you publish. See the [evaluation report](docs/evaluation.md) for the failures, the owner's verdicts on the language, and the limits of these measurements. The scanner's `--facts` option compares numbers only; semantic preservation requires separate evaluation.
 
-The interface route in 1.5.0 passed 104 of 105 graders on three new cases, versus 62 of 70 without the skill. This is a small measurement, and the full suite has not been run since 1.4.0. The route has also reviewed a real admin console: linter errors fell from 213 to 5. See [the trial](docs/evaluation.md).
+The interface route in 1.5.0 passed 104 of 105 graders on three new cases, versus 62 of 70 without the skill. This is a small measurement, and the full suite has not been run since 1.4.0. The route has also reviewed three real interfaces: an admin console, its public site, and a call center in another system. Linter errors fell from 213 to 5, 42 to 21, and 31 to 0. See [the trials](docs/evaluation.md).
 
 Invocation is measured separately from output quality; the evaluation report records the limitations of the earlier trigger result.
 
