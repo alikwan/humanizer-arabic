@@ -17,6 +17,8 @@
   --glossary FILE          مسرد بديل، بأعمدة en,ar,accept,reject,avoid,varies
   --summary                الأعداد فقط
   --terms                  يعدّ المصطلحات المتنافسة على معنى واحد، ولا يفحص غيرها
+  --words 'وكيل,وكلاء|موظف,موظفين'   يعدّ ألفاظًا تختارها: | بين المتنافسين، والفاصلة بين صيغ اللفظ. ويتكرر الخيار
+  --dump                   يطبع كل نص عربي ومكانه، لتقرأه قبل أن تعدّل
   --json                   إخراج آلي
 الرموز: P فعل مجهول، E أخطاء، W تنبيهات، I ملاحظات.
 في ملف قديم كبير ابدأ بـ --summary.
@@ -74,12 +76,12 @@ RULES = [
     ('E02', 'error', rf'(?<!\S)و\s+(?=[^\sA-Za-z])', 'واو العطف منفصلة. ألصقها بما بعدها.'),
     ('E03', 'error', r'\S\s+[،؛؟]', 'فراغ قبل علامة الترقيم.'),
     ('E05', 'error', B + r'(?:و|ف)?لا يجب' + E, '«لا يجب» تنفي الوجوب ولا تنهى. للنهي: «لا تحذف». ولنفي الوجوب: «لا يلزم».'),
-    ('W02', 'warn', B + r'(?:و|ف|س|ل)?(?:يتم|تتم|سيتم|ستتم)' + E, '«يتم» لسلوك متكرر. اذكر الفاعل: «يحدّث النظام السعر». وللحدث المكتمل: «تم تحديث السعر».'),
+    ('W02', 'warn', r'(?<!لم )' + B + r'(?:و|ف|س|ل)?(?:يتم|تتم|سيتم|ستتم)' + E, '«يتم» لسلوك متكرر. اذكر الفاعل: «يحدّث النظام السعر». وللحدث المكتمل: «تم تحديث السعر».'),
     ('P04', 'error', B + r'(?:من قبل|من طرف|من جانب)\s+(?=\S)', 'إن كانت بمعنى by فابدأ بالفاعل: «وافق المدير» بدل «تمت الموافقة من قبل المدير».'),
     ('E13', 'error', B + rf'(?:و)?تمت\s+(?:{MASC})' + E, '«تمت» مع مصدر مذكر. الصواب: «تم حفظ»، «تم حذف».'),
     ('W28', 'warn', B + rf'(?:و)?تم\s+(?:ال)?(?:{FEM})' + E, 'المصدر مؤنث، والأفصح «تمت»: تمت الإضافة، تمت الموافقة.'),
     ('W29', 'warn', B + rf'(?:إذا|عند|بعد أن|حال|حالة|لو|كلما|عندما)\s+(?:تم|تمت)' + E, '«تم» داخل شرط. اكتب: «فعّل الخيار لإخفاء السعر».'),
-    ('W30', 'warn', B + r'(?:تم|تمت)' + E + r'.{3,}' + B + r'(?:و)?(?:تم|تمت)' + E, '«تم» مكررة. مرة واحدة تكفي: «تم حفظ الفاتورة وإرسالها».'),
+    ('W30', 'warn', B + r'(?:تم|تمت)' + E + r'.{3,}(?<!«)' + B + r'(?:و)?(?:تم|تمت)' + E, '«تم» مكررة. مرة واحدة تكفي: «تم حفظ الفاتورة وإرسالها».'),
     ('I07', 'info', rf'^(?:تم|تمت)\s+ال(?:{MASC}|{FEM})[.!]?$', 'سمِّ الكيان: «تم حفظ الفاتورة».'),
     ('W01', 'warn', B + r'(?:و|ف|س)?(?:قم|قام|قامت|يقوم|تقوم|القيام|بالقيام)\s+(?:\ue000\s+)?ب(?!(?:ه|ها|هم|هما)' + E + ')', 'فعل مساعد زائد. استعمل الفعل نفسه: «اختر» بدل «قم باختيار».'),
     ('W03', 'warn', B + r'بنجاح' + E, '«بنجاح» حشو بعد «تم». يكفي: «تم حفظ الفاتورة».'),
@@ -211,23 +213,39 @@ def read_android(raw):
 CODE = ('.php', '.vue', '.svelte', '.js', '.jsx', '.ts', '.tsx', '.py', '.html', '.twig')
 SKIP = {'vendor', 'node_modules', 'storage', 'dist', 'build', 'tests', 'test', '__tests__', '__pycache__'}
 COMMENT = re.compile(r'\{\{--.*?--\}\}|<!--.*?-->|/\*.*?\*/|(?:(?<=\s)|^)//[^\n]*', re.S | re.M)
-LITERAL = re.compile(r"'((?:[^'\\\n]|\\.)*)'|\"((?:[^\"\\\n]|\\.)*)\"|`([^`]*)`|>([^<>]*)(?=<)")
+LITERAL = re.compile(r"'((?:[^'\\\n]|\\.)*)'|\"((?:[^\"\\\n]|\\.)*)\"|`([^`]*)`")
+TAG_TEXT = re.compile(r'>([^<>]*)(?=<)')
+SCRIPT = re.compile(r'[;<>]|=>|->|\|\||\b(?:const|let|return|function|null)\b')
 
 
 def read_code(path):
     """النصوص العربية داخل الشفرة: ما بين علامات التنصيص، وما بين وسوم القوالب."""
-    raw = open(path, encoding='utf-8', errors='replace').read()
+    with open(path, encoding='utf-8', errors='replace') as file:
+        raw = file.read()
     raw = COMMENT.sub(lambda m: re.sub(r'[^\n]', ' ', m[0]), raw)
-    out = []
-    for m in LITERAL.finditer(raw):
-        text = ' '.join(next(g for g in m.groups() if g is not None).split())
+    found, covered = [], []
+
+    def keep(m, text):
+        text = ' '.join(text.split())
+        if not re.search(f'[{A}]', text) or SCRIPT.search(PH.sub('', text)):
+            return False
         # الكلمات المفتاحية لمحركات البحث تفصلها فاصلة لاتينية، ولا يراها الزائر.
-        if 'keywords' in raw[max(0, m.start() - 40):m.start()]:
-            continue
-        # نص الوسم قد يلتقط شفرة بين < و>، فيُترك ما فيه علامات برمجة خارج المتغيرات.
-        if re.search(f'[{A}]', text) and not re.search(r'[;<>]|=>|->|\|\|', PH.sub('', text)):
-            out.append((f'{path}:{raw.count(chr(10), 0, m.start()) + 1}', '', text))
-    return out
+        if 'keywords' not in raw[max(0, m.start() - 40):m.start()]:
+            found.append((m.start(), text))
+        return True
+
+    # في ملفات الشفرة الخالصة < و> مقارنة لا وسم. وفي القوالب قد تكون مقارنة أيضًا،
+    # فلا يُخفي ما رُفض منها نصًّا بين علامتي تنصيص داخله.
+    if not path.endswith(('.js', '.ts', '.py')):
+        covered = [m.span(1) for m in TAG_TEXT.finditer(raw) if keep(m, m[1])]
+    inside = iter(covered + [(len(raw) + 1, len(raw) + 1)])
+    start, end = next(inside)
+    for m in LITERAL.finditer(raw):
+        while end < m.start():
+            start, end = next(inside)
+        if not start <= m.start() < end:
+            keep(m, next(g for g in m.groups() if g is not None))
+    return [(f'{path}:{raw.count(chr(10), 0, at) + 1}', '', text) for at, text in sorted(found)]
 
 
 def load(path, en_path=None):
@@ -454,6 +472,17 @@ def rivals(entries, rows):
     return sorted(out, key=lambda o: -sum(n for _, n in o[1]))
 
 
+def count_words(entries, spec):
+    """عدد النصوص لكل لفظ في «أ,جمعه|ب,جمعه»، بلا تشكيل، ومع أل وحروف الجر والعطف."""
+    texts = [bare(ar) for _, _, ar in entries]
+    out = []
+    for term in spec.split('|'):
+        forms = [bare(f).strip() for f in term.split(',') if f.strip()]
+        rx = re.compile(r'(?<!\w)[وف]?(?:[بك]?(?:ال)?|لل?)(?:' + '|'.join(map(re.escape, forms)) + r')(?!\w)')
+        out.append((forms[0], sum(bool(rx.search(x)) for x in texts)))
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('files', nargs='+'); ap.add_argument('--en')
@@ -461,7 +490,8 @@ def main():
     ap.add_argument('--min', choices=list(LEVEL), default='warn'); ap.add_argument('--ignore', default='')
     ap.add_argument('--glossary', default=os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'references', 'ui-glossary.csv'))
     ap.add_argument('--summary', action='store_true'); ap.add_argument('--json', action='store_true')
-    ap.add_argument('--terms', action='store_true')
+    ap.add_argument('--terms', action='store_true'); ap.add_argument('--dump', action='store_true')
+    ap.add_argument('--words', action='append', default=[])
     a = ap.parse_args()
     gloss, rows = {}, []
     if os.path.exists(a.glossary):
@@ -471,10 +501,19 @@ def main():
             gloss[r['en'].strip().lower()] = {'ar': r['ar'], 'accept': cell('accept') | cell('iraq'), 'reject': cell('reject'),
                                                 'avoid': cell('avoid'), 'varies': bool(r.get('varies')), 'note': r.get('note') or ''}
     ignore = {x.strip() for x in a.ignore.split(',') if x.strip()}
-    if a.terms:
+    if a.terms or a.words or a.dump:
         # الملفات معًا، لأن الاختلاف يقع غالبًا بين شاشتين.
-        for en, counts in rivals([e for path in a.files for e in load(path, a.en)], rows):
-            print(f"  {en}: " + '، '.join(f'«{w}» ×{n}' for w, n in counts))
+        entries = [e for path in a.files for e in load(path, a.en)]
+        show = lambda counts: '، '.join(f'«{w}» ×{n}' for w, n in counts)
+        if a.dump:
+            for key, _, ar in entries:
+                if re.search(f'[{A}]', ar):
+                    print(f'{key}: {ar}')
+        for spec in a.words:
+            print('  ' + show(count_words(entries, spec)))
+        if a.terms:
+            for en, counts in rivals(entries, rows):
+                print(f'  {en}: {show(counts)}')
         return
     failed, dump = False, []
     for path in a.files:
