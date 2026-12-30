@@ -7,6 +7,7 @@
   python3 lint_ui.py messages.po                  الأصل موجود داخل الملف
   python3 lint_ui.py strings.csv                  أعمدة: key, ar  واختياريًا en
   python3 lint_ui.py texts.txt                    نص في كل سطر
+  python3 lint_ui.py app resources/views          نصوص داخل الشفرة: مجلد أو ملف PHP وBlade وVue وJS وTS وPython وHTML
   python3 lint_ui.py values-ar/strings.xml --en values/strings.xml   أندرويد
 
 خيارات:
@@ -15,6 +16,7 @@
   --ignore W10,I02         قواعد يتجاهلها الفاحص
   --glossary FILE          مسرد بديل، بأعمدة en,ar,accept,reject,avoid,varies
   --summary                الأعداد فقط
+  --terms                  يعدّ المصطلحات المتنافسة على معنى واحد، ولا يفحص غيرها
   --json                   إخراج آلي
 الرموز: P فعل مجهول، E أخطاء، W تنبيهات، I ملاحظات.
 في ملف قديم كبير ابدأ بـ --summary.
@@ -25,7 +27,7 @@ import argparse, collections, csv, io, json, os, re, sys
 A = r'\u0621-\u064a\u0671-\u06d3'                # حروف عربية بلا تشكيل
 DIA = re.compile(r'[\u064b-\u0652\u0670\u0640]')
 B, E = rf'(?<![{A}])', rf'(?![{A}])'             # حدود الكلمة العربية
-PH = re.compile(r'\$\{[^{}]*\}|\{\{[^{}]*\}\}|\{[\w.\-]*\}|%\([\w.]+\)[sdfi]|%(?:\d+\$)?[sdfi@]|(?<![\w:/]):[A-Za-z_]\w*|<[^<>]+>|&[a-z]+;')
+PH = re.compile(r'\$\{[^{}]*\}|\{\{[^{}]*\}\}|\{!![^{}]*!!\}|\{\$[^{}]*\}|\{[\w.\-]*\}|%\([\w.]+\)[sdfi]|%(?:\d+\$)?[sdfi@]|(?<![\w:/]):[A-Za-z_]\w*|<[^<>]+>|&[a-z]+;')
 VAR = re.compile(r'\$\{[^{}]*\}|\{\{[^{}]*\}\}|\{[\w.\-]*\}|%\([\w.]+\)[sdfi]|%(?:\d+\$)?[sdfi@]|(?<![\w:/]):[A-Za-z_]\w*')
 TAG = re.compile(r'</?([A-Za-z][\w-]*|\d+)\b[^<>]*>')
 PLURAL_KEY = re.compile(r'[_.](zero|one|two|few|many|other)$')
@@ -61,12 +63,12 @@ SPELL = {
     'إعتماد': 'اعتماد', 'إختر': 'اختر', 'قائمه': 'قائمة', 'فاتوره': 'فاتورة', 'هذة': 'هذه', 'شئ': 'شيء',
     'مسئول': 'مسؤول', 'المسئول': 'المسؤول', 'لاكن': 'لكن', 'إنتهاء': 'انتهاء', 'امر': 'أمر', 'اي': 'أي',
 }
-SPELL_RE = re.compile(B + r'(و|ف|ب|ل|ك)?(ال)?(' + '|'.join(sorted(map(re.escape, SPELL), key=len, reverse=True)) + ')' + E)
+SPELL_RE = re.compile(B + r'(?!واو' + E + r')(و|ف|ب|ل|ك)?(ال)?(' + '|'.join(sorted(map(re.escape, SPELL), key=len, reverse=True)) + ')' + E)
 
 # (الرمز، الدرجة، النمط، الرسالة) والأنماط تعمل على نص بلا تشكيل
 RULES = [
     ('E01', 'error', rf'[{A}]\s*[,;?]', 'علامة ترقيم لاتينية بعد نص عربي. استعمل ، أو ؛ أو ؟'),
-    ('E02', 'error', rf'(?<!\S)و\s+(?=\S)', 'واو العطف منفصلة. ألصقها بما بعدها.'),
+    ('E02', 'error', rf'(?<!\S)و\s+(?=[^\sA-Za-z])', 'واو العطف منفصلة. ألصقها بما بعدها.'),
     ('E03', 'error', r'\S\s+[،؛؟]', 'فراغ قبل علامة الترقيم.'),
     ('E05', 'error', B + r'(?:و|ف)?لا يجب' + E, '«لا يجب» تنفي الوجوب ولا تنهى. للنهي: «لا تحذف». ولنفي الوجوب: «لا يلزم».'),
     ('W02', 'warn', B + r'(?:و|ف|س|ل)?(?:يتم|تتم|سيتم|ستتم)' + E, '«يتم» لسلوك متكرر. اذكر الفاعل: «يحدّث النظام السعر». وللحدث المكتمل: «تم تحديث السعر».'),
@@ -76,7 +78,7 @@ RULES = [
     ('W29', 'warn', B + rf'(?:إذا|عند|بعد أن|حال|حالة|لو|كلما|عندما)\s+(?:تم|تمت)' + E, '«تم» داخل شرط. اكتب: «فعّل الخيار لإخفاء السعر».'),
     ('W30', 'warn', B + r'(?:تم|تمت)' + E + r'.{3,}' + B + r'(?:و)?(?:تم|تمت)' + E, '«تم» مكررة. مرة واحدة تكفي: «تم حفظ الفاتورة وإرسالها».'),
     ('I07', 'info', rf'^(?:تم|تمت)\s+ال(?:{MASC}|{FEM})[.!]?$', 'سمِّ الكيان: «تم حفظ الفاتورة».'),
-    ('W01', 'warn', B + r'(?:و|ف|س)?(?:قم|قام|قامت|يقوم|تقوم|القيام|بالقيام)\s+(?:\ue000\s+)?ب', 'فعل مساعد زائد. استعمل الفعل نفسه: «اختر» بدل «قم باختيار».'),
+    ('W01', 'warn', B + r'(?:و|ف|س)?(?:قم|قام|قامت|يقوم|تقوم|القيام|بالقيام)\s+(?:\ue000\s+)?ب(?!(?:ه|ها|هم|هما)' + E + ')', 'فعل مساعد زائد. استعمل الفعل نفسه: «اختر» بدل «قم باختيار».'),
     ('W03', 'warn', B + r'بنجاح' + E, '«بنجاح» حشو بعد «تم». يكفي: «تم حفظ الفاتورة».'),
     ('W05', 'warn', B + r'(?:ال)?خاصة?\s+(?:بك|بكم|بي|بنا)' + E, '«الخاص بك» حشو. استعمل الضمير المتصل أو احذفه.'),
     ('W07', 'warn', B + r'(?:بشكل|بصورة|بطريقة|على أساس)\s+\S', 'استعمل الحال أو أعد الصياغة: «تلقائيًا» بدل «بشكل تلقائي».'),
@@ -98,6 +100,9 @@ RULES = [
     ('W33', 'warn', r'[\U0001F300-\U0001FAFF\u2600-\u27BF]', 'رمز تعبيري في نص نظام. استعمل أيقونة الواجهة، أو احذفه.'),
     ('W34', 'warn', r'^(?:عذرا|عفوا|أوبس|نأسف|رائع|مبروك|أحسنت)' + E, 'انفعال قبل الخبر. ابدأ بما حدث: «تعذّر حفظ الفاتورة».'),
     ('W35', 'warn', B + r'بواسطة\s+(?=\ue000)', '«بواسطة» ترجمة by. اجعلها تسمية ثم الفاعل: «آخر تعديل: {user}».'),
+    ('W36', 'warn', B + r'(?:تحديد|تعيين|تعليم|وضع علامة|إغلاق)\s+(?:\S+\s+){0,2}ك(?:محلول|مقروء|مزعج|مدفوع|مكتمل|منجز|مرفوض|مهم|رئيسي|افتراضي|مفضل|غير)', 'ترجمة Mark as. سمِّ الفعل: «حل التذكرة» بدل «تحديد كمحلولة».'),
+    ('W37', 'warn', rf'^\+\s*[{A}]', 'علامة + مكتوبة في نص الزر. استعمل أيقونة: «عميل جديد».'),
+    ('W38', 'warn', rf'[{A}»)]\s*—\s*[{A}«(]', 'شرطة تفصل جملتين. استعمل نقطة أو فاصلة، ونقطتين في العنوان.'),
     ('I01', 'info', r'!', 'علامة تعجب. نادرًا ما تلزم في نظام عمل.'),
     ('I03', 'info', B + r'(?:غير صالحة?|قيمة غير صحيحة)' + E, 'قل ما المطلوب: «أدخل مبلغًا أكبر من صفر».'),
     ('I04', 'info', B + r'(?:تمكين|يمكنك من)' + E, '«تفعيل» أوضح لتشغيل خاصية.'),
@@ -106,8 +111,8 @@ RULES = [(c, l, re.compile(p), m) for c, l, p, m in RULES]
 # ---------- كشف الفعل المبني للمجهول (يعتمد على التشكيل الظاهر) ----------
 D_ = r'[\u064b-\u0652\u0670]'
 WORD = re.compile(rf'[{A}\u064b-\u0652\u0670]+')
-PERF = set('حفظ حذف رحل سجل أرسل أنشئ أسند نقل رفض قبل أضيف عدل ألغي صدر طبع فتح أغلق أقفل دفع سدد نشر حدث حمل رفع نزل فعل عطل وجد كتب ترجم ولد بني قرئ فهم جمع خصم حسب أعيد أزيل أدخل أخفي عين وصل بيع قيل طلب منح منع سمح ذكر'.split())
-IMPF1 = set('حذف حفظ عرض نقل دفع فتح قبل رفض طبع سمح منع نصح ذكر كتب عرف ضاف عاد تاح دار باع قال حسب خصم رفع جمع قرا قرأ قصد طلب فهم نقص لغى منح وجد جرى عمل شحن غلق قفل نشر صدر نسخ عد قص سال'.split())
+PERF = set('حفظ حذف رحل سجل أرسل أنشئ أسند نقل رفض قبل أضيف عدل ألغي صدر طبع فتح أغلق أقفل دفع سدد نشر حدث حمل رفع نزل فعل عطل وجد كتب ترجم ولد بني قرئ فهم جمع خصم حسب أعيد أزيل أدخل أخفي عين وصل بيع قيل طلب منح منع سمح ذكر علق أنهي بدل حصل أكد نبه حجز نفذ أهمل أخذ عرض حجب جهز فحص قفل شغل شطب دعي'.split())
+IMPF1 = set('حذف حفظ عرض نقل دفع فتح قبل رفض طبع سمح منع نصح ذكر كتب عرف ضاف عاد تاح دار باع قال حسب خصم رفع جمع قرا قرأ قصد طلب فهم نقص لغى منح وجد جرى عمل شحن غلق قفل نشر صدر نسخ عد قص سال فحص لمس زال مس ؤخذ بحث سحب عكس مسح قاس شطب ضبط ربط حجز رد ترك'.split())
 ACTIVE_U = set('يمكن تمكن يمكنك تمكنك يمكنه'.split())
 NOUN_U = set('أخرى أولى أسبوع أجرة أفق حكم بعد نسخة دفعة كل قرب عمر عمق شكرا خطوة صورة حدود رقعة نقطة فرصة مدة'.split())
 
@@ -141,7 +146,7 @@ def passive_words(text):
     return sure, maybe
 
 
-COUNT = re.compile(r'(:count\b|\{\{?\s*(?:\w*(?:count|num(?!ber)|total|qty|days?|hours?|minutes?)\w*|n)\s*\}?\}|%\(\w*(?:count|num(?!ber)|total|days?)\w*\)[sd]|%d)\s+(?!دينار|دولار|ريال|درهم|كغم|يورو)([' + A + r']{3,})', re.I)
+COUNT = re.compile(r'(:count\b|\{\{?\s*(?:\$?(?:\w+->)*\w*(?:count|num(?!ber)|total|qty|days?|hours?|minutes?)\w*|n)\s*\}?\}|%\(\w*(?:count|num(?!ber)|total|days?)\w*\)[sd]|%d)\s+(?!دينار|دولار|ريال|درهم|كغم|يورو|(?:كما|فقط|على|إلى|منها|لكل|حتى|بعد|قبل|عند)(?![' + A + r']))([' + A + r']{3,})', re.I)
 
 
 # ---------- قراءة الملفات ----------
@@ -199,7 +204,36 @@ def read_android(raw):
                 yield f"{e.get('name', '')}.{item.get('quantity') or i}", text(item)
 
 
+CODE = ('.php', '.vue', '.svelte', '.js', '.jsx', '.ts', '.tsx', '.py', '.html', '.twig')
+SKIP = {'vendor', 'node_modules', 'storage', 'dist', 'build', 'tests', 'test', '__tests__', '__pycache__'}
+COMMENT = re.compile(r'\{\{--.*?--\}\}|<!--.*?-->|/\*.*?\*/|(?:(?<=\s)|^)//[^\n]*', re.S | re.M)
+LITERAL = re.compile(r"'((?:[^'\\\n]|\\.)*)'|\"((?:[^\"\\\n]|\\.)*)\"|`([^`]*)`|>([^<>]*)(?=<)")
+
+
+def read_code(path):
+    """النصوص العربية داخل الشفرة: ما بين علامات التنصيص، وما بين وسوم القوالب."""
+    raw = open(path, encoding='utf-8', errors='replace').read()
+    raw = COMMENT.sub(lambda m: re.sub(r'[^\n]', ' ', m[0]), raw)
+    out = []
+    for m in LITERAL.finditer(raw):
+        text = ' '.join(next(g for g in m.groups() if g is not None).split())
+        # نص الوسم قد يلتقط شفرة بين < و>، فيُترك ما فيه علامات برمجة خارج المتغيرات.
+        if re.search(f'[{A}]', text) and not re.search(r'[;<>]|=>|->|\|\|', PH.sub('', text)):
+            out.append((f'{path}:{raw.count(chr(10), 0, m.start()) + 1}', '', text))
+    return out
+
+
 def load(path, en_path=None):
+    if os.path.isdir(path):
+        out = []
+        for folder, dirs, files in os.walk(path):
+            dirs[:] = sorted(d for d in dirs if d not in SKIP and not d.startswith('.'))
+            for name in sorted(files):
+                if name.endswith(CODE):
+                    out += read_code(os.path.join(folder, name))
+        return out
+    if path.endswith(CODE):
+        return read_code(path)
     ext = os.path.splitext(path)[1].lower()
     raw = open(path, encoding='utf-8-sig').read()
     if ext in ('.po', '.pot'):
@@ -349,7 +383,8 @@ def check(entries, gloss, digits, ignore):
             add('E04', 'error', key, ar, 'نظاما أرقام في نص واحد.')
         elif (digits == 'latn' and has_a) or (digits == 'arab' and has_l):
             add('E04', 'error', key, ar, f'أرقام خارج النظام المعتمد ({digits}).')
-        low = key.lower()
+        # مسار الملف ليس مفتاحًا: «Actions/…» لا تعني زرًّا.
+        low = '' if re.search(r':\d+$', key) else key.lower()
         if re.search(r'(button|btn|action|cta|submit)', low.split(' | ')[-1]) and not en:
             if re.match(rf'(?:{IMPER}){E}', bare(ar)):
                 add('W18', 'warn', key, ar, 'زر بفعل أمر. في الأنظمة الداخلية استعمل المصدر.')
@@ -387,8 +422,29 @@ def check(entries, gloss, digits, ignore):
             if x in low and y in low:
                 add('E11', 'error', f'{x} / {y}', ar, 'معنيان مختلفان بكلمة واحدة.')
     if min(tanween.values() or [0]) and len(tanween) == 2:
-        add('I02', 'info', '(الملف)', f"ًا ×{tanween['ًا']}، اً ×{tanween['اً']}", 'موضع التنوين غير موحّد. المعتمد هنا: قبل الألف «ًا».')
+        add('I02', 'info', '(الملف)', f"ًا ×{tanween['ًا']}، اً ×{tanween['اً']}", 'موضع التنوين غير موحّد. وحّده على الغالب في المشروع، وفي مشروع جديد قبل الألف «ًا».')
     return found, arabic
+
+
+def rivals(entries, rows):
+    """معانٍ في المسرد استُعمل لها لفظان أو أكثر، وعدد النصوص لكل لفظ. لا يعدّ الجموع."""
+    texts = [bare(ar) for _, _, ar in entries]
+    out, seen = [], set()
+    for r in rows:
+        words = [r['ar']] + [x for c in ('accept', 'avoid', 'iraq') for x in (r.get(c) or '').split('|')]
+        counts = {}
+        # التأنيث والتنوين و«تم …» صيغ للفظ واحد، لا ألفاظ متنافسة.
+        for w in dict.fromkeys(norm(x) for x in words if x.strip() and not x.startswith('تم')):
+            body = r'\s+(?:ال)?'.join(map(re.escape, w.split(' ')))
+            rx = re.compile(B + r'[وف]?(?:[بك]?(?:ال)?|لل?)' + body + E)
+            n = sum(bool(rx.search(x)) for x in texts)
+            stem = re.sub(r'[ةا]$', '', w)
+            if n > 1 and not any(stem == re.sub(r'[ةا]$', '', o) or set(w.split()) > set(o.split()) for o in counts):
+                counts[w] = n
+        if len(counts) > 1 and frozenset(counts) not in seen:
+            seen.add(frozenset(counts))
+            out.append((r['en'], sorted(counts.items(), key=lambda c: -c[1])))
+    return sorted(out, key=lambda o: -sum(n for _, n in o[1]))
 
 
 def main():
@@ -398,14 +454,21 @@ def main():
     ap.add_argument('--min', choices=list(LEVEL), default='warn'); ap.add_argument('--ignore', default='')
     ap.add_argument('--glossary', default=os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'references', 'ui-glossary.csv'))
     ap.add_argument('--summary', action='store_true'); ap.add_argument('--json', action='store_true')
+    ap.add_argument('--terms', action='store_true')
     a = ap.parse_args()
-    gloss = {}
+    gloss, rows = {}, []
     if os.path.exists(a.glossary):
-        for r in csv.DictReader(open(a.glossary, encoding='utf-8-sig')):
+        rows = list(csv.DictReader(open(a.glossary, encoding='utf-8-sig')))
+        for r in rows:
             cell = lambda c: {norm(x) for x in (r.get(c) or '').split('|') if x.strip()}
             gloss[r['en'].strip().lower()] = {'ar': r['ar'], 'accept': cell('accept') | cell('iraq'), 'reject': cell('reject'),
                                                 'avoid': cell('avoid'), 'varies': bool(r.get('varies')), 'note': r.get('note') or ''}
     ignore = {x.strip() for x in a.ignore.split(',') if x.strip()}
+    if a.terms:
+        # الملفات معًا، لأن الاختلاف يقع غالبًا بين شاشتين.
+        for en, counts in rivals([e for path in a.files for e in load(path, a.en)], rows):
+            print(f"  {en}: " + '، '.join(f'«{w}» ×{n}' for w, n in counts))
+        return
     failed, dump = False, []
     for path in a.files:
         found, total = check(load(path, a.en), gloss, a.digits, ignore)

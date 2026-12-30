@@ -24,6 +24,7 @@ def lint(ar, en=None, suffix=".json", *options):
     with tempfile.TemporaryDirectory() as folder:
         dump = lambda value: value if isinstance(value, str) else json.dumps(value, ensure_ascii=False)
         path = Path(folder, "ar" + suffix)
+        path.parent.mkdir(exist_ok=True)
         path.write_text(dump(ar), encoding="utf-8")
         command = [sys.executable, str(ROOT / "scripts" / "lint_ui.py"), str(path), "--json", *options]
         if en is not None:
@@ -123,7 +124,7 @@ class SourceComparison(unittest.TestCase):
 
 class Language(unittest.TestCase):
     def test_passive_verbs(self):
-        passive = "حُفظت حُذف رُحِّلت أُنشئ أُرسل أُسند اعتُمد استُلمت يُحدَّث يُحذف ستُحذف يُستخدم تُسجَّل يُعرض نُقل عُدِّلت وتُحذف يُسمح يُضاف"
+        passive = "حُفظت حُذف رُحِّلت أُنشئ أُرسل أُسند اعتُمد استُلمت يُحدَّث يُحذف ستُحذف يُستخدم تُسجَّل يُعرض نُقل عُدِّلت وتُحذف يُسمح يُضاف عُلّق بُدّل أُنهيت نُفّذت يُفحص تُؤخذ"
         active = "مُرحَّلة المُنشئ يُمكنك مُسنَد أُخرى عُدّ تعذّر تغيّر المورِّد يحدّث دُفعة نُسخة انتقل محفوظة يُحدِّث"
         self.assertEqual([w for w in passive.split() if not lint_ui.passive_words(w)[0]], [])
         self.assertEqual([w for w in active.split() if lint_ui.passive_words(w)[0]], [])
@@ -137,11 +138,39 @@ class Language(unittest.TestCase):
             "W33": "تمت إضافة العميل 🎉",
             "W34": "عذرًا، انقطع الاتصال",
             "W35": "تم التعديل بواسطة {user}",
+            "W36": "تحديد التذكرة كمحلولة",
+            "W37": "+ عميل جديد",
+            "W38": "مسودة — لن تظهر على الموقع",
         }
         for rule, text in cases.items():
             with self.subTest(rule):
                 self.assertIn((rule, "t"), rules({"t": text}))
         self.assertIn(("E10", "t"), rules({"t": "بسبب تاريخ"}, {"t": "Due Date"}))
+
+
+    def test_correct_text_passes(self):
+        # إنذارات كاذبة ظهرت في لوحة إدارة حقيقية.
+        for text in ("REDIS_HOST و REDIS_PORT مطلوبان", "وبقي %d كما هو", "كل إجراء، ومن قام به ومتى",
+                     "تحديد كمية الطلب", "واو العطف", "تحديد كل العناصر", "INV-2026-0042 — مدفوعة"):
+            with self.subTest(text):
+                self.assertEqual(rules({"t": text}), set())
+
+    def test_source_code(self):
+        code = """<?php
+// تعليق حُذف منه شيء
+$a = 'حُفظت الفاتورة';
+/* حُذف
+   السطر */
+$b = "بقي {$days} يوم"; $c = $row['status'] ?? 'مدفوعة';
+?><p>{{-- نُقل --}}</p><p>اختر {{ $name }} من القائمة</p>
+"""
+        found = {(f["rule"], f["key"].rsplit(":", 1)[1]) for f in lint(code, None, "/Actions.php")}
+        self.assertEqual(found, {("P01", "3"), ("E07", "6")})
+
+    def test_rival_terms(self):
+        texts = ["عميل جديد", "صفحة العميل", "نسخة الزبون", "للزبون", "فاتورة متأخرة", "طلب متأخر"]
+        rows = [{"en": "Customer", "ar": "عميل", "iraq": "زبون"}, {"en": "Overdue", "ar": "متأخرة", "accept": "متأخر"}]
+        self.assertEqual(lint_ui.rivals([("", "", text) for text in texts], rows), [("Customer", [("عميل", 2), ("زبون", 2)])])
 
 
 class Glossary(unittest.TestCase):
