@@ -141,6 +141,7 @@ class Language(unittest.TestCase):
             "W36": "تحديد التذكرة كمحلولة",
             "W37": "+ عميل جديد",
             "W38": "مسودة — لن تظهر على الموقع",
+            "W39": "النظام اللي يرتّب اتصالاتك",
         }
         for rule, text in cases.items():
             with self.subTest(rule):
@@ -151,7 +152,7 @@ class Language(unittest.TestCase):
     def test_correct_text_passes(self):
         # إنذارات كاذبة ظهرت في لوحة إدارة حقيقية.
         for text in ("REDIS_HOST و REDIS_PORT مطلوبان", "وبقي %d كما هو", "كل إجراء، ومن قام به ومتى",
-                     "تحديد كمية الطلب", "واو العطف", "تحديد كل العناصر", "INV-2026-0042 — مدفوعة"):
+                     "تحديد كمية الطلب", "واو العطف", "تم النسخ ✓", "مالك المعرض", "تحديد كل العناصر", "INV-2026-0042 — مدفوعة"):
             with self.subTest(text):
                 self.assertEqual(rules({"t": text}), set())
 
@@ -162,6 +163,7 @@ $a = 'حُفظت الفاتورة';
 /* حُذف
    السطر */
 $b = "بقي {$days} يوم"; $c = $row['status'] ?? 'مدفوعة';
+$seo = ['keywords' => 'برنامج مخازن, نظام مبيعات'];
 ?><p>{{-- نُقل --}}</p><p>اختر {{ $name }} من القائمة</p>
 """
         found = {(f["rule"], f["key"].rsplit(":", 1)[1]) for f in lint(code, None, "/Actions.php")}
