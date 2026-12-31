@@ -10,7 +10,7 @@ Humanizer Arabic مهارة مكتوبة بـ Markdown، وهي النسخة ا�
 
 ## الملفات الأساسية
 
-- `SKILL.md` هو المرجع. ومنه ومن `references/` و`scripts/lint_ui.py` نسخة في `humanizer-arabic/` ليجدها GitHub CLI. لا تحرّر النسخة، بل شغّل `python3 scripts/sync-cli-copy.py` بعد كل تعديل. فيه ترويسة YAML صالحة لكل وكيل، وتفسير لأسباب بدوّ النص الآلي آليًّا، وأنماط مرقّمة في ثمانية أقسام (أ–ح).
+- `SKILL.md` هو المرجع. ومنه ومن `references/` و`scripts/lint_ui.py` و`scripts/replace_ui.py` نسخة في `humanizer-arabic/` ليجدها GitHub CLI. لا تحرّر النسخة، بل شغّل `python3 scripts/sync-cli-copy.py` بعد كل تعديل. فيه ترويسة YAML صالحة لكل وكيل، وتفسير لأسباب بدوّ النص الآلي آليًّا، وأنماط مرقّمة في ثمانية أقسام (أ–ح).
 - `references/` فيه ما يحيل إليه `SKILL.md`: `sources.md` (الشواهد وبطاقات الطبعات)، و`calques.md` (أحكام التراكيب)، و`registers.md` (أعراف المقامات)، و`ui.md` وما معه (نصوص الواجهات)، و`upstream-mapping.md` (مقابلة الأنماط بالأصل).
 - `README.md` بالعربية، و`README.en.md` موجز بالإنجليزية.
 - `CHANGELOG.md` فيه ملاحظات الإصدارات، الأحدث أولًا. والملاحظات القديمة تحفظ أرقام الأنماط التي استعملها إصدارها.
@@ -21,6 +21,7 @@ Humanizer Arabic مهارة مكتوبة بـ Markdown، وهي النسخة ا�
 - `agents/openai.yaml` فيه الاسم المعروض والوصف القصير والطلب الافتراضي للوكلاء المتوافقين مع OpenAI.
 - `scripts/validate-package.py` يفحص ملفات الحزمة والقيم المشتركة.
 - `scripts/scan_ar.py` يقيس العلامات والحقائق والجمل الباقية، واختباراته في `tests/`. والمهارة لا تستدعيه.
+- `scripts/replace_ui.py` يستبدل نصوص الواجهة بأعداد متوقعة، ويذكر الاختبارات التي فيها النص القديم.
 - `scripts/lint_ui.py` يفحص ملفات اللغة العربية والنصوص داخل الشفرة بالمسرد `references/ui-glossary.csv`. ومسار الواجهات في المهارة يستدعيه إذا كان عند الوكيل Python، ويعمل المسار دونه.
 - `evals/` و`evals-holdout/` فيهما حالات `claude plugin eval`. وحالات الحجز لا تُستعمل في تحسين المهارة.
 

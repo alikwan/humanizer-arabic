@@ -18,6 +18,7 @@
   --summary                الأعداد فقط
   --terms                  يعدّ المصطلحات المتنافسة على معنى واحد، ولا يفحص غيرها
   --words 'وكيل,وكلاء|موظف,موظفين'   يعدّ ألفاظًا تختارها: | بين المتنافسين، والفاصلة بين صيغ اللفظ. ويتكرر الخيار
+  --exclude resources/views/orders   مسار يتجاهله، لتعدّ ما خارج النطاق. ويتكرر الخيار
   --dump                   يطبع كل نص عربي ومكانه، لتقرأه قبل أن تعدّل
   --json                   إخراج آلي
 الرموز: P فعل مجهول، E أخطاء، W تنبيهات، I ملاحظات.
@@ -248,13 +249,23 @@ def read_code(path):
     return [(f'{path}:{raw.count(chr(10), 0, at) + 1}', '', text) for at, text in sorted(found)]
 
 
+EXCLUDED = []
+
+
+def excluded(path):
+    path = os.path.normpath(path)
+    return any(path == e or path.startswith(e + os.sep) for e in EXCLUDED)
+
+
 def load(path, en_path=None):
+    if excluded(path):
+        return []
     if os.path.isdir(path):
         out = []
         for folder, dirs, files in os.walk(path):
             dirs[:] = sorted(d for d in dirs if d not in SKIP and not d.startswith('.'))
             for name in sorted(files):
-                if name.endswith(CODE):
+                if name.endswith(CODE) and not excluded(os.path.join(folder, name)):
                     out += read_code(os.path.join(folder, name))
         return out
     if path.endswith(CODE):
@@ -491,8 +502,9 @@ def main():
     ap.add_argument('--glossary', default=os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'references', 'ui-glossary.csv'))
     ap.add_argument('--summary', action='store_true'); ap.add_argument('--json', action='store_true')
     ap.add_argument('--terms', action='store_true'); ap.add_argument('--dump', action='store_true')
-    ap.add_argument('--words', action='append', default=[])
+    ap.add_argument('--words', action='append', default=[]); ap.add_argument('--exclude', action='append', default=[])
     a = ap.parse_args()
+    EXCLUDED[:] = map(os.path.normpath, a.exclude)
     gloss, rows = {}, []
     if os.path.exists(a.glossary):
         rows = list(csv.DictReader(open(a.glossary, encoding='utf-8-sig')))

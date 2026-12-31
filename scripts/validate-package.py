@@ -95,6 +95,7 @@ if (ROOT / ".git").exists() or CLI_COPY.exists():
     originals = [
         SKILL_PATH,
         ROOT / "scripts" / "lint_ui.py",
+        ROOT / "scripts" / "replace_ui.py",
         *sorted(path for path in (ROOT / "references").iterdir() if path.suffix in (".md", ".csv")),
     ]
     copies = {path.relative_to(CLI_COPY) for path in CLI_COPY.rglob("*") if path.is_file()}
