@@ -180,6 +180,16 @@ $seo = ['keywords' => 'برنامج مخازن, نظام مبيعات'];
             path.write_text(code, encoding="utf-8")
             return lint_ui.load(str(path))
 
+    def test_excluded_paths(self):
+        with tempfile.TemporaryDirectory() as folder:
+            for name in ("orders", "orders-old"):
+                Path(folder, name).mkdir()
+                Path(folder, name, "a.php").write_text("<?php $a = 'الطلب';", encoding="utf-8")
+            command = [sys.executable, str(ROOT / "scripts" / "lint_ui.py"), folder, "--dump", "--exclude", str(Path(folder, "orders"))]
+            output = subprocess.run(command, capture_output=True, text=True, encoding="utf-8").stdout
+        self.assertEqual(output.count("الطلب"), 1)
+        self.assertIn("orders-old", output)
+
     def test_chosen_words(self):
         texts = ["وكيل جديد", "للوكلاء", "التوكيل", "الموظف", "مُوظف آخر"]
         counts = lint_ui.count_words([("", "", text) for text in texts], "وكيل,وكلاء|موظف")

@@ -6,7 +6,7 @@
 
 Rewrite AI-sounding Arabic text so it reads like the writer, without changing what it says.
 
-[![Version](https://img.shields.io/badge/version-1.7.0-0f5257)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-1.8.0-0f5257)](CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/license-MIT-0f5257)](LICENSE)
 [![Patterns](https://img.shields.io/badge/patterns-33-0f5257)](README.md#الأنماط-33)
 [![Based on humanizer](https://img.shields.io/badge/based_on-humanizer_5.0.2-5b6b70)](https://github.com/blader/humanizer)
@@ -108,7 +108,14 @@ python3 scripts/lint_ui.py app resources/views --summary
 python3 scripts/lint_ui.py app resources/views --terms
 ```
 
-It does not understand meaning, so a file that passes still needs a reader.
+`replace_ui.py` applies a list of wording changes. It writes nothing unless every count matches, and it lists the tests that still hold the old text:
+
+```bash
+python3 scripts/replace_ui.py changes.txt --tests tests
+python3 scripts/replace_ui.py changes.txt --write
+```
+
+The linter does not understand meaning, so a file that passes still needs a reader.
 
 ## How it works
 
@@ -172,7 +179,7 @@ Every classical witness in [`references/sources.md`](references/sources.md) was 
 
 On Opus 5.6, version 1.4.0 passed 97.8% of graders with the skill versus 92.1% without it on 44 development cases, and all graders versus 90.5% on 6 holdout cases. These are close to the 1.3.0 scores: what changed is the language, which the automatic graders do not measure. A rewrite can occasionally contain a word that was not in the original, so check it before you publish. See the [evaluation report](docs/evaluation.md) for the failures, the owner's verdicts on the language, and the limits of these measurements. The scanner's `--facts` option compares numbers only; semantic preservation requires separate evaluation.
 
-The interface route in 1.5.0 passed 104 of 105 graders on three new cases, versus 62 of 70 without the skill. This is a small measurement, and the full suite has not been run since 1.4.0. The route has also reviewed three real interfaces: an admin console, its public site, and a call center in another system. Linter errors fell from 213 to 5, 42 to 21, and 31 to 0. See [the trials](docs/evaluation.md).
+The interface route in 1.5.0 passed 104 of 105 graders on three new cases, versus 62 of 70 without the skill. This is a small measurement, and the full suite has not been run since 1.4.0. The route has also reviewed four real interfaces: an admin console, its public site, and a call center and field visits in another system. Linter errors fell from 213 to 5, 42 to 21, 31 to 0, and 37 to 0. See [the trials](docs/evaluation.md).
 
 Invocation is measured separately from output quality; the evaluation report records the limitations of the earlier trigger result.
 

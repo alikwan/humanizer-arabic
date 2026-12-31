@@ -8,7 +8,7 @@
 
 مهارة تعيد كتابة النص العربي الذي يبدو آليًّا حتى يُقرأ كأن كاتبه كتبه، دون أن تغيّر ما يقوله.
 
-[![Version](https://img.shields.io/badge/version-1.7.0-0f5257)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-1.8.0-0f5257)](CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/license-MIT-0f5257)](LICENSE)
 [![Patterns](https://img.shields.io/badge/patterns-33-0f5257)](#الأنماط-33)
 [![Based on humanizer](https://img.shields.io/badge/based_on-humanizer_5.0.2-5b6b70)](https://github.com/blader/humanizer)
@@ -130,7 +130,7 @@ npx skills add alikwan/humanizer-arabic --global --agent '*'
 
 <div dir="rtl">
 
-Skills CLI أداة سطر أوامر يشغّلها الأمر `npx skills`، وتثبّت المهارات في وكلاء كثيرين. ويثبّت هذا الأمر المهارة في كل وكيل تعرفه الأداة، ومنها Gemini CLI وGitHub Copilot وWindsurf. احذف `--global` لتثبيتها في المشروع الحالي وحده. وفي وكيل لا تعرفه الأداة، انسخ `SKILL.md` ومجلد `references/` وملف `scripts/lint_ui.py` إلى مجلد مهاراته، بالترتيب نفسه.
+Skills CLI أداة سطر أوامر يشغّلها الأمر `npx skills`، وتثبّت المهارات في وكلاء كثيرين. ويثبّت هذا الأمر المهارة في كل وكيل تعرفه الأداة، ومنها Gemini CLI وGitHub Copilot وWindsurf. احذف `--global` لتثبيتها في المشروع الحالي وحده. وفي وكيل لا تعرفه الأداة، انسخ `SKILL.md` ومجلد `references/` وملفي `scripts/lint_ui.py` و`scripts/replace_ui.py` إلى مجلد مهاراته، بالترتيب نفسه.
 
 ## الاستعمال
 
@@ -231,6 +231,17 @@ python3 scripts/lint_ui.py app resources/views --summary   # نصوص داخل �
 python3 scripts/lint_ui.py app resources/views --terms     # المصطلحات المتنافسة
 python3 scripts/lint_ui.py app resources/views --words 'وكيل,وكلاء|موظف,موظفين'
 python3 scripts/lint_ui.py app resources/views --dump      # كل نص ومكانه
+```
+
+<div dir="rtl">
+
+وللتعديل أداة تستبدل النصوص من ملف تغييرات. لا تكتب شيئًا إذا خالف عدد المواضع ما توقعته، وتذكر الاختبارات التي فيها النص القديم:
+
+</div>
+
+```bash
+python3 scripts/replace_ui.py changes.txt --tests tests
+python3 scripts/replace_ui.py changes.txt --write
 ```
 
 <div dir="rtl">
@@ -416,7 +427,7 @@ flowchart RL
 - **فاحص الواجهات** `scripts/lint_ui.py` يفحص ملفات اللغة والنصوص داخل الشفرة، ويستدعيه مسار الواجهات إذا كان عند الوكيل Python.
 - **النتائج (1.4.0، على Opus 5.6):** اجتازت النصوص مع المهارة 97.8% من المعايير في 44 حالة تطوير، مقابل 92.1% دونها، والمعايير كلها في 6 حالات حجز، مقابل 90.5% دونها. وهذه درجات 1.3.0 تقريبًا، والجديد في اللغة، وهي مما لا تقيسه المعايير الآلية. وقد يدخل في النص أحيانًا كلمة ليست في الأصل، فراجعه قبل نشره. وفي [تقرير التقييم](docs/evaluation.md) الإخفاقات، وأحكام صاحب المشروع على اللغة، وحدود القياس.
 - **الواجهات (1.5.0):** اجتازت 104 من 105 معايير في ثلاث حالات جديدة، مقابل 62 من 70 دون المهارة. وهو قياس صغير، ولم تُشغَّل المجموعة كلها منذ 1.4.0.
-- **ثلاث تجارب عملية:** راجع المسار لوحة إدارة حقيقية، وموقعها العام، ومركز اتصال في نظام آخر. ونزلت أخطاء الفاحص فيها من 213 إلى 5، ومن 42 إلى 21، ومن 31 إلى صفر. التفاصيل والحدود في [تقرير التقييم](docs/evaluation.md).
+- **أربع تجارب عملية:** راجع المسار لوحة إدارة حقيقية، وموقعها العام، ثم مركز الاتصال والزيارات الميدانية في نظام آخر. ونزلت أخطاء الفاحص فيها من 213 إلى 5، ومن 42 إلى 21، ومن 31 إلى صفر، ومن 37 إلى صفر. التفاصيل والحدود في [تقرير التقييم](docs/evaluation.md).
 - **الاستدعاء:** يُقاس مستقلًّا عن جودة النص، وتفاصيل القياس القديم وحدوده في تقرير التقييم.
 
 ## المساهمة
