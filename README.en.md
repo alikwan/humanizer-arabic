@@ -6,7 +6,7 @@
 
 Rewrite AI-sounding Arabic text so it reads like the writer, without changing what it says.
 
-[![Version](https://img.shields.io/badge/version-1.8.0-0f5257)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-1.9.0-0f5257)](CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/license-MIT-0f5257)](LICENSE)
 [![Patterns](https://img.shields.io/badge/patterns-33-0f5257)](README.md#الأنماط-33)
 [![Based on humanizer](https://img.shields.io/badge/based_on-humanizer_5.0.2-5b6b70)](https://github.com/blader/humanizer)
@@ -100,7 +100,7 @@ Translate lang/en.json into Arabic in lang/ar.json. It is a sales system used in
 
 The prose patterns do not apply there: «تم حفظ الفاتورة» is the standard success message, and consistency matters more than variety. Terms come from a [448-term glossary](references/ui-glossary.csv) for sales, stock, accounting, and HR systems. Terms already settled in your project take priority. The default market is Iraq, so name your country if it is another.
 
-A linter checks JSON, ARB, PO, CSV, YAML, TXT, and Android `strings.xml` for missing keys, untranslated text, lost placeholders and tags, incomplete Arabic plural forms, translated filler, and wrong terms. It also reads Arabic strings inside PHP, Blade, Vue, JS, TS, Python, and HTML source, `--terms` and `--words` count competing words for the same thing, and `--dump` lists every string with its place. It exits with 1 on an error, so it can run in CI:
+A linter checks JSON, ARB, PO, CSV, YAML, TXT, and Android `strings.xml` for missing keys, untranslated text, lost placeholders and tags, incomplete Arabic plural forms, translated filler, and wrong terms. It also reads Arabic strings inside PHP, Blade, Vue, JS, TS, Python, and HTML source, `--terms` and `--words` count competing words for the same thing, `--dump` lists every string with its place, and `--lines` prints the whole source line. It exits with 1 on an error, so it can run in CI:
 
 ```bash
 python3 scripts/lint_ui.py ar.json --en en.json
@@ -108,11 +108,11 @@ python3 scripts/lint_ui.py app resources/views --summary
 python3 scripts/lint_ui.py app resources/views --terms
 ```
 
-`replace_ui.py` applies a list of wording changes. It writes nothing unless every count matches, and it lists the tests that still hold the old text:
+`replace_ui.py` applies a list of wording changes. It writes nothing unless every count matches, and it lists the tests that still hold the old text. `--write-tests` updates them, except assertions that a text is absent:
 
 ```bash
 python3 scripts/replace_ui.py changes.txt --tests tests
-python3 scripts/replace_ui.py changes.txt --write
+python3 scripts/replace_ui.py changes.txt --write --write-tests tests/Orders
 ```
 
 The linter does not understand meaning, so a file that passes still needs a reader.

@@ -20,6 +20,7 @@
   --words 'وكيل,وكلاء|موظف,موظفين'   يعدّ ألفاظًا تختارها: | بين المتنافسين، والفاصلة بين صيغ اللفظ. ويتكرر الخيار
   --exclude resources/views/orders   مسار يتجاهله، لتعدّ ما خارج النطاق. ويتكرر الخيار
   --dump                   يطبع كل نص عربي ومكانه، لتقرأه قبل أن تعدّل
+  --lines                  يطبع أسطر الشفرة التي فيها عربية كاملةً، بلا تعليقات. فيه الجملة الموزّعة على وسوم ومتغيرات
   --json                   إخراج آلي
 الرموز: P فعل مجهول، E أخطاء، W تنبيهات، I ملاحظات.
 في ملف قديم كبير ابدأ بـ --summary.
@@ -77,7 +78,7 @@ RULES = [
     ('E02', 'error', rf'(?<!\S)و\s+(?=[^\sA-Za-z])', 'واو العطف منفصلة. ألصقها بما بعدها.'),
     ('E03', 'error', r'\S\s+[،؛؟]', 'فراغ قبل علامة الترقيم.'),
     ('E05', 'error', B + r'(?:و|ف)?لا يجب' + E, '«لا يجب» تنفي الوجوب ولا تنهى. للنهي: «لا تحذف». ولنفي الوجوب: «لا يلزم».'),
-    ('W02', 'warn', r'(?<!لم )' + B + r'(?:و|ف|س|ل)?(?:يتم|تتم|سيتم|ستتم)' + E, '«يتم» لسلوك متكرر. اذكر الفاعل: «يحدّث النظام السعر». وللحدث المكتمل: «تم تحديث السعر».'),
+    ('W02', 'warn', r'(?<!لم )' + B + r'(?:و|ف|س|ل)?(?:يتم|تتم|سيتم|ستتم)' + E, '«يتم» لسلوك متكرر. اجعل الشيء فاعلًا: «يتغيّر السعر تلقائيًا». وللحدث المكتمل: «تم تحديث السعر».'),
     ('P04', 'error', B + r'(?:من قبل|من طرف|من جانب)\s+(?=\S)', 'إن كانت بمعنى by فابدأ بالفاعل: «وافق المدير» بدل «تمت الموافقة من قبل المدير».'),
     ('E13', 'error', B + rf'(?:و)?تمت\s+(?:{MASC})' + E, '«تمت» مع مصدر مذكر. الصواب: «تم حفظ»، «تم حذف».'),
     ('W28', 'warn', B + rf'(?:و)?تم\s+(?:ال)?(?:{FEM})' + E, 'المصدر مؤنث، والأفصح «تمت»: تمت الإضافة، تمت الموافقة.'),
@@ -156,6 +157,10 @@ def passive_words(text):
 COUNT = re.compile(r'(:count\b|\{\{?\s*(?:\$?(?:\w+->)*\w*(?:count|num(?!ber)|total|qty|days?|hours?|minutes?)\w*|n)\s*\}?\}|%\(\w*(?:count|num(?!ber)|total|days?)\w*\)[sd]|%d)\s+(?!دينار|دولار|ريال|درهم|كغم|يورو|(?:كما|فقط|على|إلى|منها|لكل|حتى|بعد|قبل|عند)(?![' + A + r']))([' + A + r']{3,})', re.I)
 
 
+# «يرسل النظام…»، «لا يحفظه النظام». و«تنبيه تشغيل النظام» ليس منها.
+ACTOR = re.compile(r'(?<!\w)[وفل]{0,2}ي[' + A + r']{2,8} النظام(?!\w)')
+
+
 # ---------- قراءة الملفات ----------
 def flat(o, p=''):
     if isinstance(o, dict):
@@ -215,7 +220,8 @@ CODE = ('.php', '.vue', '.svelte', '.js', '.jsx', '.ts', '.tsx', '.py', '.html',
 SKIP = {'vendor', 'node_modules', 'storage', 'dist', 'build', 'tests', 'test', '__tests__', '__pycache__'}
 COMMENT = re.compile(r'\{\{--.*?--\}\}|<!--.*?-->|/\*.*?\*/|(?:(?<=\s)|^)//[^\n]*', re.S | re.M)
 LITERAL = re.compile(r"'((?:[^'\\\n]|\\.)*)'|\"((?:[^\"\\\n]|\\.)*)\"|`([^`]*)`")
-TAG_TEXT = re.compile(r'>([^<>]*)(?=<)')
+TAG_TEXT = re.compile(r'(?<![=-])>((?:[^<>]|(?<=[=-])>)*)(?=<)')      # => و-> ليسا نهاية وسم
+BLADE = re.compile(r'@(?:end)?(?:if|else|elseif|unless|isset|empty|for|foreach|forelse|switch|case|break|default|auth|guest|can|php|csrf)\b(?:\s*\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))?')
 SCRIPT = re.compile(r'[;<>]|=>|->|\|\||\b(?:const|let|return|function|null)\b')
 
 
@@ -227,7 +233,7 @@ def read_code(path):
     found, covered = [], []
 
     def keep(m, text):
-        text = ' '.join(text.split())
+        text = ' '.join(BLADE.sub(' ', text).split())
         if not re.search(f'[{A}]', text) or SCRIPT.search(PH.sub('', text)):
             return False
         # الكلمات المفتاحية لمحركات البحث تفصلها فاصلة لاتينية، ولا يراها الزائر.
@@ -249,6 +255,15 @@ def read_code(path):
     return [(f'{path}:{raw.count(chr(10), 0, at) + 1}', '', text) for at, text in sorted(found)]
 
 
+def read_lines(path):
+    """أسطر الشفرة التي فيها عربية كاملةً، بلا تعليقات ولا أصناف CSS."""
+    with open(path, encoding='utf-8', errors='replace') as file:
+        raw = COMMENT.sub(lambda m: re.sub(r'[^\n]', ' ', m[0]), file.read())
+    for i, line in enumerate(raw.split('\n'), 1):
+        if re.search(f'[{A}]', line):
+            yield i, ' '.join(re.sub(r'\s:?class="[^"]*"', '', line).split())
+
+
 EXCLUDED = []
 
 
@@ -257,19 +272,22 @@ def excluded(path):
     return any(path == e or path.startswith(e + os.sep) for e in EXCLUDED)
 
 
+def code_files(path):
+    """ملفات الشفرة في مجلد أو ملف، عدا المستثنى."""
+    if os.path.isdir(path) and not excluded(path):
+        for folder, dirs, files in os.walk(path):
+            dirs[:] = sorted(d for d in dirs if d not in SKIP and not d.startswith('.'))
+            yield from (os.path.join(folder, n) for n in sorted(files)
+                        if n.endswith(CODE) and not excluded(os.path.join(folder, n)))
+    elif path.endswith(CODE) and not excluded(path):
+        yield path
+
+
 def load(path, en_path=None):
     if excluded(path):
         return []
-    if os.path.isdir(path):
-        out = []
-        for folder, dirs, files in os.walk(path):
-            dirs[:] = sorted(d for d in dirs if d not in SKIP and not d.startswith('.'))
-            for name in sorted(files):
-                if name.endswith(CODE) and not excluded(os.path.join(folder, name)):
-                    out += read_code(os.path.join(folder, name))
-        return out
-    if path.endswith(CODE):
-        return read_code(path)
+    if os.path.isdir(path) or path.endswith(CODE):
+        return [e for name in code_files(path) for e in read_code(name)]
     ext = os.path.splitext(path)[1].lower()
     raw = open(path, encoding='utf-8-sig').read()
     if ext in ('.po', '.pot'):
@@ -350,13 +368,31 @@ def variables(s):
     return names | {'{' + m[1] + '}'} if m else names
 
 
+def counted_by_code(entries):
+    """نصوص عددها متغير، وبجانبها في الملف صيغة أخرى للاسم نفسه. الشفرة تختار بينها."""
+    root = lambda w: re.sub('[اأإآويىةهءئؤ]', '', w)
+    groups, out = collections.defaultdict(list), set()
+    for key, _, ar in entries:
+        at, m = re.search(r'^(.*):(\d+)$', key), COUNT.search(bare(ar))
+        if at and m:
+            groups[at[1], bare(ar)[:m.start(2)]].append((int(at[2]), m[2], key, ar))
+    for forms in groups.values():
+        for line, noun, key, ar in forms:
+            if any(noun != other and abs(line - near) <= 3 and root(noun) and root(other)
+                   and (root(noun).startswith(root(other)) or root(other).startswith(root(noun)))
+                   for near, other, *_ in forms):
+                out.add((key, ar))
+    return out
+
+
 def check(entries, gloss, digits, ignore):
     found = []
     def add(code, lvl, key, text, msg):
         if code not in ignore:
             found.append({'rule': code, 'level': lvl, 'key': key, 'text': text, 'message': msg})
     by_en, by_ar = collections.defaultdict(set), collections.defaultdict(set)
-    arabic = 0
+    arabic = actor = 0
+    chosen = counted_by_code(entries)
     tanween = collections.Counter()
     groups = collections.defaultdict(dict)
     for key, en, ar in entries:
@@ -380,6 +416,7 @@ def check(entries, gloss, digits, ignore):
                 add('W32', 'warn', key, ar or en, 'نص غير مترجم. دعه إن كان اسم منتج أو رمزًا.')
             continue
         arabic += 1
+        actor += bool(ACTOR.search(bare(ar)))
         plural_form = PLURAL_KEY.sub('', key) in groups and PLURAL_KEY.search(key)
         parts, missing = split_icu(ar)
         if missing:
@@ -401,13 +438,15 @@ def check(entries, gloss, digits, ignore):
                 add('E08', 'error', key, part, f'إملاء: «{m[0]}» ← «{(m[1] or "") + (m[2] or "") + SPELL[m[3]]}»')
             if missing is None and not plural_form:
                 m = COUNT.search(bare(part))
-                if m:
+                if m and (key, ar) in chosen:
+                    pass
+                elif m:
                     add('E07', 'error', key, part, f'عدد متغير قبل «{m[2]}» بصيغة واحدة. استعمل الصيغ الست أو «عدد …: {{n}}».')
                 elif en and re.search(rf'(?:{VAR.pattern})\s+[{A}]{{3,}}', bare(part)) and re.search(r'(?:%s|%d|\{\w*\}|%\(\w+\)[sd])\s+(?:day|record|item|invoice|file|order|document|minute|hour|month|lead|deal|customer|product|row|entr)\w*s\b', en, re.I):
                     add('E07', 'error', key, part, 'عدد متغير بصيغة واحدة. استعمل الصيغ الست أو «عدد …: {n}».')
             sure, maybe = passive_words(PH.sub(' ', part))
             if sure:
-                add('P01', 'error', key, part, f"فعل مجهول: {'، '.join(sure)}. للمكتمل: «تم حفظ الفاتورة». ولغيره اذكر الفاعل.")
+                add('P01', 'error', key, part, f"فعل مجهول: {'، '.join(sure)}. للمكتمل: «تم حفظ الفاتورة». ولغيره فعل لازم أو اسم: «يصل الإشعار»، «إرسال تلقائي».")
             if maybe:
                 add('P05', 'info', key, part, f"قد يكون مجهولًا: {'، '.join(maybe)}. تأكد من فاعله.")
             tanween['ًا'] += len(re.findall('\u064b\u0627', part)); tanween['اً'] += len(re.findall('\u0627\u064b', part))
@@ -457,6 +496,8 @@ def check(entries, gloss, digits, ignore):
         for x, y in pairs:
             if x in low and y in low:
                 add('E11', 'error', f'{x} / {y}', ar, 'معنيان مختلفان بكلمة واحدة.')
+    if actor >= 5 and actor > arabic / 100:
+        add('W40', 'warn', '(الملف)', f'{actor} من {arabic}', '«النظام» فاعل في نصوص كثيرة: «يرسل النظام الإشعار». أبقه حيث يلتبس الفاعل، واكتب في غيره: «يصل الإشعار».')
     if min(tanween.values() or [0]) and len(tanween) == 2:
         add('I02', 'info', '(الملف)', f"ًا ×{tanween['ًا']}، اً ×{tanween['اً']}", 'موضع التنوين غير موحّد. وحّده على الغالب في المشروع، وفي مشروع جديد قبل الألف «ًا».')
     return found, arabic
@@ -502,6 +543,7 @@ def main():
     ap.add_argument('--glossary', default=os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'references', 'ui-glossary.csv'))
     ap.add_argument('--summary', action='store_true'); ap.add_argument('--json', action='store_true')
     ap.add_argument('--terms', action='store_true'); ap.add_argument('--dump', action='store_true')
+    ap.add_argument('--lines', action='store_true')
     ap.add_argument('--words', action='append', default=[]); ap.add_argument('--exclude', action='append', default=[])
     a = ap.parse_args()
     EXCLUDED[:] = map(os.path.normpath, a.exclude)
@@ -513,6 +555,12 @@ def main():
             gloss[r['en'].strip().lower()] = {'ar': r['ar'], 'accept': cell('accept') | cell('iraq'), 'reject': cell('reject'),
                                                 'avoid': cell('avoid'), 'varies': bool(r.get('varies')), 'note': r.get('note') or ''}
     ignore = {x.strip() for x in a.ignore.split(',') if x.strip()}
+    if a.lines:
+        for path in a.files:
+            for name in code_files(path):
+                for i, line in read_lines(name):
+                    print(f'{name}:{i}: {line}')
+        return
     if a.terms or a.words or a.dump:
         # الملفات معًا، لأن الاختلاف يقع غالبًا بين شاشتين.
         entries = [e for path in a.files for e in load(path, a.en)]
