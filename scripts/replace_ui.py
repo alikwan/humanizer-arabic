@@ -78,8 +78,11 @@ def update_tests(folder, changes, texts, write):
     new = {}
     for _, old, to, *_ in changes:
         new.setdefault(old, set()).add(to)
-    # مرور واحد والأطول أولًا، حتى لا يُستبدل نص جديد فيه لفظ قديم. ولا يطابق جزءًا من كلمة.
-    rx = re.compile(f'(?<![{A}])(?:' + '|'.join(map(re.escape, sorted(new, key=len, reverse=True))) + f')(?![{A}])')
+    # مرور واحد والأطول أولًا، حتى لا يُستبدل نص جديد فيه لفظ قديم. ولا يطابق جزءًا من كلمة،
+    # والنص الذي يبدأ بعلامة ترقيم («. وانتهى الطلب») قد تسبقه كلمة.
+    letter = re.compile(f'[{A}]')
+    whole = lambda old: (f'(?<![{A}])' if letter.match(old) else '') + re.escape(old) + (f'(?![{A}])' if letter.match(old[-1]) else '')
+    rx = re.compile('|'.join(map(whole, sorted(new, key=len, reverse=True))))
     out = {}
     for path in files_in(folder):
         try:
