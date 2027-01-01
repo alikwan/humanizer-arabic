@@ -197,6 +197,8 @@ $seo = ['keywords' => 'برنامج مخازن, نظام مبيعات'];
     def test_system_as_actor_everywhere(self):
         many = {f"k{i}": f"يرسل النظام الإشعار {i}" for i in range(6)}
         self.assertIn("W40", [f["rule"] for f in lint(many)])
+        past = {f"k{i}": f"ألغاه النظام في {i}" for i in range(6)}
+        self.assertIn("W40", [f["rule"] for f in lint(past)])
         few = {**{f"k{i}": "تنبيه تشغيل النظام" for i in range(6)}, "a": "يرسل النظام الإشعار"}
         self.assertNotIn("W40", [f["rule"] for f in lint(few)])
 

@@ -71,6 +71,13 @@ class Replace(unittest.TestCase):
         self.assertIn("[تأكيد غياب، ينجح بلا فحص]", output)
         self.assertIn("[يحتاج إلى تحديث بيدك]", output)
 
+    def test_write_tests_when_the_old_text_starts_with_punctuation(self):
+        (self.root / "views" / "b.vue").write_text("<p>{{ why }}. وأُغلق الطلب</p>", encoding="utf-8")
+        path = self.root / "tests" / "b.test.mjs"
+        path.write_text("check(line, 'دفع المدين. وأُغلق الطلب')", encoding="utf-8")
+        self.run_tool("@views/b.vue\n. وأُغلق الطلب => . وانتهى الطلب\n", "--write", "--write-tests", "tests")
+        self.assertEqual(path.read_text(encoding="utf-8"), "check(line, 'دفع المدين. وانتهى الطلب')")
+
     def test_bad_input_is_refused(self):
         for changes in ("الوكيل => الموظف", "@missing\nأ => ب", "@views\nالوكيل الموظف"):
             with self.subTest(changes):
