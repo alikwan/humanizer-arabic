@@ -180,6 +180,34 @@ $seo = ['keywords' => 'برنامج مخازن, نظام مبيعات'];
             path.write_text(code, encoding="utf-8")
             return lint_ui.load(str(path))
 
+    def test_arrows_are_not_tags(self):
+        findings = lint("<script>const f = () => g(a, 0)\nok('تم حفظ الملف.', { title: 'تم الحفظ' })</script>", None, ".vue")
+        self.assertEqual(findings, [])
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder, "a.blade.php")
+            path.write_text("<td class=\"x\">@if($d) {{ money($d->total) }} @else غير متوفر @endif</td>", encoding="utf-8")
+            self.assertEqual([e[2] for e in lint_ui.read_code(str(path))], ["{{ money($d->total) }} غير متوفر"])
+
+    def test_forms_chosen_by_code(self):
+        pair = "const a = n < 11\n ? `${n} رسائل جديدة`\n : `${n} رسالة جديدة`"
+        self.assertEqual(lint(pair, None, ".js"), [])
+        other = "const a = `${n} رسائل جديدة`\nconst b = `${n} محاولة جديدة`"
+        self.assertEqual([f["rule"] for f in lint(other, None, ".js")], ["E07", "E07"])
+
+    def test_system_as_actor_everywhere(self):
+        many = {f"k{i}": f"يرسل النظام الإشعار {i}" for i in range(6)}
+        self.assertIn("W40", [f["rule"] for f in lint(many)])
+        few = {**{f"k{i}": "تنبيه تشغيل النظام" for i in range(6)}, "a": "يرسل النظام الإشعار"}
+        self.assertNotIn("W40", [f["rule"] for f in lint(few)])
+
+    def test_whole_lines(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder, "a.vue")
+            path.write_text("<!-- تعليق -->\n<p class=\"x\">بقي <b>{{ n }}</b> من الحد</p>\n", encoding="utf-8")
+            result = subprocess.run([sys.executable, str(ROOT / "scripts" / "lint_ui.py"), folder, "--lines"],
+                                    capture_output=True, text=True, encoding="utf-8")
+            self.assertEqual(result.stdout.strip(), f"{path}:2: <p>بقي <b>{{{{ n }}}}</b> من الحد</p>")
+
     def test_excluded_paths(self):
         with tempfile.TemporaryDirectory() as folder:
             for name in ("orders", "orders-old"):

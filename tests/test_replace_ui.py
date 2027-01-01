@@ -51,6 +51,26 @@ class Replace(unittest.TestCase):
         self.assertIn("[نص قديم]", output)
         self.assertIn("[تأكيد غياب، ينجح بلا فحص]", output)
 
+    def test_wrong_count_shows_each_place(self):
+        (self.root / "views" / "b.vue").write_text("<!-- بطاقة الوكيل -->\n<p>الوكيل</p>", encoding="utf-8")
+        output = self.run_tool("@views/b.vue\nالوكيل => الموظف\n").stdout
+        self.assertIn("b.vue:1 [تعليق]:", output)
+        self.assertIn("b.vue:2: ", output)
+
+    def test_write_tests(self):
+        path = self.root / "tests" / "ATest.php"
+        path.write_text("$r->assertSee('فشل الحفظ');\n$r->assertDontSee('الوكيل');\n$r->assertSee('الوكيلان');\n", encoding="utf-8")
+        before = path.read_bytes()
+        self.assertEqual(self.run_tool("@views\nالوكيل => الموظف\n", "--write", "--write-tests", "tests").returncode, 1)
+        self.assertEqual(path.read_bytes(), before)
+        self.assertNotEqual(self.run_tool(self.GOOD, "--write-tests", "tests").returncode, 0)
+        output = self.run_tool(self.GOOD, "--write", "--write-tests", "tests").stdout
+        self.assertEqual(path.read_text(encoding="utf-8"),
+                         "$r->assertSee('تعذّر الحفظ');\n$r->assertDontSee('الوكيل');\n$r->assertSee('الوكيلان');\n")
+        self.assertIn("[تم تحديثه]", output)
+        self.assertIn("[تأكيد غياب، ينجح بلا فحص]", output)
+        self.assertIn("[يحتاج إلى تحديث بيدك]", output)
+
     def test_bad_input_is_refused(self):
         for changes in ("الوكيل => الموظف", "@missing\nأ => ب", "@views\nالوكيل الموظف"):
             with self.subTest(changes):
