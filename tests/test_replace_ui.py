@@ -78,8 +78,49 @@ class Replace(unittest.TestCase):
         self.run_tool("@views/b.vue\n. وأُغلق الطلب => . وانتهى الطلب\n", "--write", "--write-tests", "tests")
         self.assertEqual(path.read_text(encoding="utf-8"), "check(line, 'دفع المدين. وانتهى الطلب')")
 
+    def test_arrow_inside_the_text(self):
+        path = self.root / "views" / "b.php"
+        path.write_text("$a = ['state' => 'مسند', 'n' => 1];", encoding="utf-8")
+        changes = "@views/b.php\n'state' => 'مسند' ==> 'state' => 'معيّن'\n"
+        self.assertEqual(self.run_tool(changes, "--write").returncode, 0)
+        self.assertEqual(path.read_text(encoding="utf-8"), "$a = ['state' => 'معيّن', 'n' => 1];")
+
+    def test_block_of_lines(self):
+        path = self.root / "views" / "b.php"
+        path.write_bytes("f([\r\n  'a' => 'تعذّر حفظ الطلب',\r\n  'b' => 'مسند',\r\n]);".encode())
+        test = self.root / "tests" / "BTest.php"
+        test.write_text("see('تعذّر حفظ الطلب');\nsee('مسند');\n", encoding="utf-8")
+        block = "@views/b.php\n<<<\n  'a' => 'تعذّر حفظ الطلب',\n  'b' => 'مسند',\n===\n  'a' => 'لم يُحفظ الطلب',\n  'b' => state(),\n  'c' => 'معيّن',\n>>>"
+        self.assertEqual(self.run_tool(block + " x2\n", "--write").returncode, 1)
+        result = self.run_tool(block + "\n", "--write", "--write-tests", "tests")
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertEqual(path.read_bytes().decode(),
+                         "f([\r\n  'a' => 'لم يُحفظ الطلب',\r\n  'b' => state(),\r\n  'c' => 'معيّن',\r\n]);")
+        # الكلمة المفردة تُذكر ولا تُبدّل، لأنها قد تكون في اختبار شاشة أخرى.
+        self.assertEqual(test.read_text(encoding="utf-8"), "see('لم يُحفظ الطلب');\nsee('مسند');\n")
+        self.assertIn("[يحتاج إلى تحديث بيدك]", result.stdout)
+
+    def test_text_taken_from_code_matches_whole_strings_only(self):
+        (self.root / "views" / "b.php").write_text("x($n.' يوم واحد', 'خطأ في الاتصال');", encoding="utf-8")
+        test = self.root / "tests" / "BTest.php"
+        test.write_text("see('180 يوم واحد');\nsee('خطأ في الاتصال بالمقسم');\nsee(\"خطأ في الاتصال\");", encoding="utf-8")
+        self.run_tool("@views/b.php\n<<<\nx($n.' يوم واحد', 'خطأ في الاتصال');\n===\nx('اليوم كله', 'انقطع الاتصال');\n>>>\n",
+                      "--write", "--write-tests", "tests")
+        self.assertEqual(test.read_text(encoding="utf-8"), "see('180 يوم واحد');\nsee('خطأ في الاتصال بالمقسم');\nsee(\"انقطع الاتصال\");")
+
+    def test_block_that_drops_a_text_leaves_the_tests_alone(self):
+        (self.root / "views" / "b.php").write_text("x('تم حفظ الطلب', 'رقم الطلب');", encoding="utf-8")
+        test = self.root / "tests" / "BTest.php"
+        test.write_text("see('تم حفظ الطلب');", encoding="utf-8")
+        output = self.run_tool("@views/b.php\n<<<\nx('تم حفظ الطلب', 'رقم الطلب');\n===\nx('الطلب محفوظ');\n>>>\n",
+                               "--write", "--write-tests", "tests").stdout
+        self.assertEqual(test.read_text(encoding="utf-8"), "see('تم حفظ الطلب');")
+        self.assertIn("[يحتاج إلى تحديث بيدك]", output)
+
     def test_bad_input_is_refused(self):
-        for changes in ("الوكيل => الموظف", "@missing\nأ => ب", "@views\nالوكيل الموظف"):
+        for changes in ("الوكيل => الموظف", "@missing\nأ => ب", "@views\nالوكيل الموظف",
+                        "@views\n'a' => 'الوكيل' => 'a' => 'الموظف'", "@views\n<<<\nالوكيل\n===\nالموظف\n",
+                        "@views\n<<<\nالوكيل\n>>>", "<<<\nالوكيل\n===\nالموظف\n>>>"):
             with self.subTest(changes):
                 self.assertNotEqual(self.run_tool(changes, "--write").returncode, 0)
 
