@@ -105,7 +105,9 @@ if (ROOT / ".git").exists() or CLI_COPY.exists():
         for path in originals
     ):
         raise SystemExit("Refresh the GitHub CLI copy: python3 scripts/sync-cli-copy.py")
-if SKILL_PATH.is_symlink() or set(ROOT.rglob("SKILL.md")) != expected_skills:
+# نسخ العمل التي ينشئها الوكيل داخل المستودع ليست من الحزمة.
+worktrees = ROOT / ".claude" / "worktrees"
+if SKILL_PATH.is_symlink() or {p for p in ROOT.rglob("SKILL.md") if worktrees not in p.parents} != expected_skills:
     raise SystemExit("Keep only the root SKILL.md and its GitHub CLI copy")
 if PLUGIN.get("skills") != ["./"]:
     raise SystemExit("Point the Claude plugin skill loader at the repo root")
