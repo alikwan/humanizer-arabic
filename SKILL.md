@@ -14,7 +14,7 @@ description: |
   for. Not for translating prose, spelling-only proofreading, إعراب, or English text.
 license: MIT
 metadata:
-  version: "1.10.0"
+  version: "1.10.1"
   upstream: "blader/humanizer 5.0.2"
 ---
 
