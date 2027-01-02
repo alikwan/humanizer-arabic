@@ -11,7 +11,7 @@ Rewrite AI-sounding Arabic text so it reads like the writer, without changing wh
 [![Patterns](https://img.shields.io/badge/patterns-33-0f5257)](README.md#الأنماط-33)
 [![Based on humanizer](https://img.shields.io/badge/based_on-humanizer_5.0.2-5b6b70)](https://github.com/blader/humanizer)
 
-[العربية](README.md) · [Install](#install) · [Use](#use) · [How it works](#how-it-works) · [Patterns](#patterns) · [FAQ](#faq)
+[Website](https://humanizer-arabic.com/en/) · [العربية](README.md) · [Install](#install) · [Use](#use) · [How it works](#how-it-works) · [Patterns](#patterns) · [FAQ](#faq)
 
 </div>
 
@@ -204,4 +204,4 @@ claude plugin validate .
 
 ## License
 
-MIT. Based on [Humanizer](https://github.com/blader/humanizer) by Siqi Chen (blader), under the MIT License.
+MIT. Based on [Humanizer](https://github.com/blader/humanizer) by Siqi Chen (blader), under the MIT License. Two texts in the eval cases have other terms, listed in [`NOTICE`](NOTICE).

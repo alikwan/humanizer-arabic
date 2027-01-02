@@ -13,7 +13,7 @@
 [![Patterns](https://img.shields.io/badge/patterns-33-0f5257)](#الأنماط-33)
 [![Based on humanizer](https://img.shields.io/badge/based_on-humanizer_5.0.2-5b6b70)](https://github.com/blader/humanizer)
 
-[English](README.en.md) · [التثبيت](#التثبيت) · [الاستعمال](#الاستعمال) · [كيف تعمل](#كيف-تعمل) · [الأنماط](#الأنماط-33) · [أسئلة شائعة](#أسئلة-شائعة)
+[الموقع](https://humanizer-arabic.com/) · [فاحص النصوص](https://humanizer-arabic.com/checker/) · [English](README.en.md) · [التثبيت](#التثبيت) · [الاستعمال](#الاستعمال) · [كيف تعمل](#كيف-تعمل) · [الأنماط](#الأنماط-33) · [أسئلة شائعة](#أسئلة-شائعة)
 
 </div>
 
@@ -460,6 +460,6 @@ claude plugin validate .
 
 ## الرخصة
 
-MIT. والمهارة مبنية على [humanizer](https://github.com/blader/humanizer) من Siqi Chen (blader)، برخصة MIT.
+MIT. والمهارة مبنية على [humanizer](https://github.com/blader/humanizer) من Siqi Chen (blader)، برخصة MIT. وفي حالات التقييم نصّان لهما حكم آخر، وتفصيلهما في [`NOTICE`](NOTICE).
 
 </div>

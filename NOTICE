@@ -1,0 +1,13 @@
+Humanizer Arabic is under the MIT License. See LICENSE.
+This file covers the texts in this repository that are not.
+
+Third-party text in the evaluation cases
+
+The passage in evals/human-control-wikipedia-2019/ comes from Arabic Wikipedia.
+It is licensed under CC BY-SA 3.0 and the GNU Free Documentation License, not
+under the MIT License. See evals/human-control-wikipedia-2019/LICENSE.
+
+The passage in evals/human-control-legal-text/ is an official legislative text
+in the public domain. See evals/human-control-legal-text/NOTICE.
+
+An install from git copies these folders. The GitHub ZIP download leaves them out.
