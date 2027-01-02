@@ -55,26 +55,61 @@
 
 ## التثبيت
 
-بعد التثبيت استدعِ المهارة باسمها. والاسم يختلف بطريقة التثبيت:
+بعد التثبيت استدعِ المهارة باسمها. والاسم يختلف بحسب الأداة:
 
-| طريقة التثبيت | الاستدعاء |
+| الأداة | الاستدعاء |
 |---|---|
-| إضافة Claude Code | `/humanizer-arabic:humanizer-arabic` |
-| `npx skills` في Claude Code | `/humanizer-arabic` |
+| Claude Code | `/humanizer-arabic` |
 | Codex | `$humanizer-arabic` |
 
+وإذا كانت عندك مهارة أخرى بالاسم نفسه في Claude Code، فاستدعِ الإضافة باسمها الكامل: `/humanizer-arabic:humanizer-arabic`.
+
 ### Claude Code
+
+اكتب هذا الأمر داخل Claude Code (الإصدار 2.1.275 أو أحدث):
+
+</div>
+
+```text
+/plugin install humanizer-arabic --marketplace alikwan/humanizer-arabic
+```
+
+<div dir="rtl">
+
+وفي الإصدارات من 2.1.142 إلى 2.1.274 اكتب أمرين، واحدًا بعد الآخر. الأول يضيف السوق ولا يثبّت شيئًا:
 
 </div>
 
 ```text
 /plugin marketplace add alikwan/humanizer-arabic
+```
+
+<div dir="rtl">
+
+والثاني يثبّت الإضافة:
+
+</div>
+
+```text
 /plugin install humanizer-arabic@humanizer-arabic
 ```
 
 <div dir="rtl">
 
-تحتاج الإضافة Claude Code 2.1.142 أو أحدث. وفي الإصدارات الأقدم استعمل:
+وللتأكد من التثبيت اكتب `/` وابحث عن `humanizer-arabic`. فإن لم تظهر فاكتب `/reload-plugins`.
+
+لا تحدّث الإضافة نفسها في الغالب. ولتحديثها شغّل هذين الأمرين في الطرفية:
+
+</div>
+
+```bash
+claude plugin marketplace update humanizer-arabic
+claude plugin update humanizer-arabic@humanizer-arabic
+```
+
+<div dir="rtl">
+
+وفي الإصدارات الأقدم من 2.1.142 استعمل:
 
 </div>
 
@@ -106,7 +141,7 @@ npx skills add alikwan/humanizer-arabic --global --agent cursor
 
 ### Claude.ai وClaude Desktop
 
-نزّل المستودع ملفًّا مضغوطًا (**Code ← Download ZIP**)، وارفعه مهارةً من الإعدادات. والملف المضغوط أصغر من المستودع، لأنه لا يحوي حالات التقييم ولا الاختبارات، وهي لا تلزم لعمل المهارة.
+نزّل [ملف المهارة](https://humanizer-arabic.com/download/humanizer-arabic.zip) وارفعه كما هو، و[الخطوات كاملة](https://humanizer-arabic.com/install/#claude) في الموقع. ولا تستعمل **Download ZIP** من GitHub، لأن Claude يطلب أن يكون اسم المجلد داخل الملف `humanizer-arabic`، وGitHub يضيف إليه اسم الفرع.
 
 ### GitHub CLI
 
@@ -118,7 +153,7 @@ gh skill install alikwan/humanizer-arabic humanizer-arabic --agent claude-code -
 
 <div dir="rtl">
 
-غيّر قيمة `--agent` لوكيل آخر. وأمر `gh skill` ما زال تجريبيًّا في GitHub CLI.
+غيّر قيمة `--agent` لوكيل آخر. وأمر `gh skill` ما زال تجريبيًّا، ويحتاج إلى GitHub CLI 2.90.0 أو أحدث.
 
 ### وكلاء آخرون
 
