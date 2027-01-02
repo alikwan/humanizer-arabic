@@ -44,19 +44,40 @@ Getting past AI detectors is not a goal.
 
 ## Install
 
-Call the skill by name after you install it. The name depends on how you install it:
+Call the skill by name after you install it. The name depends on the tool:
 
-| Install method | Call |
+| Tool | Call |
 |---|---|
-| Claude Code plugin | `/humanizer-arabic:humanizer-arabic` |
-| `npx skills` in Claude Code | `/humanizer-arabic` |
+| Claude Code | `/humanizer-arabic` |
 | Codex | `$humanizer-arabic` |
 
-**Claude Code** (2.1.142 or newer):
+If you have another skill with the same name in Claude Code, call the plugin by its full name: `/humanizer-arabic:humanizer-arabic`.
+
+**Claude Code** (2.1.275 or newer). Type this inside Claude Code:
+
+```text
+/plugin install humanizer-arabic --marketplace alikwan/humanizer-arabic
+```
+
+From 2.1.142 to 2.1.274, type two commands, one after the other. The first adds the marketplace and installs nothing:
 
 ```text
 /plugin marketplace add alikwan/humanizer-arabic
+```
+
+The second installs the plugin:
+
+```text
 /plugin install humanizer-arabic@humanizer-arabic
+```
+
+To check, type `/` and look for `humanizer-arabic`. If it is missing, type `/reload-plugins`.
+
+The plugin usually does not update itself. To update it, run these in a terminal:
+
+```bash
+claude plugin marketplace update humanizer-arabic
+claude plugin update humanizer-arabic@humanizer-arabic
 ```
 
 **Codex, Cursor, and other agents**, with the [Skills CLI](https://www.npmjs.com/package/skills):
@@ -67,13 +88,13 @@ npx skills add alikwan/humanizer-arabic --global --agent cursor
 npx skills add alikwan/humanizer-arabic --global --agent '*'
 ```
 
-**GitHub CLI** (`gh skill` is in preview):
+**GitHub CLI** (2.90.0 or newer; `gh skill` is in preview):
 
 ```bash
 gh skill install alikwan/humanizer-arabic humanizer-arabic --agent claude-code --scope user
 ```
 
-**Claude.ai and Claude Desktop:** download the repository as a ZIP and upload it as a skill in Settings. The ZIP leaves out the eval cases and tests, which the skill does not need.
+**Claude.ai and Claude Desktop:** download [the skill file](https://humanizer-arabic.com/download/humanizer-arabic.zip) and upload it as it is. The website has [every step](https://humanizer-arabic.com/en/install/#claude). Do not use GitHub's **Download ZIP**: Claude wants the folder inside the file to be named `humanizer-arabic`, and GitHub adds the branch name to it.
 
 ## Use
 
